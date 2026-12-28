@@ -1,44 +1,57 @@
 # comune-padova-tracker
 
-Script minimo che segnala le nuove pubblicazioni di **abbattimenti di alberi** del Comune di Padova
-(pagina [interventi sugli alberi in area pubblica](https://www.comune.padova.it/interventi-sugli-alberi-area-pubblica)).
+A minimal script that reports new **tree-felling notices** published by the Comune di Padova on the
+[interventi sugli alberi in area pubblica](https://www.comune.padova.it/interventi-sugli-alberi-area-pubblica) page
+("work on trees in public areas").
 
-Gli abbattimenti si eseguono 30 giorni dopo la pubblicazione. In quel periodo si può inviare una contro-perizia via PEC a
-verde@pec.comune.padova.it, quindi è utile sapere subito quando compare una riga nuova.
+The Comune fells a tree 30 days after it publishes the notice. During those 30 days anyone can send a counter-assessment
+(*contro-perizia*), signed by a qualified professional, by certified email (PEC) to verde@pec.comune.padova.it.
+That is why it helps to know as soon as a new row appears.
 
-## Uso
+## Usage
 
 ```sh
-python3 abbattimenti.py              # scarica, confronta con abbattimenti.json, stampa le differenze e salva
-python3 abbattimenti.py --dry-run    # come sopra ma senza salvare
-python3 abbattimenti.py --from-file pagina.json   # usa un JSON dell'API salvato (test offline)
-python3 abbattimenti.py --db altro.json
+python3 fellings.py                       # fetch, compare with fellings.json, print the diff, save
+python3 fellings.py --dry-run             # same, but do not save
+python3 fellings.py --from-file page.json # use a saved API response (offline testing)
+python3 fellings.py --db other.json       # use a different state file
 ```
 
-Serve solo Python 3 con la libreria standard.
+It needs only Python 3 and its standard library.
 
-Codici d'uscita: `0` nessuna modifica, `1` modifiche trovate, `2` errore. Errore vuol dire problema di rete, oppure 0 righe lette, oppure meno della metà di quelle salvate. In caso di errore lo stato **non** viene sovrascritto.
+Exit codes:
+- `0`: no changes.
+- `1`: changes found.
+- `2`: error. That covers network failures, 0 rows parsed, and fewer than half the saved rows parsed. In every error case the state file is **not** overwritten, so a change in the page layout is never mistaken for every row being removed.
 
-Esempio di output:
+Example output:
 ```
-+ NUOVA   [aree_verdi] 2026-12-03  Abbattimenti (tabella pubblicata in data 3/12/2026)  -> https://…/abbattimenti%203%20dicembre%202026.pdf
-~ MODIF.  [stradali] 2026-10-21  …
-          date: '2026-10-21' -> '2026-10-22'
-- RIMOSSA [stradali] …
++ NEW      [green_areas] 2026-12-03  Abbattimenti (tabella pubblicata in data 3/12/2026)  -> https://…/abbattimenti%203%20dicembre%202026.pdf
+~ CHANGED  [street_trees] 2026-10-21  …
+           date: '2026-10-21' -> '2026-10-22'
+- REMOVED  [street_trees] …
 ```
 
-## Da dove arrivano i dati
+The labels stay in Italian, exactly as they appear on the site.
 
-Il sito è un'app Angular: l'HTML della pagina è vuoto. Il contenuto si legge dall'API JSON pubblica di Drupal:
+## Data source
+
+The site is an Angular app, so its HTML pages are empty shells. The content comes from the public Drupal JSON API:
 
 ```
 https://www.comune.padova.it/api/entity?path=/interventi-sugli-alberi-area-pubblica
 ```
 
-L'HTML si trova in `data.information_partials[*].text_body.processed` e ha due tabelle,
-**ELENCO ABBATTIMENTI ALBERATURE STRADALI** e **… IN AREE VERDI**. Ogni riga è una pubblicazione: la prima colonna contiene il link alla tabella e la data, la seconda il link alla relazione.
+- `data.changed` is the page's last-modified timestamp.
+- The HTML is in `data.information_partials[*].text_body.processed`. It contains two tables:
+  - **ELENCO ABBATTIMENTI ALBERATURE STRADALI** (street trees) becomes `street_trees`.
+  - **ELENCO ABBATTIMENTI ALBERATURE IN AREE VERDI** (trees in parks and green areas) becomes `green_areas`.
+- Each row is one publication:
+  - column 1 holds the link to the list PDF (*tabella*) and the publication date, e.g. `(tabella pubblicata in data 29/10/2026)`;
+  - column 2 holds the link to the technical report PDF (*relazione*).
+- A republished notice reads `già pubblicato in data …` ("already published on …").
 
-## Formato di `abbattimenti.json`
+## `fellings.json` format
 
 ```json
 {
@@ -46,19 +59,21 @@ L'HTML si trova in `data.information_partials[*].text_body.processed` e ha due t
   "fetched_at": "2026-12-28T14:12:00+00:00",
   "rows": [
     {
-      "id": "<url tabella, oppure url relazione, oppure hash>",
-      "section": "stradali | aree_verdi",
+      "id": "<table URL, else report URL, else hash of section+label>",
+      "section": "street_trees | green_areas",
       "label": "Abbattimenti alberi (tabella pubblicata in data 21/10/2026)",
       "date": "2026-10-21",
       "republished": false,
-      "tabella_url": "https://…pdf",
-      "relazione_url": "https://…pdf"
+      "table_url": "https://…pdf",
+      "report_url": "https://…pdf"
     }
   ]
 }
 ```
 
-## Prossimi passi possibili
-- Seguire anche le pagine d'archivio 2025 e 2024.
-- Scaricare i PDF nuovi ed estrarre i singoli alberi (via, specie, cartellino).
-- Avvisi Telegram o email, e un'esecuzione automatica con cron o GitHub Actions.
+The rows are sorted by `id`, so the file diffs cleanly under version control. Committing it after each run keeps a history of the list.
+
+## Possible next steps
+- Also track the 2025 and 2024 archive pages: `/archivio-interventi-sugli-alberi-area-pubblica-anno-2025-0` and `-anno-2024`.
+- Download new PDFs and extract the individual trees (street, species, tag number).
+- Send notifications by Telegram or email, and run the script on a schedule (cron or GitHub Actions).

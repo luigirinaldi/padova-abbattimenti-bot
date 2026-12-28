@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Tracker minimo delle pubblicazioni di abbattimenti alberi del Comune di Padova.
+"""Minimal tracker for tree-felling notices published by the Comune di Padova.
 
-Scarica la pagina "interventi sugli alberi in area pubblica" tramite l'API JSON
-del sito, legge le due tabelle (alberature stradali / aree verdi), confronta le
-righe con quelle salvate in abbattimenti.json e stampa cosa è cambiato.
+Fetches the "interventi sugli alberi in area pubblica" page through the site's
+JSON API, parses its two tables (street trees / green areas), compares the rows
+with those saved in fellings.json and prints what changed.
 
-Codici d'uscita: 0 = nessuna modifica, 1 = modifiche, 2 = errore.
+Exit codes: 0 = no changes, 1 = changes found, 2 = error.
 """
 import argparse
 import datetime as dt
@@ -19,8 +19,8 @@ from pathlib import Path
 
 API = "https://www.comune.padova.it/api/entity?path="
 PATH = "/interventi-sugli-alberi-area-pubblica"
-DEFAULT_DB = Path(__file__).with_name("abbattimenti.json")
-FIELDS = ("section", "label", "date", "republished", "tabella_url", "relazione_url")
+DEFAULT_DB = Path(__file__).with_name("fellings.json")
+FIELDS = ("section", "label", "date", "republished", "table_url", "report_url")
 
 
 def fetch_page(path):
@@ -30,7 +30,7 @@ def fetch_page(path):
 
 
 def extract_html(page):
-    """Unisce tutte le stringhe 'processed' che contengono una tabella."""
+    """Join every 'processed' HTML string in the API JSON that contains a table."""
     out = []
 
     def walk(o):
@@ -49,12 +49,12 @@ def extract_html(page):
 
 
 class TableParser(HTMLParser):
-    """Raccoglie le righe delle tabelle: ogni cella = (testo, [href])."""
+    """Collect table rows; each cell is (text, [hrefs])."""
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.rows = []          # (section_heading, [cells])
-        self.heading = ""       # ultimo <strong> fuori dalle tabelle
+        self.heading = ""       # last <strong> text seen outside a table
         self.in_table = self.in_strong = False
         self.row = self.cell = None
         self._strong = []
@@ -81,8 +81,7 @@ class TableParser(HTMLParser):
                 self.rows.append((self.heading, self.row))
             self.row = None
         elif tag == "td" and self.cell is not None:
-            text = re.sub(r"\s+", " ", "".join(self.cell["text"])).strip()
-            self.row.append((text, self.cell["hrefs"]))
+            self.row.append((clean("".join(self.cell["text"])), self.cell["hrefs"]))
             self.cell = None
         elif tag == "strong" and self.in_strong:
             self.in_strong = False
@@ -98,20 +97,22 @@ class TableParser(HTMLParser):
 
 
 def clean(s):
-    s = re.sub(r"[\u200b\u00a0]", " ", s)   # zero-width space e &nbsp; del CMS
+    s = re.sub(r"[\u200b\u00a0]", " ", s)   # zero-width spaces and &nbsp; from the CMS
     return re.sub(r"\s+", " ", s).strip()
 
 
 def section_key(heading):
+    """Map the Italian table heading to a stable English key."""
     h = heading.upper()
-    if "STRADAL" in h:
-        return "stradali"
-    if "AREE VERDI" in h:
-        return "aree_verdi"
-    return re.sub(r"\W+", "_", heading.lower()).strip("_") or "sconosciuta"
+    if "STRADAL" in h:        # "ELENCO ABBATTIMENTI ALBERATURE STRADALI"
+        return "street_trees"
+    if "AREE VERDI" in h:     # "ELENCO ABBATTIMENTI ALBERATURE IN AREE VERDI"
+        return "green_areas"
+    return re.sub(r"\W+", "_", heading.lower()).strip("_") or "unknown"
 
 
 def iso_date(text):
+    """First dd/mm/yyyy date in the text, as YYYY-MM-DD (or None)."""
     m = re.search(r"(\d{1,2})/(\d{1,2})/(\d{4})", text)
     if not m:
         return None
@@ -123,21 +124,20 @@ def iso_date(text):
 
 
 def normalize(heading, cells):
-    col1_text, col1_hrefs = cells[0]
+    label, col1_hrefs = cells[0]
     col2_hrefs = cells[1][1] if len(cells) > 1 else []
-    label = clean(col1_text)
     section = section_key(heading)
-    tabella = col1_hrefs[0] if col1_hrefs else None
-    relazione = col2_hrefs[0] if col2_hrefs else None
-    rid = tabella or relazione or hashlib.sha1(f"{section}|{label}".encode()).hexdigest()[:12]
+    table = col1_hrefs[0] if col1_hrefs else None
+    report = col2_hrefs[0] if col2_hrefs else None
+    rid = table or report or hashlib.sha1(f"{section}|{label}".encode()).hexdigest()[:12]
     return {
         "id": rid,
         "section": section,
-        "label": label,
+        "label": label,                                     # original Italian text of column 1
         "date": iso_date(label),
-        "republished": "già pubblicat" in label.lower(),
-        "tabella_url": tabella,
-        "relazione_url": relazione,
+        "republished": "già pubblicat" in label.lower(),    # "già pubblicato in data ..."
+        "table_url": table,                                 # "Elenco alberi" PDF (list of trees)
+        "report_url": report,                               # "Relazione sugli alberi" PDF (technical report)
     }
 
 
@@ -147,7 +147,7 @@ def parse_rows(html):
     rows = []
     for heading, cells in p.rows:
         if cells and cells[0][0].lower().startswith("elenco alberi"):
-            continue  # riga d'intestazione
+            continue  # header row
         if not any(text or hrefs for text, hrefs in cells):
             continue
         rows.append(normalize(heading, cells))
@@ -168,43 +168,43 @@ def diff(old, new):
 
 
 def fmt(r):
-    return f"[{r['section']}] {r['date'] or '----------'}  {r['label']}  -> {r['relazione_url'] or r['tabella_url'] or ''}"
+    return f"[{r['section']}] {r['date'] or '----------'}  {r['label']}  -> {r['report_url'] or r['table_url'] or ''}"
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--db", type=Path, default=DEFAULT_DB, help="file JSON di stato")
-    ap.add_argument("--dry-run", action="store_true", help="non salvare lo stato")
-    ap.add_argument("--from-file", type=Path, help="usa un JSON API salvato invece di scaricarlo")
+    ap.add_argument("--db", type=Path, default=DEFAULT_DB, help="JSON state file")
+    ap.add_argument("--dry-run", action="store_true", help="do not save the state")
+    ap.add_argument("--from-file", type=Path, help="use a saved API JSON instead of fetching")
     args = ap.parse_args()
 
     old = json.loads(args.db.read_text()) if args.db.exists() else {"rows": []}
     try:
         page = json.loads(args.from_file.read_text()) if args.from_file else fetch_page(PATH)
         new_rows = parse_rows(extract_html(page))
-    except Exception as e:  # rete, JSON, HTML
-        print(f"ERRORE: {e}", file=sys.stderr)
+    except Exception as e:  # network, JSON, HTML
+        print(f"ERROR: {e}", file=sys.stderr)
         return 2
 
     if not new_rows or len(new_rows) < len(old["rows"]) / 2:
-        print(f"ERRORE: lette {len(new_rows)} righe (salvate {len(old['rows'])}): "
-              "layout cambiato? Stato non sovrascritto.", file=sys.stderr)
+        print(f"ERROR: parsed {len(new_rows)} rows (saved: {len(old['rows'])}); "
+              "has the page layout changed? State not overwritten.", file=sys.stderr)
         return 2
 
     page_changed = page.get("data", {}).get("changed")
     added, removed, changed = diff(old["rows"], new_rows)
 
     if not old["rows"]:
-        print(f"Prima esecuzione: {len(new_rows)} righe.")
+        print(f"First run: {len(new_rows)} rows.")
     for r in sorted(added, key=lambda r: r["date"] or ""):
-        print("+ NUOVA   " + fmt(r))
+        print("+ NEW      " + fmt(r))
     for r, fields in changed:
         what = "; ".join(f"{f}: {a!r} -> {b!r}" for f, (a, b) in fields.items())
-        print("~ MODIF.  " + fmt(r) + "\n          " + what)
+        print("~ CHANGED  " + fmt(r) + "\n           " + what)
     for r in removed:
-        print("- RIMOSSA " + fmt(r))
+        print("- REMOVED  " + fmt(r))
     if not (added or removed or changed):
-        print(f"Nessuna modifica ({len(new_rows)} righe, pagina modificata il {page_changed}).")
+        print(f"No changes ({len(new_rows)} rows, page last modified {page_changed}).")
 
     if not args.dry_run:
         state = {
