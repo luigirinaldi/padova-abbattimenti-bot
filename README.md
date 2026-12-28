@@ -37,7 +37,7 @@ uv run fellings.py --db other.db         # use a different database file
 - A link that doesn't redirect to a PDF is an error (exit 2).
 - The first run of the 2024 archive takes about a minute. Later runs make no requests unless there are new rows.
 
-The script uses only the standard library (Python ≥ 3.10, including `sqlite3`), so `pyproject.toml` lists no dependencies. Add one with `uv add <package>`.
+`fellings.py` uses only the standard library (Python ≥ 3.10, including `sqlite3`). The one dependency, [`python-telegram-bot`](https://python-telegram-bot.org/), is for `send.py`.
 
 Exit codes:
 - `0`: success, with or without new rows.
@@ -62,16 +62,31 @@ The labels stay in Italian, exactly as they appear on the site.
 
 Telegram allows 4096 characters per message. Rows that don't fit are replaced by "… e altri N", and the message always ends with a link to the page.
 
-To send it, with a bot token and a chat id:
+`send.py` sends it, and exits non-zero if that fails:
 ```sh
-uv run fellings.py --message msg.txt
-if [ -s msg.txt ]; then
-  curl --fail -sS "https://api.telegram.org/bot$TELEGRAM_TOKEN/sendMessage" \
-    -d chat_id="$TELEGRAM_CHAT_ID" -d parse_mode=HTML --data-urlencode text@msg.txt
-fi
+TELEGRAM_TOKEN=… TELEGRAM_CHAT_ID=@channelname uv run send.py msg.txt
 ```
 
-The database must be kept between runs. Without it every run is a first run, and nothing is ever announced.
+## Daily run (GitHub Actions)
+
+`.github/workflows/track.yml` checks the current page once a day. If there are new rows it sends the message, then commits `fellings.db` to the `data` branch. That branch holds only the database.
+- **Sending fails:** the database isn't saved, so the next run finds the same rows and tries again.
+- **Sending works but the push fails:** the next run sends the same message again.
+- **The database is missing:** the run fails. Otherwise it would count as a first run and announce nothing.
+
+Setup:
+1. Create a bot with [@BotFather](https://t.me/BotFather) and add it to the channel as an admin that can post.
+2. In the GitHub repository settings, add the Actions secrets `TELEGRAM_TOKEN` and `TELEGRAM_CHAT_ID` (`@channelname`, or the numeric id of a private channel).
+3. Create the `data` branch from a fresh local database:
+   ```sh
+   ./init.sh
+   blob=$(git hash-object -w fellings.db)
+   tree=$(printf '100644 blob %s\tfellings.db\n' "$blob" | git mktree)
+   git push origin "$(git commit-tree "$tree" -m 'Add fellings.db')":refs/heads/data
+   ```
+4. Start the workflow once by hand from the Actions tab to check that it passes.
+
+GitHub emails you when a run fails. In public repositories it also disables scheduled workflows after 60 days without repository activity.
 
 ## Data source
 
@@ -146,4 +161,3 @@ sqlite3 fellings.db "SELECT * FROM runs ORDER BY id DESC LIMIT 5"
 ## Possible next steps
 - Plan for the yearly rollover. When the Comune moves the 2026 rows into an archive page, the current page will lose stored rows, and the strict check will stop with exit 2 by design.
 - Download new PDFs and extract the individual trees (street, species, tag number).
-- Create the Telegram bot and run the script on a schedule (cron or GitHub Actions), keeping `fellings.db` between runs. Treat a non-zero exit as an alert.

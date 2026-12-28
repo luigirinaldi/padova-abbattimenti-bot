@@ -1,0 +1,47 @@
+name: Track fellings
+
+on:
+  schedule:
+    - cron: "17 7 * * *"   # daily, UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write          # to push fellings.db to the data branch
+
+concurrency:
+  group: track             # never two runs at once
+
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          ref: data        # holds only fellings.db
+          path: data
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Check the page
+        run: |
+          test -s data/fellings.db   # without it this would be a silent first run
+          uv run --locked fellings.py --db data/fellings.db --message msg.txt
+
+      - name: Send to Telegram
+        if: hashFiles('msg.txt') != ''
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: uv run --locked send.py msg.txt
+
+      # Only reached if sending worked: otherwise the next run finds the same rows and retries.
+      - name: Save the database
+        if: hashFiles('msg.txt') != ''
+        working-directory: data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fellings.db
+          git commit -m "Update fellings.db"
+          git push
