@@ -13,7 +13,7 @@ That is why it helps to know as soon as a new row appears.
 The project is managed with [uv](https://docs.astral.sh/uv/). `uv run` creates `.venv` the first time, using the Python version pinned in `.python-version` (3.13).
 
 ```sh
-uv run fellings.py                       # fetch, compare with fellings.db, print the diff, update the db
+uv run fellings.py                       # fetch, check, print new rows, store them in fellings.db
 uv run fellings.py --dry-run             # same, but open the db read-only and write nothing
 uv run fellings.py --from-file page.json # use a saved API response (offline testing)
 uv run fellings.py --db other.db         # use a different database file
@@ -22,16 +22,16 @@ uv run fellings.py --db other.db         # use a different database file
 The script uses only the standard library (Python ≥ 3.10, including `sqlite3`), so `pyproject.toml` lists no dependencies. Add one with `uv add <package>`.
 
 Exit codes:
-- `0`: no changes.
-- `1`: changes found.
-- `2`: error. That covers network or database failures, 0 rows parsed, and fewer than half the stored rows parsed. In every error case the database is **not** modified, so a change in the page layout is never mistaken for every row being removed.
+- `0`: no new rows.
+- `1`: new rows were found and stored.
+- `2`: error. That covers network and database failures and **any** page that breaks the rules below. On an error nothing is written, so the script keeps failing until someone looks at the page.
 
 Example output (`#n` is the row's id in the database):
 ```
-+ NEW      #74   [green_areas] 2026-12-03  Abbattimenti (tabella pubblicata in data 3/12/2026)  -> https://…/abbattimenti%203%20dicembre%202026.pdf
-~ CHANGED  #5    [street_trees] 2026-10-21  …
-           date: '2026-10-21' -> '2026-10-22'
-- REMOVED  #12   [street_trees] …
++ NEW  #74   [street_trees] 2027-01-05  Abbattimento albero (tabella pubblicata in data 05/01/2027)  -> https://…/Relazione%20test.pdf
+ERROR: the page does not match the expected layout: street_trees: stored row #61 should be at position 2 from the top, but the HTML differs
+  stored: <tr><td><a href="…">Abbattimenti alberi</a> (tabella pubblicata in data 21/10/2026)</td>…
+  page:   <tr><td><a href="…">Abbattimenti alberi</a> (tabella pubblicata in data 22/10/2026)</td>…
 ```
 
 The labels stay in Italian, exactly as they appear on the site.
@@ -44,45 +44,67 @@ The site is an Angular app, so its HTML pages are empty shells. The content come
 https://www.comune.padova.it/api/entity?path=/interventi-sugli-alberi-area-pubblica
 ```
 
-- `data.changed` is the page's last-modified timestamp.
-- The HTML is in `data.information_partials[*].text_body.processed`. It contains two tables:
-  - **ELENCO ABBATTIMENTI ALBERATURE STRADALI** (street trees) becomes `street_trees`.
+`data.changed` is the page's last-modified timestamp. The HTML is in `data.information_partials[*].text_body.processed`.
+
+## Rules the page must follow
+
+These rules match the page as it was on 28/12/2026. The script fails with exit 2 if any of them is broken.
+
+**Layout**
+- There are exactly two `<table>`s, each preceded by a `<strong>` heading:
+  - **ELENCO ABBATTIMENTI ALBERATURE STRADALI** (street trees) becomes `street_trees`;
   - **ELENCO ABBATTIMENTI ALBERATURE IN AREE VERDI** (trees in parks and green areas) becomes `green_areas`.
-- Each row is one publication:
-  - column 1 holds the link to the list PDF (*tabella*) and the publication date, e.g. `(tabella pubblicata in data 29/10/2026)`;
-  - column 2 holds the link to the technical report PDF (*relazione*).
-- A republished notice reads `già pubblicato in data …` ("already published on …").
+- The first row of each table is exactly
+  `<tr><td><strong>Elenco alberi</strong></td><td><strong>Informazioni sugli alberi</strong></td></tr>`.
+- Every other row is one publication. It has exactly 2 cells, and the only tags inside it are `td`, `a` (with only `href`) and `br`.
+  - **Column 1:** non-empty text, plus 0 or more links to the list of trees (*tabella*). The text usually includes the date, e.g. `(tabella pubblicata in data 29/10/2026)`.
+  - **Column 2:** one or more links to the technical reports (*relazione*, *censimento*, *parere*, …), separated by `<br>`.
+- Every link is `https://…` and ends in `.pdf`.
+- No two rows are identical. A row is identified by its section, the text of both columns and all its PDF links.
+
+**Rows are only ever added on top (append-only).** For each table, every stored row must appear at the bottom of the page with **exactly the same raw HTML** and in the same order. In other words, `new == (new − old) ++ old`, because the page lists newest first. The rows above the stored ones are the new ones.
+
+The script stops with an error, writing nothing, if a stored row was:
+- edited (even one character);
+- removed;
+- moved;
+- had a row inserted between it and its neighbours.
+
+A republication counts as a new row on top. For example, the poplar's notice reads `Abbattimento (già pubblicato in data 18/8/2026)`, so it is marked `republished`.
 
 ## Database (`fellings.db`)
 
-A SQLite file, created on the first run. It is ignored by version control (`*.db` in `.gitignore`); the history lives in the database itself.
+A SQLite file, created on the first run and ignored by version control (`*.db` in `.gitignore`). There is no migration: if the schema changes, delete the file and run again.
 
-**`fellings`**: one row per publication, ever seen.
+**`fellings`**: one row per publication.
 
 | column | meaning |
 |---|---|
-| `id` | `INTEGER PRIMARY KEY`, assigned by SQLite (1, 2, 3, …). On the first run, rows are inserted in date order. |
-| `key` | `UNIQUE`. The PDF link that identifies the row between runs: the list PDF, else the report PDF, else `section\|label`. |
+| `id` | `INTEGER PRIMARY KEY`, assigned by SQLite. New rows are inserted in date order. |
 | `section` | `street_trees` or `green_areas` |
+| `seq` | position counted from the bottom of the table (oldest = 0). It stays stable because rows are only added on top. `UNIQUE(section, seq)`. |
 | `label` | text of column 1, in Italian as on the site |
-| `date` | publication date, `YYYY-MM-DD` (may be NULL) |
+| `report_text` | text of column 2, with the link texts joined by ` \| ` |
+| `table_urls` | JSON array of the PDF links in column 1 (may be `[]`) |
+| `report_urls` | JSON array of the PDF links in column 2 (at least one) |
+| `date` | first `dd/mm/yyyy` date in the label, as `YYYY-MM-DD` (may be NULL) |
 | `republished` | 1 if the label says `già pubblicato in data …` |
-| `table_url`, `report_url` | links to the list PDF and the technical report PDF |
-| `first_seen`, `last_seen` | UTC time of the first and the latest run that saw the row |
-| `removed_at` | UTC time the row disappeared from the page; NULL while it is still listed |
+| `raw_html` | the row's `<tr>…</tr>` exactly as published, used for the append-only check |
+| `first_seen` | UTC time of the run that added the row |
 
-Rows are never deleted. A row that disappears gets `removed_at`. If it comes back, it keeps its `id` and `removed_at` is cleared.
+`UNIQUE(section, label, report_text, table_urls, report_urls)` makes sure the same publication can't be stored twice.
 
-**`runs`**: one row per run that wrote to the database. It records `fetched_at`, the page's own `page_changed` timestamp, and counts of rows, added, changed and removed.
+**`runs`**: one row per run that wrote to the database. It records `fetched_at`, the page's own `page_changed` timestamp, `n_rows` and `n_added`.
 
 Example queries:
 ```sh
-sqlite3 fellings.db "SELECT id, date, label FROM fellings WHERE removed_at IS NULL ORDER BY date DESC LIMIT 10"
-sqlite3 fellings.db "SELECT id, first_seen, report_url FROM fellings WHERE first_seen > date('now', '-7 days')"
+sqlite3 fellings.db "SELECT id, date, label FROM fellings ORDER BY date DESC LIMIT 10"
+sqlite3 fellings.db "SELECT f.id, f.date, r.value FROM fellings f, json_each(f.report_urls) r WHERE f.id = 12"
+sqlite3 fellings.db "SELECT id, first_seen, label FROM fellings WHERE first_seen > date('now', '-7 days')"
 sqlite3 fellings.db "SELECT * FROM runs ORDER BY id DESC LIMIT 5"
 ```
 
 ## Possible next steps
 - Also track the 2025 and 2024 archive pages: `/archivio-interventi-sugli-alberi-area-pubblica-anno-2025-0` and `-anno-2024`.
 - Download new PDFs and extract the individual trees (street, species, tag number).
-- Send notifications by Telegram or email, and run the script on a schedule (cron or GitHub Actions).
+- Send notifications by Telegram or email, and run the script on a schedule (cron or GitHub Actions). Treat exit code 2 as an alert too.
