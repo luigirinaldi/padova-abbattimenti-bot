@@ -13,25 +13,25 @@ That is why it helps to know as soon as a new row appears.
 The project is managed with [uv](https://docs.astral.sh/uv/). `uv run` creates `.venv` the first time, using the Python version pinned in `.python-version` (3.13).
 
 ```sh
-uv run fellings.py                       # fetch, compare with fellings.json, print the diff, save
-uv run fellings.py --dry-run             # same, but do not save
+uv run fellings.py                       # fetch, compare with fellings.db, print the diff, update the db
+uv run fellings.py --dry-run             # same, but open the db read-only and write nothing
 uv run fellings.py --from-file page.json # use a saved API response (offline testing)
-uv run fellings.py --db other.json       # use a different state file
+uv run fellings.py --db other.db         # use a different database file
 ```
 
-The script uses only the standard library (Python ≥ 3.10), so `pyproject.toml` lists no dependencies. Add one with `uv add <package>`.
+The script uses only the standard library (Python ≥ 3.10, including `sqlite3`), so `pyproject.toml` lists no dependencies. Add one with `uv add <package>`.
 
 Exit codes:
 - `0`: no changes.
 - `1`: changes found.
-- `2`: error. That covers network failures, 0 rows parsed, and fewer than half the saved rows parsed. In every error case the state file is **not** overwritten, so a change in the page layout is never mistaken for every row being removed.
+- `2`: error. That covers network or database failures, 0 rows parsed, and fewer than half the stored rows parsed. In every error case the database is **not** modified, so a change in the page layout is never mistaken for every row being removed.
 
-Example output:
+Example output (`#n` is the row's id in the database):
 ```
-+ NEW      [green_areas] 2026-12-03  Abbattimenti (tabella pubblicata in data 3/12/2026)  -> https://…/abbattimenti%203%20dicembre%202026.pdf
-~ CHANGED  [street_trees] 2026-10-21  …
++ NEW      #74   [green_areas] 2026-12-03  Abbattimenti (tabella pubblicata in data 3/12/2026)  -> https://…/abbattimenti%203%20dicembre%202026.pdf
+~ CHANGED  #5    [street_trees] 2026-10-21  …
            date: '2026-10-21' -> '2026-10-22'
-- REMOVED  [street_trees] …
+- REMOVED  #12   [street_trees] …
 ```
 
 The labels stay in Italian, exactly as they appear on the site.
@@ -53,27 +53,34 @@ https://www.comune.padova.it/api/entity?path=/interventi-sugli-alberi-area-pubbl
   - column 2 holds the link to the technical report PDF (*relazione*).
 - A republished notice reads `già pubblicato in data …` ("already published on …").
 
-## `fellings.json` format
+## Database (`fellings.db`)
 
-```json
-{
-  "page_changed": "2026-12-17T14:48:24+00:00",
-  "fetched_at": "2026-12-28T14:12:00+00:00",
-  "rows": [
-    {
-      "id": "<table URL, else report URL, else hash of section+label>",
-      "section": "street_trees | green_areas",
-      "label": "Abbattimenti alberi (tabella pubblicata in data 21/10/2026)",
-      "date": "2026-10-21",
-      "republished": false,
-      "table_url": "https://…pdf",
-      "report_url": "https://…pdf"
-    }
-  ]
-}
+A SQLite file, created on the first run. It is ignored by version control (`*.db` in `.gitignore`); the history lives in the database itself.
+
+**`fellings`**: one row per publication, ever seen.
+
+| column | meaning |
+|---|---|
+| `id` | `INTEGER PRIMARY KEY`, assigned by SQLite (1, 2, 3, …). On the first run, rows are inserted in date order. |
+| `key` | `UNIQUE`. The PDF link that identifies the row between runs: the list PDF, else the report PDF, else `section\|label`. |
+| `section` | `street_trees` or `green_areas` |
+| `label` | text of column 1, in Italian as on the site |
+| `date` | publication date, `YYYY-MM-DD` (may be NULL) |
+| `republished` | 1 if the label says `già pubblicato in data …` |
+| `table_url`, `report_url` | links to the list PDF and the technical report PDF |
+| `first_seen`, `last_seen` | UTC time of the first and the latest run that saw the row |
+| `removed_at` | UTC time the row disappeared from the page; NULL while it is still listed |
+
+Rows are never deleted. A row that disappears gets `removed_at`. If it comes back, it keeps its `id` and `removed_at` is cleared.
+
+**`runs`**: one row per run that wrote to the database. It records `fetched_at`, the page's own `page_changed` timestamp, and counts of rows, added, changed and removed.
+
+Example queries:
+```sh
+sqlite3 fellings.db "SELECT id, date, label FROM fellings WHERE removed_at IS NULL ORDER BY date DESC LIMIT 10"
+sqlite3 fellings.db "SELECT id, first_seen, report_url FROM fellings WHERE first_seen > date('now', '-7 days')"
+sqlite3 fellings.db "SELECT * FROM runs ORDER BY id DESC LIMIT 5"
 ```
-
-The rows are sorted by `id`, so the file diffs cleanly under version control. Committing it after each run keeps a history of the list.
 
 ## Possible next steps
 - Also track the 2025 and 2024 archive pages: `/archivio-interventi-sugli-alberi-area-pubblica-anno-2025-0` and `-anno-2024`.
