@@ -1,0 +1,663 @@
+{
+  "page_changed": "2026-12-17T14:48:24+00:00",
+  "fetched_at": "2026-12-28T14:13:03+00:00",
+  "rows": [
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-01/Rimozione%20alberi%20Corso%20Milano%20chiesanuova.pdf",
+      "section": "stradali",
+      "label": "Abbattimenti urgenti coinvolti in cantiere SIR 2",
+      "date": null,
+      "republished": false,
+      "tabella_url": null,
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-01/Rimozione%20alberi%20Corso%20Milano%20chiesanuova.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-01/Tabella%20abbattimenti%2023_01_26.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimenti urgenti (tabella pubblicata in data 23/01/2026)",
+      "date": "2026-01-23",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-01/Tabella%20abbattimenti%2023_01_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-01/Relazione%20abbattimenti%2023_01_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-01/Tabella%20abbattimenti%20stradali%2020_01_26.pdf",
+      "section": "stradali",
+      "label": "Abbattimento albero urgente (tabella pubblicata in data 20/01/2026)",
+      "date": "2026-01-20",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-01/Tabella%20abbattimenti%20stradali%2020_01_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-01/Relazione%20abbattimenti%20stradali%2020_01_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-01/tabella%20%2811%29.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimenti (tabella pubblicata in data 8/01/2026)",
+      "date": "2026-01-08",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-01/tabella%20%2811%29.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-01/vta%20%281%29.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-01/tabella%20%2812%29.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimenti urgenti (tabella pubblicata in data 14/01/2026)",
+      "date": "2026-01-14",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-01/tabella%20%2812%29.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-01/vta%20%282%29.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-01/tabella%20%2813%29.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimenti (tabella pubblicata in data 21/01/2026)",
+      "date": "2026-01-21",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-01/tabella%20%2813%29.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-01/relazione%20abbattimenti%2021%20gennaio%202026.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-02/Tabella%20abbattimenti%2004_02_26.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimento urgente (tabella pubblicata in data 04/02/2026)",
+      "date": "2026-02-04",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-02/Tabella%20abbattimenti%2004_02_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-02/Relazione%20abbattimenti%2004_02_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-02/Tabella%20abbattimenti%20stradali%2010_02_26.pdf",
+      "section": "stradali",
+      "label": "Abbattimenti alberi urgenti (tabella pubblicata in data 10/02/2026)",
+      "date": "2026-02-10",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-02/Tabella%20abbattimenti%20stradali%2010_02_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-02/Relazione%20abbattimenti%20stradali%2010_02_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-02/pubblicazione%20abbattimenti%20SIR2.pdf",
+      "section": "aree_verdi",
+      "label": "Lista dei trapianti e degli abbattimenti - SIR2 (tabella pubblicata in data 25/02/2026)",
+      "date": "2026-02-25",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-02/pubblicazione%20abbattimenti%20SIR2.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-02/3-2025-07-08_Censimento_aree_SIR_2_-_Aggiornamento_compressed.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-02/tabella%20abbattimenti%20stradali%20%289%29.pdf",
+      "section": "stradali",
+      "label": "Abbattimento albero (tabella pubblicata in data 13/02/2026)",
+      "date": "2026-02-13",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-02/tabella%20abbattimenti%20stradali%20%289%29.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-02/allegati%20via%20Aosta%20inv%2093.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-03/2-2026-03-13_Relazione_sopralluogo_SIR_2.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimento per interferenza SIR 2",
+      "date": null,
+      "republished": false,
+      "tabella_url": null,
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-03/2-2026-03-13_Relazione_sopralluogo_SIR_2.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-03/Relazione%20trazioni.pdf",
+      "section": "stradali",
+      "label": "Abbattimenti urgenti coinvolti in cantiere SIR 2",
+      "date": null,
+      "republished": false,
+      "tabella_url": null,
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-03/Relazione%20trazioni.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-03/Tabella%20abbattimenti%2004_03_26.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimenti urgenti (tabella pubblicata in data 04/03/2026)",
+      "date": "2026-03-04",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-03/Tabella%20abbattimenti%2004_03_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-03/Relazione%20abbattimenti%2004_03_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-03/Tabella%20abbattimenti%2009_03_26.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimento (tabella pubblicata in data 09/03/2026)",
+      "date": "2026-03-09",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-03/Tabella%20abbattimenti%2009_03_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-03/Relazione%20abbattimenti%2009_03_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-03/tabella%20%2814%29.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimento urgente (tabella pubblicata in data 24/03/2026)",
+      "date": "2026-03-24",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-03/tabella%20%2814%29.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-03/Scheda%20albero_1.080_12_2026_3_24_signed.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-03/tabella%20per%20pubblicazione%20in%20padovanet%20%2810%29.pdf",
+      "section": "stradali",
+      "label": "Abbattimento albero (tabella pubblicata in data 24/03/2026)",
+      "date": "2026-03-24",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-03/tabella%20per%20pubblicazione%20in%20padovanet%20%2810%29.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-03/allegati%20via%20Ciamician%20inv%20104.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-04/Tabella%20abbattimenti%2001_04_26.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimento urgente (tabella pubblicata in data 01/04/2026)",
+      "date": "2026-04-01",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-04/Tabella%20abbattimenti%2001_04_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-04/Relazione%20abbattimenti%2001_04_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-04/Tabella%20abbattimenti%2015_04_26.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimento urgente (tabella pubblicata in data 15/04/2026)",
+      "date": "2026-04-15",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-04/Tabella%20abbattimenti%2015_04_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-04/Relazione%20abbattimenti%2015_04_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-04/Tabella%20abbattimenti%2016_04_26.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimento (tabella pubblicata in data 16/04/2026)",
+      "date": "2026-04-16",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-04/Tabella%20abbattimenti%2016_04_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-04/Relazione%20abbattimenti%2016_04_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-04/Tabella%20abbattimenti%20stradali%2001_04_26.pdf",
+      "section": "stradali",
+      "label": "Abbattimento albero (tabella pubblicata in data 01/04/2026)",
+      "date": "2026-04-01",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-04/Tabella%20abbattimenti%20stradali%2001_04_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-04/Relazione%20abbattimenti%20stradali%2001_04_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-04/Tabella%20per%20pubblicazione_Via%20Pascoli.pdf",
+      "section": "stradali",
+      "label": "Abbattimento albero urgente (tabella pubblicata in data 29/04/2026)",
+      "date": "2026-04-29",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-04/Tabella%20per%20pubblicazione_Via%20Pascoli.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-04/Scheda%20albero_4.58704_5_2026_4_29.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-05/2_Tabella%20abbattimenti%2019_05_26.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimento (tabella pubblicata in data 19/05/2026)",
+      "date": "2026-05-19",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-05/2_Tabella%20abbattimenti%2019_05_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-05/Scheda%20albero_2.158_3_2026_5_27_signed.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-05/Tabella%20abbattimenti%2004_05_26.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimenti (tabella pubblicata in data 04/05/2026)",
+      "date": "2026-05-04",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-05/Tabella%20abbattimenti%2004_05_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-05/Relazione%20abbattimenti%2004_05_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-05/Tabella%20abbattimenti%2007_05_26.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimenti urgenti (tabella pubblicata in data 07/05/2026)",
+      "date": "2026-05-07",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-05/Tabella%20abbattimenti%2007_05_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-05/Relazione%20abbattimenti%2007_05_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-05/Tabella%20abbattimenti%2008_05_26.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimenti urgenti (tabella pubblicata in data 08/05/2026)",
+      "date": "2026-05-08",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-05/Tabella%20abbattimenti%2008_05_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-05/Relazione%20abbattimenti%2008_05_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-05/Tabella%20abbattimenti%2019_05_26.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimento urgente (tabella pubblicata in data 19/05/2026)",
+      "date": "2026-05-19",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-05/Tabella%20abbattimenti%2019_05_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-05/Relazione%20abbattimenti%2019_05_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-05/Tabella%20abbattimenti%20stradali%2025_05_26.pdf",
+      "section": "stradali",
+      "label": "Abbattimenti alberi (tabella pubblicata in data 25/05/2026)",
+      "date": "2026-05-25",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-05/Tabella%20abbattimenti%20stradali%2025_05_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-05/Relazione%20abbattimenti%20stradali%2025_05_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-05/tabella%20%2816%29.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimento (tabella pubblicata in data 19/05/2026)",
+      "date": "2026-05-19",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-05/tabella%20%2816%29.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-05/scheda%20abbattimento.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-05/tabella1.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimento urgente (tabella pubblicata in data 27/05/2026)",
+      "date": "2026-05-27",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-05/tabella1.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-05/Scheda%20albero_2.158_3_2026_5_27_signed.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-05/tabella2.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimento urgente (tabella pubblicata in data 28/05/2026)",
+      "date": "2026-05-28",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-05/tabella2.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-05/Scheda%20albero_1.044_7_2026_5_28_signed.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-06/Tabella%20abbattimenti%20%2811%29.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimento urgente (tabella pubblicata in data 25/06/2026)",
+      "date": "2026-06-25",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-06/Tabella%20abbattimenti%20%2811%29.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-06/Scheda%20VSA_4.152_420_2026_6_24_signed.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-06/Tabella%20abbattimenti%2004_06_26.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimento urgente (tabella pubblicata in data 04/06/2026)",
+      "date": "2026-06-04",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-06/Tabella%20abbattimenti%2004_06_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-06/Relazione%20abbattimenti%2004_06_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-06/Tabella%20abbattimenti%20stradali%2012_06_26.pdf",
+      "section": "stradali",
+      "label": "Abbattimenti alberi (tabella pubblicata in data 12/06/2026)",
+      "date": "2026-06-12",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-06/Tabella%20abbattimenti%20stradali%2012_06_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-06/Relazione%20abbattimenti%20stradali%2012_06_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-06/Tabella%20abbattimenti%20stradali%2017_06_26.pdf",
+      "section": "stradali",
+      "label": "Abbattimenti alberi (tabella pubblicata in data 17/06/2026)",
+      "date": "2026-06-17",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-06/Tabella%20abbattimenti%20stradali%2017_06_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-06/Relazione%20abbattimenti%20stradali%2017_06_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-06/Tabella%20abbattimenti%20stradali%2030_06_26.pdf",
+      "section": "stradali",
+      "label": "Abbattimento albero (tabella pubblicata in data 30/06/2026)",
+      "date": "2026-06-30",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-06/Tabella%20abbattimenti%20stradali%2030_06_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-06/Relazione%20abbattimenti%20stradali%2030_06_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-07/Tabella%20abbattimenti%20%2812%29.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimenti (tabella pubblicata in data 28/07/2026)",
+      "date": "2026-07-28",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-07/Tabella%20abbattimenti%20%2812%29.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-07/Abbattimenti%20parco%20salici.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-07/Tabella%20abbattimenti%2015_07_26.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimento urgente (tabella pubblicata in data 15/07/2026)",
+      "date": "2026-07-15",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-07/Tabella%20abbattimenti%2015_07_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-07/Relazione%20abbattimenti%2015_07_26_0.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-07/Tabella%20abbattimenti%2024_07_26.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimenti (tabella pubblicata in data 24/07/2026)",
+      "date": "2026-07-24",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-07/Tabella%20abbattimenti%2024_07_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-07/Relazione%20abbattimenti%2024_07_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-07/tabella%20abbattimenti%20stradali%20%2810%29.pdf",
+      "section": "stradali",
+      "label": "Abbattimenti alberi (tabella pubblicata in data 30/07/2026)",
+      "date": "2026-07-30",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-07/tabella%20abbattimenti%20stradali%20%2810%29.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-07/2026-0391693%20Don%20Minzoni_unito_signed%20%281%29.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-08/Tabella%20abbattimenti%2012_08_26.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimenti (tabella pubblicata in data 12/08/2026)",
+      "date": "2026-08-12",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-08/Tabella%20abbattimenti%2012_08_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-08/Relazione%20abbattimenti%2012_08_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-08/Tabella%20abbattimenti%2018_08_26.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimenti (tabella pubblicata in data 18/08/2026)",
+      "date": "2026-08-18",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-08/Tabella%20abbattimenti%2018_08_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-08/Relazione%20abbattimenti%2018_08_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-08/Tabella%20abbattimenti%2019_08_26.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimento (tabella pubblicata in data 19/08/2026)",
+      "date": "2026-08-19",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-08/Tabella%20abbattimenti%2019_08_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-08/Relazione%20abbattimenti%2019_08_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-08/Tabella%20abbattimenti%2020_08_26.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimento (tabella pubblicata in data 20/08/2026)",
+      "date": "2026-08-20",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-08/Tabella%20abbattimenti%2020_08_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-08/Relazione%20abbattimenti%2020_08_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-08/tabella%20abbattimenti%20stradali.pdf",
+      "section": "stradali",
+      "label": "Abbattimenti alberi (tabella pubblicata in data 6/08/2026)",
+      "date": "2026-08-06",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-08/tabella%20abbattimenti%20stradali.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-08/allegati%20abbattimenti.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-08/tabella%20per%20pubblicazione%20in%20padovanet%20alberi%20morti.pdf",
+      "section": "stradali",
+      "label": "Abbattimenti alberi (tabella pubblicata in data 3/08/2026)",
+      "date": "2026-08-03",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-08/tabella%20per%20pubblicazione%20in%20padovanet%20alberi%20morti.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-08/piante%20morte%20da%20pubblicare.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-09/Tabella%20abbattimenti%2002_09_26.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimento (tabella pubblicata in data 02/09/2026)",
+      "date": "2026-09-02",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-09/Tabella%20abbattimenti%2002_09_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-09/Relazione%20abbattimenti%2002_09_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-09/Tabella%20abbattimenti%2008_09_26.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimento urgente (tabella pubblicata in data 08/09/2026)",
+      "date": "2026-09-08",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-09/Tabella%20abbattimenti%2008_09_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-09/Relazione%20abbattimenti%2008_09_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-09/Tabella%20abbattimenti%2015_09_26.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimento (tabella pubblicata in data 15/09/2026)",
+      "date": "2026-09-15",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-09/Tabella%20abbattimenti%2015_09_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-09/Relazione%20abbattimenti%2015_09_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-09/Tabella%20abbattimenti%2016_09_26.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimento (tabella pubblicata in data 16/09/2026)",
+      "date": "2026-09-16",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-09/Tabella%20abbattimenti%2016_09_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-09/Relazione%20abbattimenti%2016_09_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-09/Tabella%20abbattimenti%2025_09_26.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimenti urgenti (tabella pubblicata in data 25/09/2026)",
+      "date": "2026-09-25",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-09/Tabella%20abbattimenti%2025_09_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-09/Relazione%20abbattimenti%2025_09_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-09/Tabella%20abbattimenti%2029_09_26.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimento urgente (tabella pubblicata in data 29/09/2026)",
+      "date": "2026-09-29",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-09/Tabella%20abbattimenti%2029_09_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-09/Relazione%20abbattimenti%2029_09_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-09/Tabella%20abbattimenti%20alberature%20in%20aree%20verdi%2010_09_2026.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimenti urgenti (tabella pubblicata in data 10/09/2026)",
+      "date": "2026-09-10",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-09/Tabella%20abbattimenti%20alberature%20in%20aree%20verdi%2010_09_2026.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-09/Relazione%20abbattimenti%20alberature%20in%20aree%20verdi%2010_09_2026.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-09/Tabella%20abbattimenti%20stradali%2004_09_26.pdf",
+      "section": "stradali",
+      "label": "Abbattimenti alberi (tabella pubblicata in data 04/09/2026)",
+      "date": "2026-09-04",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-09/Tabella%20abbattimenti%20stradali%2004_09_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-09/Relazione%20abbattimenti%20stradali%2004_09_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-09/Tabella%20abbattimenti%20stradali%2017_09_26.pdf",
+      "section": "stradali",
+      "label": "Abbattimenti alberi urgenti (tabella pubblicata in data 17/09/2026)",
+      "date": "2026-09-17",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-09/Tabella%20abbattimenti%20stradali%2017_09_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-09/Relazione%20abbattimenti%20stradali%2017_09_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-09/Tabella%20abbattimenti%20stradali%2024_09_26.pdf",
+      "section": "stradali",
+      "label": "Abbattimento albero (tabella pubblicata in data 24/09/2026)",
+      "date": "2026-09-24",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-09/Tabella%20abbattimenti%20stradali%2024_09_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-09/Relazione%20abbattimenti%20stradali%2024_09_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-09/tabella%20%2817%29.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimento (tabella pubblicata in data 29/09/2026)",
+      "date": "2026-09-29",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-09/tabella%20%2817%29.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-09/Scheda%20albero_1.080_35_2026_9_25_signed.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-10/Nota%20Abbattimenti_signed.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimenti urgenti (tabella pubblicata in data 30/10/2026)",
+      "date": "2026-10-30",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-10/Nota%20Abbattimenti_signed.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-10/RELAZIONE%20ABBATTIMENTO%20ALBERI.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-10/Tabella%20abbattimenti%2001_10_26.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimento urgente (tabella pubblicata in data 01/10/2026)",
+      "date": "2026-10-01",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-10/Tabella%20abbattimenti%2001_10_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-10/Relazione%20abbattimenti%2001_10_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-10/Tabella%20abbattimenti%2013_10_26.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimenti (tabella pubblicata in data 13/10/2026)",
+      "date": "2026-10-13",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-10/Tabella%20abbattimenti%2013_10_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-10/Relazione%20abbattimenti%2013_10_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-10/Tabella%20abbattimenti%2014_10_26.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimenti urgenti (tabella pubblicata in data 14/10/2026)",
+      "date": "2026-10-14",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-10/Tabella%20abbattimenti%2014_10_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-10/Relazione%20abbattimenti%2014_10_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-10/Tabella%20abbattimenti%2015_10_26_0.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimenti (tabella pubblicata in data 15/10/2026)",
+      "date": "2026-10-15",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-10/Tabella%20abbattimenti%2015_10_26_0.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-10/Relazione%20abbattimenti%2015_10_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-10/Tabella%20abbattimenti%20stradali%2014_10_26.pdf",
+      "section": "stradali",
+      "label": "Abbattimento albero urgente (tabella pubblicata in data 14/10/2026)",
+      "date": "2026-10-14",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-10/Tabella%20abbattimenti%20stradali%2014_10_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-10/Relazione%20abbattimenti%20stradali%2014_10_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-10/Tabella%20abbattimenti%20stradali%2021_10_26.pdf",
+      "section": "stradali",
+      "label": "Abbattimenti alberi (tabella pubblicata in data 21/10/2026)",
+      "date": "2026-10-21",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-10/Tabella%20abbattimenti%20stradali%2021_10_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-10/Relazione%20abbattimenti%20stradali%2021_10_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-10/tabella%20%2818%29.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimenti urgenti (tabella pubblicata in data 22/10/2026)",
+      "date": "2026-10-22",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-10/tabella%20%2818%29.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-10/schede_vsa.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-10/tabella%20abbattimenti%20stradali%20%2811%29.pdf",
+      "section": "stradali",
+      "label": "Abbattimenti alberi (tabella pubblicata in data 29/10/2026)",
+      "date": "2026-10-29",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-10/tabella%20abbattimenti%20stradali%20%2811%29.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-10/allegati%20via%20Guizza.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-11/PUBBL.%20ABBATTIMENTI.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimenti (tabella pubblicata in data 4/11/2026)",
+      "date": "2026-11-04",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-11/PUBBL.%20ABBATTIMENTI.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-11/VSA%20ABBATTIMENTI%20%281%29.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-11/Tabella%20abbattimenti%2006_11_26.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimenti urgenti (tabella pubblicata in data 6/11/2026)",
+      "date": "2026-11-06",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-11/Tabella%20abbattimenti%2006_11_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-11/Relazione%20abbattimenti%2006_11_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-11/Tabella%20abbattimenti%2012_11_26.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimento urgente (tabella pubblicata in data 12/11/2026)",
+      "date": "2026-11-12",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-11/Tabella%20abbattimenti%2012_11_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-11/Relazione%20abbattimenti%2012_11_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-11/Tabella%20abbattimenti%20stradali%2021_09_26.pdf",
+      "section": "stradali",
+      "label": "Abbattimenti alberi (tabella pubblicata in data 21/09/2026)",
+      "date": "2026-09-21",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-11/Tabella%20abbattimenti%20stradali%2021_09_26.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-09/Relazione%20abbattimenti%20stradali%2021_09_26.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-11/Tabella%20abbattimento%20Via%20Santorio.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimento urgente (tabella pubblicata in data 5/11/2026)",
+      "date": "2026-11-05",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-11/Tabella%20abbattimento%20Via%20Santorio.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-11/Salice%20Via%20Santorio_signed.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-11/abbattimenti%20%282%29.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimenti (tabella pubblicata in data 5/11/2026)",
+      "date": "2026-11-05",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-11/abbattimenti%20%282%29.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-11/relazione%20abbattimenti%205%20novembre%202026.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-12/relazione%20abbattimento%2017%20dicembre%202026.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimento (già pubblicato in data 18/8/2026)",
+      "date": "2026-08-18",
+      "republished": true,
+      "tabella_url": null,
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-12/relazione%20abbattimento%2017%20dicembre%202026.pdf"
+    },
+    {
+      "id": "https://www.comune.padova.it/sites/default/files/2026-12/tabella%20%282%29.pdf",
+      "section": "aree_verdi",
+      "label": "Abbattimenti (tabella pubblicata in data 3/12/2026)",
+      "date": "2026-12-03",
+      "republished": false,
+      "tabella_url": "https://www.comune.padova.it/sites/default/files/2026-12/tabella%20%282%29.pdf",
+      "relazione_url": "https://www.comune.padova.it/sites/default/files/2026-12/abbattimenti%203%20dicembre%202026.pdf"
+    }
+  ]
+}
