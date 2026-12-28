@@ -16,6 +16,7 @@ The project is managed with [uv](https://docs.astral.sh/uv/). `uv run` creates `
 uv run fellings.py                       # fetch, check, print new rows, store them in fellings.db
 uv run fellings.py --path archivio-interventi-sugli-alberi-area-pubblica-anno-2025-0   # track another page
 uv run fellings.py --path archivio-interventi-sugli-alberi-area-pubblica-anno-2024 --follow-redirects   # older reports
+uv run fellings.py --message msg.txt     # also write a Telegram message to msg.txt if there are new rows
 uv run fellings.py --dry-run             # same, but open the db read-only and write nothing
 uv run fellings.py --from-file page.json # use a saved API response (offline testing)
 uv run fellings.py --db other.db         # use a different database file
@@ -39,8 +40,7 @@ uv run fellings.py --db other.db         # use a different database file
 The script uses only the standard library (Python ≥ 3.10, including `sqlite3`), so `pyproject.toml` lists no dependencies. Add one with `uv add <package>`.
 
 Exit codes:
-- `0`: no new rows.
-- `1`: new rows were found and stored.
+- `0`: success, with or without new rows.
 - `2`: error. That covers network and database failures and **any** page that breaks the rules below. On an error nothing is written, so the script keeps failing until someone looks at the page.
 
 Example output (`#n` is the row's id in the database):
@@ -52,6 +52,26 @@ ERROR: the page does not match the expected layout: street_trees: stored row #61
 ```
 
 The labels stay in Italian, exactly as they appear on the site.
+
+## Telegram message
+
+`--message FILE` prepares a message but doesn't send it. The file exists after the run only if there is something to send:
+- **New rows:** FILE holds one message in Italian, in Telegram's HTML format, with each new row's label and PDF links.
+- **No new rows, or an error:** there is no FILE. A leftover from an earlier run is deleted.
+- **First run of a page:** there is no FILE, because every row would count as new.
+
+Telegram allows 4096 characters per message. Rows that don't fit are replaced by "… e altri N", and the message always ends with a link to the page.
+
+To send it, with a bot token and a chat id:
+```sh
+uv run fellings.py --message msg.txt
+if [ -s msg.txt ]; then
+  curl --fail -sS "https://api.telegram.org/bot$TELEGRAM_TOKEN/sendMessage" \
+    -d chat_id="$TELEGRAM_CHAT_ID" -d parse_mode=HTML --data-urlencode text@msg.txt
+fi
+```
+
+The database must be kept between runs. Without it every run is a first run, and nothing is ever announced.
 
 ## Data source
 
@@ -126,4 +146,4 @@ sqlite3 fellings.db "SELECT * FROM runs ORDER BY id DESC LIMIT 5"
 ## Possible next steps
 - Plan for the yearly rollover. When the Comune moves the 2026 rows into an archive page, the current page will lose stored rows, and the strict check will stop with exit 2 by design.
 - Download new PDFs and extract the individual trees (street, species, tag number).
-- Send notifications by Telegram or email, and run the script on a schedule (cron or GitHub Actions). Treat exit code 2 as an alert too.
+- Create the Telegram bot and run the script on a schedule (cron or GitHub Actions), keeping `fellings.db` between runs. Treat a non-zero exit as an alert.

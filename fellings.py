@@ -11,7 +11,9 @@ reappear unchanged (same raw HTML, same order) at the bottom, and only the rows
 above them are new. Anything outside that, or outside the expected page layout,
 is an error and nothing is written.
 
-Exit codes: 0 = no new rows, 1 = new rows, 2 = error (network, database, layout).
+With --message FILE, new rows are also written to FILE as a Telegram message.
+
+Exit codes: 0 = success (with or without new rows), 2 = error (network, database, layout).
 """
 import argparse
 import datetime as dt
@@ -21,10 +23,12 @@ import sqlite3
 import sys
 import urllib.parse
 import urllib.request
+from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
 
 API = "https://www.comune.padova.it/api/entity?path=/"
+SITE = "https://www.comune.padova.it/"
 DEFAULT_PATH = "interventi-sugli-alberi-area-pubblica"
 DEFAULT_DB = Path(__file__).with_name("fellings.db")
 
@@ -40,6 +44,9 @@ ROW_TAGS = {"td", "a", "br"}   # the only tags allowed inside a data row
 # Only with --follow-redirects are such links accepted, and each one is resolved to
 # its PDF before a new row is stored. Without the flag the rules stay strict.
 LEGACY_HOSTS = {"padovanet.it", "www.padovanet.it"}
+
+MESSAGE_LIMIT = 4096   # Telegram's maximum message length
+SECTION_NAMES = {"street_trees": "Alberature stradali", "green_areas": "Aree verdi"}
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS fellings (
@@ -84,7 +91,7 @@ def resolve_redirect(url):
     if is_pdf(url):
         return url
     d = fetch_page(urllib.parse.urlsplit(url).path.lstrip("/"))
-    target = urllib.parse.urljoin("https://www.comune.padova.it/", d.get("redirect") or "")
+    target = urllib.parse.urljoin(SITE, d.get("redirect") or "")
     if not (d.get("is_redirected") and is_pdf(target)):
         raise SpecError(f"{url} does not redirect to a PDF (API answer: {json.dumps(d)[:200]})")
     return target
@@ -373,6 +380,28 @@ def fmt(r):
             f"  -> {'  '.join(r['report_urls'])}")
 
 
+def telegram_message(added, path):
+    """One Italian message (Telegram HTML) with the new rows and their PDF links.
+
+    Rows that don't fit in MESSAGE_LIMIT are replaced by a count.
+    """
+    def links(name, urls):
+        return [f'<a href="{escape(u)}">{name}{f" {i}" if len(urls) > 1 else ""}</a>'
+                for i, u in enumerate(urls, 1)]
+
+    head = "<b>Nuovi abbattimenti di alberi pubblicati</b>"
+    foot = f'<a href="{escape(SITE + path)}">Pagina del Comune</a>'
+    blocks = [f"<b>{SECTION_NAMES[r['section']]}</b>: {escape(r['label'])}\n"
+              + " | ".join(links("Elenco alberi", r["table_urls"]) + links("Relazione", r["report_urls"]))
+              for r in added]
+    for shown in range(len(blocks), -1, -1):
+        rest = len(blocks) - shown
+        more = [f"… e altri {rest}"] if rest else []
+        text = "\n\n".join([head, *blocks[:shown], *more, foot])
+        if len(text) <= MESSAGE_LIMIT:
+            return text
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--path", default=DEFAULT_PATH,
@@ -383,10 +412,15 @@ def main():
     ap.add_argument("--follow-redirects", action="store_true",
                     help="special case for the older reports (2024 archive): accept links to "
                          "padovanet.it pages and store the PDF each one redirects to")
+    ap.add_argument("--message", type=Path, metavar="FILE",
+                    help="write a Telegram message (HTML) to FILE if there are new rows; "
+                         "no file is left if there are none, or on a page's first run")
     ap.add_argument("--from-file", type=Path, help="use a saved API JSON instead of fetching")
     args = ap.parse_args()
 
     try:
+        if args.message:  # never leave an old message around to be sent again
+            args.message.unlink(missing_ok=True)
         old = load_rows(args.db, args.path)
         page = json.loads(args.from_file.read_text()) if args.from_file else fetch_page(args.path)
         new = parse_rows(extract_html(page), args.follow_redirects)
@@ -395,6 +429,9 @@ def main():
             for r in added:
                 r["table_urls"] = [resolve_redirect(u) for u in r["table_urls"]]
                 r["report_urls"] = [resolve_redirect(u) for u in r["report_urls"]]
+        # Written before the rows are stored: if this fails, the next run finds them again.
+        if args.message and old and added:
+            args.message.write_text(telegram_message(added, args.path))
     except SpecError as e:
         print(f"ERROR: the page does not match the expected layout: {e}", file=sys.stderr)
         return 2
@@ -416,7 +453,7 @@ def main():
         print("+ NEW  " + fmt(r))
     if not added:
         print(f"No changes in {args.path} ({len(new)} rows, page last modified {page_changed}).")
-    return 1 if added else 0
+    return 0
 
 
 if __name__ == "__main__":
