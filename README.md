@@ -10,14 +10,16 @@ That is why it helps to know as soon as a new row appears.
 
 ## Usage
 
+The project is managed with [uv](https://docs.astral.sh/uv/). `uv run` creates `.venv` the first time, using the Python version pinned in `.python-version` (3.13).
+
 ```sh
-python3 fellings.py                       # fetch, compare with fellings.json, print the diff, save
-python3 fellings.py --dry-run             # same, but do not save
-python3 fellings.py --from-file page.json # use a saved API response (offline testing)
-python3 fellings.py --db other.json       # use a different state file
+uv run fellings.py                       # fetch, compare with fellings.json, print the diff, save
+uv run fellings.py --dry-run             # same, but do not save
+uv run fellings.py --from-file page.json # use a saved API response (offline testing)
+uv run fellings.py --db other.json       # use a different state file
 ```
 
-It needs only Python 3 and its standard library.
+The script uses only the standard library (Python ≥ 3.10), so `pyproject.toml` lists no dependencies. Add one with `uv add <package>`.
 
 Exit codes:
 - `0`: no changes.

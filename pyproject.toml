@@ -1,0 +1,7 @@
+[project]
+name = "comune-padova-tracker"
+version = "0.1.0"
+description = "Track tree-felling notices published by the Comune di Padova"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
