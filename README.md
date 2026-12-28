@@ -14,10 +14,27 @@ The project is managed with [uv](https://docs.astral.sh/uv/). `uv run` creates `
 
 ```sh
 uv run fellings.py                       # fetch, check, print new rows, store them in fellings.db
+uv run fellings.py --path archivio-interventi-sugli-alberi-area-pubblica-anno-2025-0   # track another page
+uv run fellings.py --path archivio-interventi-sugli-alberi-area-pubblica-anno-2024 --follow-redirects   # older reports
 uv run fellings.py --dry-run             # same, but open the db read-only and write nothing
 uv run fellings.py --from-file page.json # use a saved API response (offline testing)
 uv run fellings.py --db other.db         # use a different database file
+./init.sh                                # delete fellings.db and rebuild it from the tracked pages
 ```
+
+`--path` takes the part of the page URL after `comune.padova.it/`, for any page with the same layout. The default is `interventi-sugli-alberi-area-pubblica`. Each page's rows are stored and checked separately in the same database.
+
+| page | status (28/12/2026) |
+|---|---|
+| `interventi-sugli-alberi-area-pubblica` (current year) | OK, 73 rows |
+| `archivio-interventi-sugli-alberi-area-pubblica-anno-2025-0` | OK, 106 rows |
+| `archivio-interventi-sugli-alberi-area-pubblica-anno-2024` | OK only with `--follow-redirects`, 81 rows (see below) |
+
+**`--follow-redirects` (special case for the older reports).** In the 2024 archive, 149 of the 161 links point to old padovanet.it pages instead of PDFs, and one link has `target="_blank"`.
+- On comune.padova.it each of those pages is a redirect to the PDF. The API returns `{"is_redirected": true, "redirect": "/sites/default/files/….pdf"}` for it.
+- With the flag, the script accepts padovanet.it links and `target`. For each **new** row, it makes one API request per such link and stores the resolved PDF URL; `raw_html` keeps the original link.
+- A link that doesn't redirect to a PDF is an error (exit 2).
+- The first run of the 2024 archive takes about a minute. Later runs make no requests unless there are new rows.
 
 The script uses only the standard library (Python ≥ 3.10, including `sqlite3`), so `pyproject.toml` lists no dependencies. Add one with `uv add <package>`.
 
@@ -38,7 +55,7 @@ The labels stay in Italian, exactly as they appear on the site.
 
 ## Data source
 
-The site is an Angular app, so its HTML pages are empty shells. The content comes from the public Drupal JSON API:
+The site is an Angular app, so its HTML pages are empty shells. The content comes from the public Drupal JSON API, with the page path as `path`:
 
 ```
 https://www.comune.padova.it/api/entity?path=/interventi-sugli-alberi-area-pubblica
@@ -48,7 +65,7 @@ https://www.comune.padova.it/api/entity?path=/interventi-sugli-alberi-area-pubbl
 
 ## Rules the page must follow
 
-These rules match the page as it was on 28/12/2026. The script fails with exit 2 if any of them is broken.
+These rules match the current page and the 2025 archive as they were on 28/12/2026 (the 2024 archive also passes with `--follow-redirects`). The script fails with exit 2 if any of them is broken.
 
 **Layout**
 - There are exactly two `<table>`s, each preceded by a `<strong>` heading:
@@ -74,15 +91,16 @@ A republication counts as a new row on top. For example, the poplar's notice rea
 
 ## Database (`fellings.db`)
 
-A SQLite file, created on the first run and ignored by version control (`*.db` in `.gitignore`). There is no migration: if the schema changes, delete the file and run again.
+A SQLite file, created on the first run and ignored by version control (`*.db` in `.gitignore`). There is no migration: if the schema changes, rebuild it with `./init.sh`.
 
-**`fellings`**: one row per publication.
+**`fellings`**: one row per publication per page.
 
 | column | meaning |
 |---|---|
 | `id` | `INTEGER PRIMARY KEY`, assigned by SQLite. New rows are inserted in date order. |
+| `page` | page path the row comes from, e.g. `interventi-sugli-alberi-area-pubblica` |
 | `section` | `street_trees` or `green_areas` |
-| `seq` | position counted from the bottom of the table (oldest = 0). It stays stable because rows are only added on top. `UNIQUE(section, seq)`. |
+| `seq` | position counted from the bottom of the table (oldest = 0). It stays stable because rows are only added on top. `UNIQUE(page, section, seq)`. |
 | `label` | text of column 1, in Italian as on the site |
 | `report_text` | text of column 2, with the link texts joined by ` \| ` |
 | `table_urls` | JSON array of the PDF links in column 1 (may be `[]`) |
@@ -92,19 +110,20 @@ A SQLite file, created on the first run and ignored by version control (`*.db` i
 | `raw_html` | the row's `<tr>…</tr>` exactly as published, used for the append-only check |
 | `first_seen` | UTC time of the run that added the row |
 
-`UNIQUE(section, label, report_text, table_urls, report_urls)` makes sure the same publication can't be stored twice.
+`UNIQUE(page, section, label, report_text, table_urls, report_urls)` makes sure the same publication can't be stored twice for one page.
 
-**`runs`**: one row per run that wrote to the database. It records `fetched_at`, the page's own `page_changed` timestamp, `n_rows` and `n_added`.
+**`runs`**: one row per run that wrote to the database. It records `fetched_at`, the `page` path, the page's own `page_changed` timestamp, `n_rows` and `n_added`.
 
 Example queries:
 ```sh
-sqlite3 fellings.db "SELECT id, date, label FROM fellings ORDER BY date DESC LIMIT 10"
+sqlite3 fellings.db "SELECT id, date, label FROM fellings WHERE page = 'interventi-sugli-alberi-area-pubblica' ORDER BY date DESC LIMIT 10"
+sqlite3 fellings.db "SELECT page, section, count(*) FROM fellings GROUP BY page, section"
 sqlite3 fellings.db "SELECT f.id, f.date, r.value FROM fellings f, json_each(f.report_urls) r WHERE f.id = 12"
 sqlite3 fellings.db "SELECT id, first_seen, label FROM fellings WHERE first_seen > date('now', '-7 days')"
 sqlite3 fellings.db "SELECT * FROM runs ORDER BY id DESC LIMIT 5"
 ```
 
 ## Possible next steps
-- Also track the 2025 and 2024 archive pages: `/archivio-interventi-sugli-alberi-area-pubblica-anno-2025-0` and `-anno-2024`.
+- Plan for the yearly rollover. When the Comune moves the 2026 rows into an archive page, the current page will lose stored rows, and the strict check will stop with exit 2 by design.
 - Download new PDFs and extract the individual trees (street, species, tag number).
 - Send notifications by Telegram or email, and run the script on a schedule (cron or GitHub Actions). Treat exit code 2 as an alert too.

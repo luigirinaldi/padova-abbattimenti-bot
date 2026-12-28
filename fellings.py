@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Minimal tracker for tree-felling notices published by the Comune di Padova.
 
-Fetches the "interventi sugli alberi in area pubblica" page through the site's
-JSON API, parses its two tables (street trees / green areas) and stores the rows
-in a SQLite database (fellings.db).
+Fetches the "interventi sugli alberi in area pubblica" page (or another page
+with the same layout, chosen with --path, e.g. a yearly archive) through the
+site's JSON API, parses its two tables (street trees / green areas) and stores
+the rows in a SQLite database (fellings.db), separately for each page.
 
 The page is expected to only grow on top: for each table, the stored rows must
 reappear unchanged (same raw HTML, same order) at the bottom, and only the rows
@@ -18,12 +19,13 @@ import json
 import re
 import sqlite3
 import sys
+import urllib.parse
 import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
 
-API = "https://www.comune.padova.it/api/entity?path="
-PATH = "/interventi-sugli-alberi-area-pubblica"
+API = "https://www.comune.padova.it/api/entity?path=/"
+DEFAULT_PATH = "interventi-sugli-alberi-area-pubblica"
 DEFAULT_DB = Path(__file__).with_name("fellings.db")
 
 SECTIONS = ("street_trees", "green_areas")
@@ -31,9 +33,18 @@ HEADER_ROW = ("<tr><td><strong>Elenco alberi</strong></td>"
               "<td><strong>Informazioni sugli alberi</strong></td></tr>")
 ROW_TAGS = {"td", "a", "br"}   # the only tags allowed inside a data row
 
+# Special case for the older reports (the 2024 archive): their links point to old
+# padovanet.it pages instead of PDFs, and one link has target="_blank". On
+# comune.padova.it those pages are redirects to the PDF; the API returns them as
+# {"is_redirected": true, "redirect": "/sites/default/files/....pdf"}.
+# Only with --follow-redirects are such links accepted, and each one is resolved to
+# its PDF before a new row is stored. Without the flag the rules stay strict.
+LEGACY_HOSTS = {"padovanet.it", "www.padovanet.it"}
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS fellings (
     id          INTEGER PRIMARY KEY,   -- assigned by SQLite
+    page        TEXT NOT NULL,         -- page path, e.g. interventi-sugli-alberi-area-pubblica
     section     TEXT NOT NULL,         -- street_trees | green_areas
     seq         INTEGER NOT NULL,      -- position from the bottom of the table (oldest = 0)
     label       TEXT NOT NULL,         -- text of column 1, Italian as on the site
@@ -44,12 +55,13 @@ CREATE TABLE IF NOT EXISTS fellings (
     republished INTEGER NOT NULL,      -- 1 if the label says "già pubblicato in data ..."
     raw_html    TEXT NOT NULL,         -- the row's <tr>...</tr> exactly as published
     first_seen  TEXT NOT NULL,         -- UTC time of the run that added the row
-    UNIQUE (section, seq),
-    UNIQUE (section, label, report_text, table_urls, report_urls)
+    UNIQUE (page, section, seq),
+    UNIQUE (page, section, label, report_text, table_urls, report_urls)
 );
 CREATE TABLE IF NOT EXISTS runs (
     id           INTEGER PRIMARY KEY,
     fetched_at   TEXT NOT NULL,
+    page         TEXT NOT NULL,        -- page path that was fetched
     page_changed TEXT,                 -- the page's own last-modified timestamp
     n_rows       INTEGER NOT NULL,
     n_added      INTEGER NOT NULL
@@ -61,6 +73,21 @@ COLUMNS = ("section", "seq", "label", "report_text", "table_urls", "report_urls"
 
 class SpecError(Exception):
     """The page does not match the expected layout."""
+
+
+def is_pdf(url):
+    return url.startswith("https://") and url.lower().endswith(".pdf")
+
+
+def resolve_redirect(url):
+    """Special case for the older reports: return the PDF a padovanet.it page link redirects to."""
+    if is_pdf(url):
+        return url
+    d = fetch_page(urllib.parse.urlsplit(url).path.lstrip("/"))
+    target = urllib.parse.urljoin("https://www.comune.padova.it/", d.get("redirect") or "")
+    if not (d.get("is_redirected") and is_pdf(target)):
+        raise SpecError(f"{url} does not redirect to a PDF (API answer: {json.dumps(d)[:200]})")
+    return target
 
 
 def fetch_page(path):
@@ -100,9 +127,10 @@ class TableParser(HTMLParser):
     Raises SpecError on any structure it does not expect.
     """
 
-    def __init__(self, html):
+    def __init__(self, html, follow_redirects=False):
         super().__init__(convert_charrefs=True)
         self.html = html
+        self.follow_redirects = follow_redirects
         self.line_starts = [0] + [m.end() for m in re.finditer("\n", html)]
         self.tables = []
         self.heading = ""          # last <strong> text seen outside a table
@@ -149,7 +177,8 @@ class TableParser(HTMLParser):
         elif tag == "a":
             if self.link is not None:
                 self.fail("nested <a>")
-            if [k for k, _ in attrs] != ["href"]:
+            keys = [k for k, _ in attrs if not (self.follow_redirects and k == "target")]  # older reports
+            if keys != ["href"]:
                 self.fail(f"<a> with attributes {[k for k, _ in attrs]}, expected only href")
             self.link = {"url": dict(attrs)["href"], "text": []}
         elif tag == "br":
@@ -228,9 +257,9 @@ def identity(r):
     return (r["section"], r["label"], r["report_text"], tuple(r["table_urls"]), tuple(r["report_urls"]))
 
 
-def parse_rows(html):
+def parse_rows(html, follow_redirects=False):
     """Parse and validate the page; rows are returned in page order (newest first)."""
-    p = TableParser(html)
+    p = TableParser(html, follow_redirects)
     p.feed(html)
     p.close()
 
@@ -258,7 +287,8 @@ def parse_rows(html):
             if not report_links:
                 raise SpecError(f"{where}: no report link in the second column: {r['raw_html'][:200]!r}")
             for url, _ in table_links + report_links:
-                if not (url.startswith("https://") and url.lower().endswith(".pdf")):
+                legacy = follow_redirects and urllib.parse.urlsplit(url).hostname in LEGACY_HOSTS
+                if not (is_pdf(url) or legacy):
                     raise SpecError(f"{where}: link is not an https PDF: {url!r}")
             rows.append({
                 "section": section,
@@ -297,8 +327,8 @@ def check_append_only(old, new):
     return added
 
 
-def load_rows(db):
-    """Stored rows in page order (read-only); [] if there is no database yet."""
+def load_rows(db, page):
+    """Stored rows of one page, in page order (read-only); [] if there are none yet."""
     if not db.exists():
         return []
     con = sqlite3.connect(db.resolve().as_uri() + "?mode=ro", uri=True)
@@ -307,7 +337,7 @@ def load_rows(db):
         if not con.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'fellings'").fetchone():
             return []
         rows = [dict(r) for r in con.execute(
-            "SELECT id, " + ", ".join(COLUMNS) + " FROM fellings ORDER BY section, seq DESC")]
+            "SELECT id, " + ", ".join(COLUMNS) + " FROM fellings WHERE page = ? ORDER BY section, seq DESC", (page,))]
     finally:
         con.close()
     for r in rows:
@@ -317,22 +347,22 @@ def load_rows(db):
     return rows
 
 
-def save(db, added, n_rows, page_changed):
+def save(db, page, added, n_rows, page_changed):
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
-    insert = (f"INSERT INTO fellings ({', '.join(COLUMNS)}, first_seen) "
-              f"VALUES ({', '.join(':' + c for c in COLUMNS)}, :first_seen)")
+    insert = (f"INSERT INTO fellings (page, {', '.join(COLUMNS)}, first_seen) "
+              f"VALUES (:page, {', '.join(':' + c for c in COLUMNS)}, :first_seen)")
     con = sqlite3.connect(db)
     try:
         con.executescript(SCHEMA)
         with con:  # one transaction
             # Insert in date order so ids roughly follow publication order.
             for r in sorted(added, key=lambda r: (r["date"] or "", r["seq"])):
-                params = {**r, "first_seen": now,
+                params = {**r, "page": page, "first_seen": now,
                           "table_urls": json.dumps(r["table_urls"], ensure_ascii=False),
                           "report_urls": json.dumps(r["report_urls"], ensure_ascii=False)}
                 r["id"] = con.execute(insert, params).lastrowid
-            con.execute("INSERT INTO runs (fetched_at, page_changed, n_rows, n_added) VALUES (?, ?, ?, ?)",
-                        (now, page_changed, n_rows, len(added)))
+            con.execute("INSERT INTO runs (fetched_at, page, page_changed, n_rows, n_added)"
+                        " VALUES (?, ?, ?, ?, ?)", (now, page, page_changed, n_rows, len(added)))
     finally:
         con.close()
 
@@ -345,16 +375,26 @@ def fmt(r):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--path", default=DEFAULT_PATH,
+                    help="page to track, the part after comune.padova.it/, e.g. "
+                         f"archivio-interventi-sugli-alberi-area-pubblica-anno-2025-0 (default: {DEFAULT_PATH})")
     ap.add_argument("--db", type=Path, default=DEFAULT_DB, help="SQLite database file")
     ap.add_argument("--dry-run", action="store_true", help="do not write to the database")
+    ap.add_argument("--follow-redirects", action="store_true",
+                    help="special case for the older reports (2024 archive): accept links to "
+                         "padovanet.it pages and store the PDF each one redirects to")
     ap.add_argument("--from-file", type=Path, help="use a saved API JSON instead of fetching")
     args = ap.parse_args()
 
     try:
-        old = load_rows(args.db)
-        page = json.loads(args.from_file.read_text()) if args.from_file else fetch_page(PATH)
-        new = parse_rows(extract_html(page))
+        old = load_rows(args.db, args.path)
+        page = json.loads(args.from_file.read_text()) if args.from_file else fetch_page(args.path)
+        new = parse_rows(extract_html(page), args.follow_redirects)
         added = check_append_only(old, new)
+        if args.follow_redirects:  # older reports: one API request per legacy link of a new row
+            for r in added:
+                r["table_urls"] = [resolve_redirect(u) for u in r["table_urls"]]
+                r["report_urls"] = [resolve_redirect(u) for u in r["report_urls"]]
     except SpecError as e:
         print(f"ERROR: the page does not match the expected layout: {e}", file=sys.stderr)
         return 2
@@ -365,17 +405,17 @@ def main():
     page_changed = page.get("data", {}).get("changed")
     if not args.dry_run:
         try:
-            save(args.db, added, len(new), page_changed)
+            save(args.db, args.path, added, len(new), page_changed)
         except sqlite3.Error as e:
             print(f"ERROR: database: {e}", file=sys.stderr)
             return 2
 
     if not old:
-        print(f"First run: {len(new)} rows.")
+        print(f"First run for {args.path}: {len(new)} rows.")
     for r in sorted(added, key=lambda r: (r["date"] or "", r["seq"])):
         print("+ NEW  " + fmt(r))
     if not added:
-        print(f"No changes ({len(new)} rows, page last modified {page_changed}).")
+        print(f"No changes in {args.path} ({len(new)} rows, page last modified {page_changed}).")
     return 1 if added else 0
 
 
