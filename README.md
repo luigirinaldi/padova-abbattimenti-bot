@@ -53,14 +53,14 @@ The labels stay in Italian, exactly as they appear on the site.
 
 ## Telegram message
 
-`--send` announces new rows in one Italian message, with each row's label and PDF links:
+`--send` announces new rows in one Italian message, with the label and PDF links of the newest one:
 ```sh
 TELEGRAM_TOKEN=… TELEGRAM_CHAT_ID=@channelname uv run fellings.py --send
 ```
 
 - Nothing is sent if there are no new rows, or on a page's first run, when every row would count as new.
 - The rows are inserted, then the message is sent, then the database is committed. If the database or Telegram fails, the script exits with 2 and stores nothing, so the next run tries again.
-- Telegram allows 4096 characters per message. Rows that don't fit are replaced by "… e altri N", and the message always ends with a link to the page.
+- If there is more than one new row, the message shows the newest and then how many others there are ("… e altri N"). It always ends with a link to the page.
 
 To test the real Telegram bot, run `tests/send_test.sh` with the same two variables. It builds a small database from a cached page, finds the one new row in a second cached page, and **really sends it** to the channel, labelled "PROVA del bot, non è un vero abbattimento". It doesn't touch `fellings.db`.
 

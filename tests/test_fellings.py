@@ -269,10 +269,10 @@ def test_message_links_and_escaping() -> None:
                               f' | <a href="{PDF}2.pdf">Relazione 2</a>')
 
 
-def test_long_message_is_cut_to_the_limit() -> None:
-    added = [parse(row(f"Abbattimento {i}.", REPORT)) for i in range(100)]
-    text = fellings.telegram_message(added, "p")
-    shown = text.count("Abbattimento ")
-    assert 0 < shown < 100 and f"… e altri {100 - shown}\n" in text
-    assert fellings.MESSAGE_LIMIT - 300 < len(text) <= fellings.MESSAGE_LIMIT
-    assert text.endswith('<a href="https://www.comune.padova.it/p">Pagina del Comune</a>')
+@pytest.mark.parametrize("others, more", [(0, ""), (1, "… e un altro\n\n"), (2, "… e altri 2\n\n")])
+def test_message_shows_the_newest_and_counts_the_others(others: int, more: str) -> None:
+    newest = parse(row("Nuovo", REPORT))
+    message = fellings.telegram_message([parse(row("Vecchio", REPORT))] * others + [newest], "p")
+    assert message == ("<b>Nuovi abbattimenti di alberi pubblicati</b>\n\n"
+                       f"{newest.to_message()}\n\n{more}"
+                       '<a href="https://www.comune.padova.it/p">Pagina del Comune</a>')

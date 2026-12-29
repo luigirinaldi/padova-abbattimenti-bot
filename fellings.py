@@ -25,6 +25,8 @@ import sqlite3
 import sys
 import urllib.parse
 import urllib.request
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import asdict, dataclass
 from enum import Enum
 from html import escape, unescape
@@ -68,8 +70,6 @@ LINK = re.compile(r'<a href="([^"]+)">(.*?)</a>', re.S)
 # Only with --follow-redirects are such links accepted, and each one is resolved to
 # its PDF before a new row is stored. Without the flag the rules stay strict.
 LEGACY_HOSTS = {"padovanet.it", "www.padovanet.it"}
-
-MESSAGE_LIMIT = 4096   # Telegram's maximum message length
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS fellings (
@@ -284,43 +284,39 @@ def load_rows(db: Path, page: str) -> dict[Section, list[StoredRow]]:
         con.close()
 
 
-def save(db: Path, page: str, added: list[Felling], n_rows: int, page_changed: str | None,
-         message: str | None) -> None:
-    """Insert the new rows, send the message, then commit: if anything fails, nothing is stored."""
-    now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+@contextmanager
+def transaction(db: Path) -> Iterator[sqlite3.Connection]:
+    """The database, created if needed: committed at the end of the block, rolled back if anything fails in it."""
     con = sqlite3.connect(db)
     try:
         con.executescript(SCHEMA)
-        with con:  # one transaction, rolled back on any exception
-            for f in added:
-                row = {"page": page, **asdict(f), "section": f.section.key, "first_seen": now}
-                row |= {k: json.dumps(row[k], ensure_ascii=False) for k in ("table_urls", "report_urls")}
-                con.execute(f"INSERT INTO fellings ({', '.join(row)}) VALUES (:{', :'.join(row)})", row)
-            con.execute("INSERT INTO runs (fetched_at, page, page_changed, n_rows, n_added)"
-                        " VALUES (?, ?, ?, ?, ?)", (now, page, page_changed, n_rows, len(added)))
-            if message:
-                asyncio.run(send_telegram(message))
+        with con:
+            yield con
     finally:
         con.close()
+
+
+def save(con: sqlite3.Connection, page: str, added: list[Felling], n_rows: int, page_changed: str | None) -> None:
+    """Insert the new rows and a line in the runs table."""
+    now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    for f in added:
+        row = {"page": page, **asdict(f), "section": f.section.key, "first_seen": now}
+        row |= {k: json.dumps(row[k], ensure_ascii=False) for k in ("table_urls", "report_urls")}
+        con.execute(f"INSERT INTO fellings ({', '.join(row)}) VALUES (:{', :'.join(row)})", row)
+    con.execute("INSERT INTO runs (fetched_at, page, page_changed, n_rows, n_added)"
+                " VALUES (?, ?, ?, ?, ?)", (now, page, page_changed, n_rows, len(added)))
 
 
 # --- Telegram ---
 
 def telegram_message(added: list[Felling], path: str) -> str:
-    """One Italian message (Telegram HTML); fellings that don't fit in MESSAGE_LIMIT become a count."""
-    blocks = [f.to_message() for f in added]
-
-    def build(shown: int) -> str:
-        rest = len(blocks) - shown
-        return "\n\n".join(["<b>Nuovi abbattimenti di alberi pubblicati</b>",
-                            *blocks[:shown],
-                            *([f"… e altri {rest}"] if rest else []),
-                            f'<a href="{escape(SITE + path)}">Pagina del Comune</a>'])
-
-    shown = len(blocks)
-    while len(build(shown)) > MESSAGE_LIMIT:
-        shown -= 1
-    return build(shown)
+    """One Italian message (Telegram HTML): the newest felling, how many others, and a link to the page."""
+    *others, newest = added   # oldest first
+    parts = ["<b>Nuovi abbattimenti di alberi pubblicati</b>", newest.to_message()]
+    if others:
+        parts.append(f"… e altri {len(others)}" if len(others) > 1 else "… e un altro")
+    parts.append(f'<a href="{escape(SITE + path)}">Pagina del Comune</a>')
+    return "\n\n".join(parts)
 
 
 async def send_telegram(text: str) -> None:
@@ -368,10 +364,12 @@ def main() -> int:
         n_stored = sum(map(len, stored.values()))
         n_rows = n_stored + len(added)
         page_changed = page["data"].get("changed")
-        message = telegram_message(added, args.path) if args.send and n_stored and added else None
-        added.sort(key=lambda f: (f.date or "", f.seq))   # so ids roughly follow publication order
+        added.sort(key=lambda f: (f.date or "", f.seq))   # oldest first, so ids roughly follow publication order
         if not args.dry_run:
-            save(args.db, args.path, added, n_rows, page_changed, message)
+            with transaction(args.db) as con:
+                save(con, args.path, added, n_rows, page_changed)
+                if args.send and n_stored and added:   # before the commit: a failed send undoes the insert
+                    asyncio.run(send_telegram(telegram_message(added, args.path)))
     except SpecError as e:
         print(f"ERROR: the page does not match the expected layout: {e}", file=sys.stderr)
         return 2
