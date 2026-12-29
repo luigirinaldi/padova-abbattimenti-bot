@@ -16,8 +16,8 @@ The project is managed with [uv](https://docs.astral.sh/uv/). `uv run` creates `
 uv run fellings.py                       # fetch, check, print new rows, store them in fellings.db
 uv run fellings.py --path archivio-interventi-sugli-alberi-area-pubblica-anno-2025-0   # track another page
 uv run fellings.py --path archivio-interventi-sugli-alberi-area-pubblica-anno-2024 --follow-redirects   # older reports
-uv run fellings.py --message msg.txt     # also write a Telegram message to msg.txt if there are new rows
-uv run fellings.py --dry-run             # same, but open the db read-only and write nothing
+uv run fellings.py --send                # also send new rows to Telegram
+uv run fellings.py --dry-run             # same, but open the db read-only, write and send nothing
 uv run fellings.py --from-file page.json # use a saved API response (offline testing)
 uv run fellings.py --db other.db         # use a different database file
 ./init.sh                                # delete fellings.db and rebuild it from the tracked pages
@@ -37,11 +37,11 @@ uv run fellings.py --db other.db         # use a different database file
 - A link that doesn't redirect to a PDF is an error (exit 2).
 - The first run of the 2024 archive takes about a minute. Later runs make no requests unless there are new rows.
 
-`fellings.py` uses only the standard library (Python ≥ 3.10, including `sqlite3`). The one dependency, [`python-telegram-bot`](https://python-telegram-bot.org/), is for `send.py`.
+The one dependency is [`python-telegram-bot`](https://python-telegram-bot.org/), used by `--send`. Everything else is the standard library (Python ≥ 3.10).
 
 Exit codes:
 - `0`: success, with or without new rows.
-- `2`: error. That covers network and database failures and **any** page that breaks the rules below. On an error nothing is written, so the script keeps failing until someone looks at the page.
+- `2`: error. That covers network, database and Telegram failures and **any** page that breaks the rules below. On an error nothing is written, so the script keeps failing until someone looks at the page.
 
 Example output (`#n` is the row's id in the database):
 ```
@@ -55,24 +55,21 @@ The labels stay in Italian, exactly as they appear on the site.
 
 ## Telegram message
 
-`--message FILE` prepares a message but doesn't send it. The file exists after the run only if there is something to send:
-- **New rows:** FILE holds one message in Italian, in Telegram's HTML format, with each new row's label and PDF links.
-- **No new rows, or an error:** there is no FILE. A leftover from an earlier run is deleted.
-- **First run of a page:** there is no FILE, because every row would count as new.
-
-Telegram allows 4096 characters per message. Rows that don't fit are replaced by "… e altri N", and the message always ends with a link to the page.
-
-`send.py` sends it, and exits non-zero if that fails:
+`--send` announces new rows in one Italian message, with each row's label and PDF links:
 ```sh
-TELEGRAM_TOKEN=… TELEGRAM_CHAT_ID=@channelname uv run send.py msg.txt
+TELEGRAM_TOKEN=… TELEGRAM_CHAT_ID=@channelname uv run fellings.py --send
 ```
+
+- Nothing is sent if there are no new rows, or on a page's first run, when every row would count as new.
+- The message is sent before the rows are stored. If sending fails, the script exits with 2 and stores nothing, so the next run tries again.
+- Telegram allows 4096 characters per message. Rows that don't fit are replaced by "… e altri N", and the message always ends with a link to the page.
 
 To test the whole chain, run `tests/send_test.sh` with the same two variables. It builds a small database from a cached page, finds the one new row in a second cached page, and **really sends it** to the channel, labelled "PROVA del bot, non è un vero abbattimento". It doesn't touch `fellings.db`.
 
 ## Daily run (GitHub Actions)
 
-`.github/workflows/track.yml` checks the current page once a day. If there are new rows it sends the message, then commits `fellings.db` to the `data` branch. That branch holds only the database.
-- **Sending fails:** the database isn't saved, so the next run finds the same rows and tries again.
+`.github/workflows/track.yml` checks the current page once a day. If there are new rows it sends them to Telegram. After every successful run it commits `fellings.db` to the `data` branch, which holds only the database.
+- **Sending fails:** the rows aren't stored, so the next run finds the same rows and tries again.
 - **Sending works but the push fails:** the next run sends the same message again.
 - **The database is missing:** the run fails. Otherwise it would count as a first run and announce nothing.
 

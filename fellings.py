@@ -11,13 +11,15 @@ reappear unchanged (same raw HTML, same order) at the bottom, and only the rows
 above them are new. Anything outside that, or outside the expected page layout,
 is an error and nothing is written.
 
-With --message FILE, new rows are also written to FILE as a Telegram message.
+With --send, new rows are also announced in one Telegram message.
 
 Exit codes: 0 = success (with or without new rows), 2 = error (network, database, layout).
 """
 import argparse
+import asyncio
 import datetime as dt
 import json
+import os
 import re
 import sqlite3
 import sys
@@ -26,6 +28,8 @@ import urllib.request
 from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
+
+from telegram import Bot, LinkPreviewOptions
 
 API = "https://www.comune.padova.it/api/entity?path=/"
 SITE = "https://www.comune.padova.it/"
@@ -402,25 +406,31 @@ def telegram_message(added, path):
             return text
 
 
+async def send_telegram(text):
+    async with Bot(os.environ["TELEGRAM_TOKEN"]) as bot:
+        await bot.send_message(os.environ["TELEGRAM_CHAT_ID"], text, parse_mode="HTML",
+                               link_preview_options=LinkPreviewOptions(is_disabled=True))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--path", default=DEFAULT_PATH,
                     help="page to track, the part after comune.padova.it/, e.g. "
                          f"archivio-interventi-sugli-alberi-area-pubblica-anno-2025-0 (default: {DEFAULT_PATH})")
     ap.add_argument("--db", type=Path, default=DEFAULT_DB, help="SQLite database file")
-    ap.add_argument("--dry-run", action="store_true", help="do not write to the database")
+    ap.add_argument("--dry-run", action="store_true", help="do not write to the database or send anything")
     ap.add_argument("--follow-redirects", action="store_true",
                     help="special case for the older reports (2024 archive): accept links to "
                          "padovanet.it pages and store the PDF each one redirects to")
-    ap.add_argument("--message", type=Path, metavar="FILE",
-                    help="write a Telegram message (HTML) to FILE if there are new rows; "
-                         "no file is left if there are none, or on a page's first run")
+    ap.add_argument("--send", action="store_true",
+                    help="send new rows to Telegram, except on a page's first run; "
+                         "needs TELEGRAM_TOKEN and TELEGRAM_CHAT_ID in the environment")
     ap.add_argument("--from-file", type=Path, help="use a saved API JSON instead of fetching")
     args = ap.parse_args()
+    if args.send and not (os.environ.get("TELEGRAM_TOKEN") and os.environ.get("TELEGRAM_CHAT_ID")):
+        ap.error("--send needs TELEGRAM_TOKEN and TELEGRAM_CHAT_ID in the environment")
 
     try:
-        if args.message:  # never leave an old message around to be sent again
-            args.message.unlink(missing_ok=True)
         old = load_rows(args.db, args.path)
         page = json.loads(args.from_file.read_text()) if args.from_file else fetch_page(args.path)
         new = parse_rows(extract_html(page), args.follow_redirects)
@@ -429,13 +439,13 @@ def main():
             for r in added:
                 r["table_urls"] = [resolve_redirect(u) for u in r["table_urls"]]
                 r["report_urls"] = [resolve_redirect(u) for u in r["report_urls"]]
-        # Written before the rows are stored: if this fails, the next run finds them again.
-        if args.message and old and added:
-            args.message.write_text(telegram_message(added, args.path))
+        # Sent before the rows are stored: if this fails, the next run finds them again.
+        if args.send and old and added and not args.dry_run:
+            asyncio.run(send_telegram(telegram_message(added, args.path)))
     except SpecError as e:
         print(f"ERROR: the page does not match the expected layout: {e}", file=sys.stderr)
         return 2
-    except Exception as e:  # database, network, JSON
+    except Exception as e:  # database, network, JSON, Telegram
         print(f"ERROR: {e}", file=sys.stderr)
         return 2
 

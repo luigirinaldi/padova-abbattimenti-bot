@@ -12,8 +12,6 @@ trap 'rm -rf "$tmp"' EXIT
 uv run fellings.py --db "$tmp/test.db" --from-file tests/page_before.json
 
 # The same page with one more row on top: exactly one new felling.
-uv run fellings.py --db "$tmp/test.db" --from-file tests/page_after.json --message "$tmp/msg.txt" | tee "$tmp/log"
+uv run fellings.py --db "$tmp/test.db" --from-file tests/page_after.json --send | tee "$tmp/log"
 [ "$(grep -c '^+ NEW' "$tmp/log")" -eq 1 ]
-
-uv run send.py "$tmp/msg.txt"
 echo "OK: 1 new felling found and sent to $TELEGRAM_CHAT_ID"

@@ -23,21 +23,16 @@ jobs:
           path: data
       - uses: astral-sh/setup-uv@v10.4.2
 
-      - name: Check the page
-        run: |
-          test -s data/fellings.db   # without it this would be a silent first run
-          uv run --locked fellings.py --db data/fellings.db --message msg.txt
-
-      - name: Send to Telegram
-        if: hashFiles('msg.txt') != ''
+      - name: Check the page and send new fellings
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: uv run --locked send.py msg.txt
+        run: |
+          test -s data/fellings.db   # without it this would be a silent first run
+          uv run --locked fellings.py --db data/fellings.db --send
 
-      # Only reached if sending worked: otherwise the next run finds the same rows and retries.
+      # Every successful run is saved, because each one adds a line to the runs table.
       - name: Save the database
-        if: hashFiles('msg.txt') != ''
         working-directory: data
         run: |
           git config user.name "github-actions[bot]"
