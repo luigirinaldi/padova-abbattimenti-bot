@@ -5,7 +5,9 @@ description = "Track tree-felling notices published by the Comune di Padova"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
+    "pdfplumber>=0.11.10",
     "python-telegram-bot>=22.8",
+    "pyyaml>=6.0.5",
     "sqlalchemy>=2.0.59",
 ]
 
