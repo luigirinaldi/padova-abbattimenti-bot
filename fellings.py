@@ -366,6 +366,7 @@ def main() -> int:
     Base.metadata.create_all(engine)
     # One transaction: committed at the end of the block, undone if anything in it fails.
     with Session(engine, expire_on_commit=False) as session, session.begin():
+      first_run = session.scalar(sa.select(Run.id).where(Run.page == args.path).limit(1)) is None
       stored = session.scalars(sa.select(Felling).where(Felling.page == args.path).order_by(Felling.seq)).all()
       added: list[Felling] = []
       for table in tables:
@@ -383,7 +384,7 @@ def main() -> int:
       if not args.dry_run:
         session.add_all([*added, Run(args.path, page_changed, n_rows, len(added))])
         session.flush()  # insert now, so that database errors come before sending
-        if args.send and stored and added:
+        if args.send and added and not first_run:
           asyncio.run(send_telegram(telegram_message(added, args.path)))
   except SpecError as e:
     print(f"ERROR: the page does not match the expected layout: {e}", file=sys.stderr)
@@ -398,7 +399,7 @@ def main() -> int:
     print(f"ERROR: {e}", file=sys.stderr)
     return 2
 
-  if not stored:
+  if first_run:
     print(f"First run for {args.path}: {n_rows} rows.")
   for f in added:
     print(f"+ NEW  {f}")

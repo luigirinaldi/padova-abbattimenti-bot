@@ -91,6 +91,8 @@ Setup:
    ```
 4. Start the workflow once by hand from the Actions tab to check that it passes. It only sends something if there are new rows, so use `tests/send_test.sh` to check the bot itself.
 
+Once a year the run fails on purpose and needs a manual step: see [YEARLY_ROLLOVER.md](YEARLY_ROLLOVER.md).
+
 GitHub emails you when a run fails. In public repositories it also disables scheduled workflows after 60 days without repository activity.
 
 ## Data source
@@ -164,5 +166,4 @@ sqlite3 fellings.db "SELECT * FROM runs ORDER BY id DESC LIMIT 5"
 ```
 
 ## Possible next steps
-- Plan for the yearly rollover. When the Comune moves the 2026 rows into an archive page, the current page will lose stored rows, and the strict check will stop with exit 2 by design.
 - Download new PDFs and extract the individual trees (street, species, tag number).

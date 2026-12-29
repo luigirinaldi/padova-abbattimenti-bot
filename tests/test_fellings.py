@@ -102,6 +102,16 @@ def test_new_row_is_stored_and_sent_once(tracker: Tracker) -> None:
   assert "PROVA del bot" in tracker.sent[0] and "Alberature stradali" in tracker.sent[0]
 
 
+def test_first_row_after_an_empty_page_is_sent(tracker: Tracker) -> None:
+  """In January the page may be empty when the database is rebuilt."""
+  empty = BEFORE
+  for tr in (STREET_NEW, STREET_OLD, GREEN_NEW, GREEN_OLD):
+    empty = empty.replace(tr, "")
+  assert tracker.run(empty) == 0
+  assert tracker.run(empty.replace(HEADER_ROW, HEADER_ROW + ADDED, 1)) == 0
+  assert len(tracker.rows()) == 1 and len(tracker.sent) == 1
+
+
 def test_failed_send_stores_nothing_and_is_retried(tracker: Tracker) -> None:
   tracker.run(BEFORE)
   tracker.telegram_down = True
