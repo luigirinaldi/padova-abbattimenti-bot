@@ -148,7 +148,7 @@ A SQLite file, created on the first run and ignored by version control (`*.db` i
 | `date` | first `dd/mm/yyyy` date in the label, as `YYYY-MM-DD` (may be NULL) |
 | `republished` | 1 if the label says `già pubblicato in data …` |
 | `raw_html` | the row's `<tr>…</tr>` exactly as published, used for the append-only check |
-| `first_seen` | UTC time of the run that added the row |
+| `first_seen` | time of the run that added the row, in UTC |
 
 `UNIQUE(page, section, label, report_text, table_urls, report_urls)` makes sure the same publication can't be stored twice for one page.
 

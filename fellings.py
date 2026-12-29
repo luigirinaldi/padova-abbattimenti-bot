@@ -90,6 +90,11 @@ def fetch_page(path: str) -> dict[str, Any]:
     return answer
 
 
+def last_modified(page: dict[str, Any]) -> dt.datetime:
+    """The page's own last-modified time, in UTC."""
+    return dt.datetime.fromisoformat(page["data"]["changed"]).astimezone(dt.timezone.utc)
+
+
 def extract_html(page: dict[str, Any]) -> str:
     """The HTML with the two tables, from its fixed place in the API JSON."""
     try:
@@ -118,21 +123,24 @@ def clean(s: str) -> str:
     return " ".join(unescape(s).replace("\u200b", " ").split())
 
 
-def iso_date(text: str) -> str | None:
-    """First dd/mm/yyyy date in the text, as YYYY-MM-DD (or None)."""
+def find_date(text: str) -> dt.date | None:
+    """First dd/mm/yyyy date in the text (or None)."""
     m = re.search(r"(\d{1,2})/(\d{1,2})/(\d{4})", text)
     try:
-        return dt.date(int(m[3]), int(m[2]), int(m[1])).isoformat() if m else None
+        return dt.date(int(m[3]), int(m[2]), int(m[1])) if m else None
     except ValueError:
         return None
 
 
-def utc_now() -> str:
-    return dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+def utc_now() -> dt.datetime:
+    return dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
 
 
 class Base(MappedAsDataclass, DeclarativeBase):
-    """Subclasses are both dataclasses and database tables."""
+    """Subclasses are both dataclasses and database tables.
+
+    SQLite has no time zones: store every datetime in UTC, it is read back without one.
+    """
     type_annotation_map = {
         Section: sa.Enum(Section, values_callable=lambda sections: [s.key for s in sections]),
         list[str]: sa.JSON,
@@ -150,7 +158,7 @@ class Felling(Base):
     # Set when the row is stored
     id: Mapped[int] = mapped_column(init=False, primary_key=True)
     page: Mapped[str] = mapped_column(init=False)   # page path, as in --path
-    first_seen: Mapped[str] = mapped_column(init=False, insert_default=utc_now)
+    first_seen: Mapped[dt.datetime] = mapped_column(init=False, insert_default=utc_now)
 
     section: Mapped[Section]
     seq: Mapped[int]                 # position from the bottom of the table (oldest = 0)
@@ -158,7 +166,7 @@ class Felling(Base):
     report_text: Mapped[str]         # text of column 2, link texts joined with " | "
     table_urls: Mapped[list[str]]    # PDF links in column 1 (may be empty)
     report_urls: Mapped[list[str]]   # PDF links in column 2 (at least one)
-    date: Mapped[str | None]         # publication date from the label, YYYY-MM-DD
+    date: Mapped[dt.date | None]     # publication date from the label
     republished: Mapped[bool]        # the label says "già pubblicato in data ..."
     raw_html: Mapped[str]            # the row's <tr>...</tr> exactly as published
 
@@ -190,7 +198,7 @@ class Felling(Base):
         if not report_urls:
             fail("no report link in the second column")
         return cls(section=section, seq=seq, label=label, report_text=report_text,
-                   table_urls=table_urls, report_urls=report_urls, date=iso_date(label),
+                   table_urls=table_urls, report_urls=report_urls, date=find_date(label),
                    republished="già pubblicat" in label.lower(), raw_html=tr)
 
     def to_message(self) -> str:
@@ -211,9 +219,9 @@ class Run(Base):
     __tablename__ = "runs"
 
     id: Mapped[int] = mapped_column(init=False, primary_key=True)
-    fetched_at: Mapped[str] = mapped_column(init=False, insert_default=utc_now)
-    page: Mapped[str]                  # page path, as in --path
-    page_changed: Mapped[str | None]   # the page's own last-modified timestamp
+    fetched_at: Mapped[dt.datetime] = mapped_column(init=False, insert_default=utc_now)
+    page: Mapped[str]                   # page path, as in --path
+    page_changed: Mapped[dt.datetime]   # the page's own last-modified timestamp
     n_rows: Mapped[int]
     n_added: Mapped[int]
 
@@ -322,7 +330,7 @@ def main() -> int:
             for table in tables:
                 old = [f for f in stored if f.section is table.section]
                 added += table.strip_stored(old).parse(len(old), args.follow_redirects)
-            added.sort(key=lambda f: (f.date or "", f.seq))   # oldest first, so ids roughly follow publication order
+            added.sort(key=lambda f: (f.date or dt.date.min, f.seq))   # oldest first, so ids roughly follow publication order
             for f in added:
                 f.page = args.path
                 if args.follow_redirects:  # older reports: one API request per legacy link
@@ -330,7 +338,7 @@ def main() -> int:
                     f.report_urls = [resolve_redirect(u) for u in f.report_urls]
 
             n_rows = len(stored) + len(added)
-            page_changed = page["data"].get("changed")
+            page_changed = last_modified(page)
             if not args.dry_run:
                 session.add_all([*added, Run(args.path, page_changed, n_rows, len(added))])
                 session.flush()   # insert now, so that database errors come before sending

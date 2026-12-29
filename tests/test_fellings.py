@@ -2,6 +2,7 @@
 
 page_before.json is a small cached page with 2 rows per table; page_after.json has one more row on top.
 """
+import datetime as dt
 import json
 import sqlite3
 from pathlib import Path
@@ -45,7 +46,7 @@ class Tracker:
 
     def run(self, html: str, *options: str) -> int:
         self.page.write_text(json.dumps(
-            {"data": {"changed": "x", "information_partials": [{"text_body": {"processed": html}}]}}))
+            {"data": {"changed": "2026-12-17T15:48:24+01:00", "information_partials": [{"text_body": {"processed": html}}]}}))
         self.monkeypatch.setattr("sys.argv", ["fellings.py", "--db", str(self.db), "--from-file", str(self.page),
                                               "--send", *options])
         return fellings.main()
@@ -69,6 +70,18 @@ def test_first_run_stores_everything_and_sends_nothing(tracker: Tracker) -> None
     assert tracker.run(BEFORE) == 0
     assert len(tracker.rows()) == 4
     assert tracker.sent == []
+
+
+def test_dates_are_stored_as_dates_and_utc_times(tracker: Tracker) -> None:
+    tracker.run(BEFORE)
+    con = sqlite3.connect(tracker.db)
+    dates = con.execute("SELECT date FROM fellings ORDER BY id").fetchall()
+    changed, fetched_at = con.execute("SELECT page_changed, fetched_at FROM runs").fetchone()
+    con.close()
+    assert dates == [("2026-08-18",), ("2026-10-21",), ("2026-10-29",), ("2026-12-03",)]
+    assert changed == "2026-12-17 14:48:24.000000"
+    age = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) - dt.datetime.fromisoformat(fetched_at)
+    assert abs(age) < dt.timedelta(minutes=1)
 
 
 def test_new_row_is_stored_and_sent_once(tracker: Tracker) -> None:
@@ -213,7 +226,7 @@ def test_row_with_all_fields() -> None:
     assert parse(tr) == Felling(
         section=Section.GREEN_AREAS, seq=0, label="Abbattimenti (tabella pubblicata in data 3/12/2026)",
         report_text="Censimento | Parere", table_urls=[f"{PDF}%20t.pdf"], report_urls=[f"{PDF}1.pdf", f"{PDF}2.pdf"],
-        date="2026-12-03", republished=False, raw_html=tr)
+        date=dt.date(2026, 12, 3), republished=False, raw_html=tr)
 
 
 def test_row_without_table_link_or_date() -> None:
@@ -223,7 +236,7 @@ def test_row_without_table_link_or_date() -> None:
 
 def test_republished_row() -> None:
     f = parse(row("Abbattimento (già pubblicato in data 18/8/2026)", REPORT))
-    assert (f.date, f.republished) == ("2026-08-18", True)
+    assert (f.date, f.republished) == (dt.date(2026, 8, 18), True)
 
 
 @pytest.mark.parametrize("tr", [
