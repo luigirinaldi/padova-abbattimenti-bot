@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Minimal tracker for tree-felling notices published by the Comune di Padova.
 
 Fetches the "interventi sugli alberi in area pubblica" page (or another page
@@ -13,7 +12,7 @@ is an error and nothing is written.
 
 With --send, new rows are also announced in one Telegram message.
 
-Exit codes: 0 = success (with or without new rows), 2 = error (network, database, layout).
+Exit codes: 0 = success (with or without new rows), 2 = error (network, database, Telegram, layout).
 """
 
 import argparse
@@ -29,12 +28,15 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from enum import Enum
 from html import escape, unescape
+from http.client import HTTPException
 from pathlib import Path
-from typing import Any, NoReturn
+from typing import Any, ClassVar, NoReturn
 
 import sqlalchemy as sa
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import DeclarativeBase, Mapped, MappedAsDataclass, Session, mapped_column
 from telegram import Bot, LinkPreviewOptions
+from telegram.error import TelegramError
 
 API = "https://www.comune.padova.it/api/entity?path=/"
 SITE = "https://www.comune.padova.it/"
@@ -59,10 +61,10 @@ class Section(Enum):
 HEADER_ROW = "<tr><td><strong>Elenco alberi</strong></td><td><strong>Informazioni sugli alberi</strong></td></tr>"
 
 # Regexes are enough because the layout is fixed: whatever they don't match is an error.
-TABLE = re.compile(r"<table[^>]*><tbody>(.*?)</tbody></table>", re.S)
-ROW = re.compile(r"<tr>.*?</tr>", re.S)
-CELLS = re.compile(r"<tr><td>(.*?)</td><td>(.*?)</td></tr>", re.S)
-LINK = re.compile(r'<a href="([^"]+)">(.*?)</a>', re.S)
+TABLE = re.compile(r"<table[^>]*><tbody>(.*?)</tbody></table>", re.DOTALL)
+ROW = re.compile(r"<tr>.*?</tr>", re.DOTALL)
+CELLS = re.compile(r"<tr><td>(.*?)</td><td>(.*?)</td></tr>", re.DOTALL)
+LINK = re.compile(r'<a href="([^"]+)">(.*?)</a>', re.DOTALL)
 
 # Special case for the older reports (the 2024 archive): their links point to old
 # padovanet.it pages instead of PDFs, and one link has target="_blank". On
@@ -94,7 +96,10 @@ def fetch_page(path: str) -> dict[str, Any]:
 
 def last_modified(page: dict[str, Any]) -> dt.datetime:
   """The page's own last-modified time, in UTC."""
-  return dt.datetime.fromisoformat(page["data"]["changed"]).astimezone(dt.timezone.utc)
+  try:
+    return dt.datetime.fromisoformat(page["data"]["changed"]).astimezone(dt.timezone.utc)
+  except (KeyError, TypeError, ValueError) as e:
+    raise SpecError(f"no valid date at data.changed in the API JSON ({type(e).__name__}: {e})") from e
 
 
 def extract_html(page: dict[str, Any]) -> str:
@@ -147,7 +152,7 @@ class Base(MappedAsDataclass, DeclarativeBase):
   SQLite has no time zones: store every datetime in UTC, it is read back without one.
   """
 
-  type_annotation_map = {
+  type_annotation_map: ClassVar[dict[Any, Any]] = {
     Section: sa.Enum(Section, values_callable=lambda sections: [s.key for s in sections]),
     list[str]: sa.JSON,
   }
@@ -254,7 +259,7 @@ class RawTable:
   @classmethod
   def from_html(cls, section: Section, before: str, table: str) -> "RawTable":
     """Check the heading (the last one in the HTML before the table) and the header row."""
-    headings = [h for h in map(clean, re.findall(r"<strong>(.*?)</strong>", before, re.S)) if h]
+    headings = [h for h in map(clean, re.findall(r"<strong>(.*?)</strong>", before, re.DOTALL)) if h]
     if not headings or section.title.upper() not in headings[-1].upper():
       raise SpecError(
         f"{section}: expected a heading with {section.title.upper()!r} before the table, found {headings[-1:]}"
@@ -383,7 +388,13 @@ def main() -> int:
   except SpecError as e:
     print(f"ERROR: the page does not match the expected layout: {e}", file=sys.stderr)
     return 2
-  except Exception as e:  # database, network, JSON, Telegram
+  except (
+    OSError,
+    HTTPException,
+    ValueError,
+    SQLAlchemyError,
+    TelegramError,
+  ) as e:  # network, JSON, database, Telegram
     print(f"ERROR: {e}", file=sys.stderr)
     return 2
 

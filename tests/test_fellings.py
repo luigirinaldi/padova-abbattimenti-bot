@@ -6,10 +6,12 @@ page_before.json is a small cached page with 2 rows per table; page_after.json h
 import datetime as dt
 import json
 import sqlite3
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 import pytest
+from telegram.error import TelegramError
 
 import fellings
 from fellings import HEADER_ROW, ROW, Felling, RawTable, Section, SpecError
@@ -38,7 +40,7 @@ class Tracker:
 
     async def fake_send(text: str) -> None:
       if self.telegram_down:
-        raise RuntimeError("Telegram is down")
+        raise TelegramError("Telegram is down")
       self.sent.append(text)
 
     monkeypatch.setattr(fellings, "send_telegram", fake_send)
@@ -231,6 +233,12 @@ def test_wrong_layout_is_rejected(html: str) -> None:
 def test_missing_html_is_rejected(page: dict[str, Any]) -> None:
   with pytest.raises(SpecError, match="has the page structure changed"):
     fellings.extract_html(page)
+
+
+@pytest.mark.parametrize("data", [{}, {"changed": None}, {"changed": "yesterday"}])
+def test_missing_last_modified_is_rejected(data: dict[str, Any]) -> None:
+  with pytest.raises(SpecError, match=r"data\.changed"):
+    fellings.last_modified({"data": data})
 
 
 # --- One row ---
