@@ -238,15 +238,13 @@ class RawTable:
 
         Takes the stored rows (oldest first) off the bottom; the table returned has only the new ones.
         """
-        html = self.html
-        for row in stored:
-            if not html.endswith(row.raw_html):
-                last = (ROW.findall(html) or ["nothing"])[-1]
-                raise SpecError(f"{self.section}: stored row #{row.id} was edited, moved or removed\n"
-                                f"  stored:        {row.raw_html[:300]}\n"
-                                f"  page has here: {last[:300]}")
-            html = html.removesuffix(row.raw_html)
-        return RawTable(self.section, html)
+        old = "".join(row.raw_html for row in reversed(stored))   # the page lists newest first
+        new = self.html.removesuffix(old)
+        if self.html != new + old:
+            missing = [f"#{row.id}" for row in stored if row.raw_html not in self.html]
+            raise SpecError(f"{self.section}: the stored rows are not all at the bottom of the table, unchanged: "
+                            + (f"{', '.join(missing)} edited or removed" if missing else "rows moved or inserted"))
+        return RawTable(self.section, new)
 
     def parse(self, first_seq: int, follow_redirects: bool = False) -> list[Felling]:
         """The rows as fellings, newest first; the bottom one gets seq = first_seq."""

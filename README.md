@@ -46,9 +46,7 @@ Exit codes:
 Example output:
 ```
 + NEW  [street_trees] 2027-01-05  Abbattimento albero (tabella pubblicata in data 05/01/2027)  -> https://…/Relazione%20test.pdf
-ERROR: the page does not match the expected layout: street_trees: stored row #61 was edited, moved or removed
-  stored:        <tr><td><a href="…">Abbattimenti alberi</a> (tabella pubblicata in data 21/10/2026)</td>…
-  page has here: <tr><td><a href="…">Abbattimenti alberi</a> (tabella pubblicata in data 22/10/2026)</td>…
+ERROR: the page does not match the expected layout: street_trees: the stored rows are not all at the bottom of the table, unchanged: #61 edited or removed
 ```
 
 The labels stay in Italian, exactly as they appear on the site.

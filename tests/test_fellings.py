@@ -10,7 +10,7 @@ from typing import Any, Callable
 import pytest
 
 import fellings
-from fellings import HEADER_ROW, ROW, Felling, Section, SpecError
+from fellings import HEADER_ROW, ROW, Felling, RawTable, Section, SpecError, StoredRow
 
 HERE = Path(__file__).parent
 PDF = "https://www.comune.padova.it/sites/default/files/x"
@@ -131,6 +131,34 @@ def test_unexpected_page_stores_and_sends_nothing(tracker: Tracker, html: str) -
     old = tracker.rows()
     assert tracker.run(html) == 2
     assert tracker.rows() == old and tracker.sent == []
+
+
+# --- The append-only check ---
+
+STORED = [StoredRow(1, "<tr>a</tr>"), StoredRow(2, "<tr>b</tr>")]   # oldest first; on the page: b, a
+
+
+def strip(html: str) -> str:
+    return RawTable(Section.STREET_TREES, html).strip_stored(STORED).html
+
+
+def test_only_the_new_rows_are_left() -> None:
+    assert strip("<tr>b</tr><tr>a</tr>") == ""
+    assert strip("<tr>d</tr><tr>c</tr><tr>b</tr><tr>a</tr>") == "<tr>d</tr><tr>c</tr>"
+
+
+@pytest.mark.parametrize("html, message", [
+    ("<tr>b</tr><tr>A</tr>", "#1 edited or removed"),
+    ("<tr>b</tr>", "#1 edited or removed"),
+    ("<tr>a</tr>", "#2 edited or removed"),
+    ("", "#1, #2 edited or removed"),
+    ("<tr>a</tr><tr>b</tr>", "rows moved or inserted"),
+    ("<tr>b</tr><tr>c</tr><tr>a</tr>", "rows moved or inserted"),
+    ("<tr>b</tr><tr>a</tr><tr>c</tr>", "rows moved or inserted"),
+])
+def test_changed_old_rows_are_rejected(html: str, message: str) -> None:
+    with pytest.raises(SpecError, match=message):
+        strip(html)
 
 
 # --- Page layout ---
