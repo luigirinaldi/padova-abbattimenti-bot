@@ -61,7 +61,7 @@ TELEGRAM_TOKEN=… TELEGRAM_CHAT_ID=@channelname TELEGRAM_DEV_CHAT_ID=-100… uv
 - Nothing goes to the public channel if there are no new rows, or on a page's first run, when every row would count as new.
 - The rows are inserted, then the message is sent, then the database is committed. If the database or Telegram fails, the script exits with 2 and stores nothing, so the next run tries again.
 - If there is more than one new row, the message shows the newest and then how many others there are ("… e altri N"). It always ends with a link to the page.
-- The dev channel (`TELEGRAM_DEV_CHAT_ID`) gets a message when a run fails, with the error, and when a run works but finds nothing new. The same bot posts in both channels.
+- The dev channel (`TELEGRAM_DEV_CHAT_ID`) gets a message when a run fails, with the error, and when a run works but finds nothing new. On GitHub Actions it includes a link to the workflow run. The same bot posts in both channels.
 
 To test the real Telegram bot, run `tests/send_test.sh` with the same three variables. It builds a small database from a cached page, finds the one new row in a second cached page, and **really sends it** to the channel, labelled "PROVA del bot, non è un vero abbattimento". It then sends a "No changes" and an error to the dev channel. It doesn't touch `fellings.db`.
 

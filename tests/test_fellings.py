@@ -48,6 +48,7 @@ class Tracker:
     monkeypatch.setenv("TELEGRAM_TOKEN", "x")
     monkeypatch.setenv(PUBLIC_CHAT, "x")
     monkeypatch.setenv(DEV_CHAT, "x")
+    monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
 
   def run(self, html: str, *options: str) -> int:
     self.page.write_text(

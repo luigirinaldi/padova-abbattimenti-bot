@@ -332,8 +332,15 @@ async def send_telegram(chat_variable: str, text: str) -> None:
 
 
 def send_dev(text: str) -> None:
-  """Send plain text to the dev channel, cut to fit Telegram's limit of 4096 characters."""
-  asyncio.run(send_telegram(DEV_CHAT, escape(text[:4000])))
+  """Send plain text to the dev channel, cut to fit Telegram's limit of 4096 characters.
+
+  On GitHub Actions, which sets the GITHUB_ variables, a link to the workflow run is added.
+  """
+  message = escape(text[:4000])
+  if run_id := os.environ.get("GITHUB_RUN_ID"):
+    url = f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{run_id}"
+    message += f'\n<a href="{escape(url)}">Workflow run</a>'
+  asyncio.run(send_telegram(DEV_CHAT, message))
 
 
 # --- Command line ---
