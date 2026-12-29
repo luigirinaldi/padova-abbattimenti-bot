@@ -108,22 +108,12 @@ def fetch_page(path):
 
 
 def extract_html(page):
-    """Join every 'processed' HTML string in the API JSON that contains a table."""
-    out = []
-
-    def walk(o):
-        if isinstance(o, dict):
-            for k, v in o.items():
-                if k == "processed" and isinstance(v, str) and "<table" in v:
-                    out.append(v)
-                else:
-                    walk(v)
-        elif isinstance(o, list):
-            for x in o:
-                walk(x)
-
-    walk(page)
-    return "\n".join(out)
+    """The HTML with the two tables, from its fixed place in the API JSON."""
+    try:
+        return page["data"]["information_partials"][0]["text_body"]["processed"]
+    except (KeyError, IndexError, TypeError) as e:
+        raise SpecError("no HTML at data.information_partials[0].text_body.processed in the API JSON "
+                        f"({type(e).__name__}: {e}); has the page structure changed?") from e
 
 
 def clean(s):

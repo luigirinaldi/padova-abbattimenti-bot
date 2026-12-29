@@ -95,7 +95,7 @@ The site is an Angular app, so its HTML pages are empty shells. The content come
 https://www.comune.padova.it/api/entity?path=/interventi-sugli-alberi-area-pubblica
 ```
 
-`data.changed` is the page's last-modified timestamp. The HTML is in `data.information_partials[*].text_body.processed`.
+`data.changed` is the page's last-modified timestamp. The HTML is in `data.information_partials[0].text_body.processed`; if it isn't there, the script fails with exit 2.
 
 ## Rules the page must follow
 
