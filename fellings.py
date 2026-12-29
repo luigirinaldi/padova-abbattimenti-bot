@@ -21,18 +21,18 @@ import datetime as dt
 import json
 import os
 import re
-import sqlite3
 import sys
 import urllib.parse
 import urllib.request
-from collections.abc import Iterator
-from contextlib import contextmanager
-from dataclasses import asdict, dataclass
+from collections.abc import Sequence
+from dataclasses import dataclass
 from enum import Enum
 from html import escape, unescape
 from pathlib import Path
-from typing import Any, NamedTuple, NoReturn
+from typing import Any, NoReturn
 
+import sqlalchemy as sa
+from sqlalchemy.orm import DeclarativeBase, Mapped, MappedAsDataclass, Session, mapped_column
 from telegram import Bot, LinkPreviewOptions
 
 API = "https://www.comune.padova.it/api/entity?path=/"
@@ -70,33 +70,6 @@ LINK = re.compile(r'<a href="([^"]+)">(.*?)</a>', re.S)
 # Only with --follow-redirects are such links accepted, and each one is resolved to
 # its PDF before a new row is stored. Without the flag the rules stay strict.
 LEGACY_HOSTS = {"padovanet.it", "www.padovanet.it"}
-
-SCHEMA = """
-CREATE TABLE IF NOT EXISTS fellings (
-    id          INTEGER PRIMARY KEY,   -- assigned by SQLite
-    page        TEXT NOT NULL,         -- page path, e.g. interventi-sugli-alberi-area-pubblica
-    section     TEXT NOT NULL,         -- street_trees | green_areas
-    seq         INTEGER NOT NULL,      -- position from the bottom of the table (oldest = 0)
-    label       TEXT NOT NULL,         -- text of column 1, Italian as on the site
-    report_text TEXT NOT NULL,         -- text of column 2, link texts joined with " | "
-    table_urls  TEXT NOT NULL,         -- JSON array of the PDF links in column 1 (may be [])
-    report_urls TEXT NOT NULL,         -- JSON array of the PDF links in column 2 (at least one)
-    date        TEXT,                  -- publication date from the label, YYYY-MM-DD
-    republished INTEGER NOT NULL,      -- 1 if the label says "già pubblicato in data ..."
-    raw_html    TEXT NOT NULL,         -- the row's <tr>...</tr> exactly as published
-    first_seen  TEXT NOT NULL,         -- UTC time of the run that added the row
-    UNIQUE (page, section, seq),
-    UNIQUE (page, section, label, report_text, table_urls, report_urls)
-);
-CREATE TABLE IF NOT EXISTS runs (
-    id           INTEGER PRIMARY KEY,
-    fetched_at   TEXT NOT NULL,
-    page         TEXT NOT NULL,        -- page path that was fetched
-    page_changed TEXT,                 -- the page's own last-modified timestamp
-    n_rows       INTEGER NOT NULL,
-    n_added      INTEGER NOT NULL
-);
-"""
 
 
 class SpecError(Exception):
@@ -154,18 +127,40 @@ def iso_date(text: str) -> str | None:
         return None
 
 
-@dataclass
-class Felling:
-    """One published notice: a row of the page and, with the same field names, of the database."""
-    section: Section
-    seq: int                 # position from the bottom of the table (oldest = 0)
-    label: str
-    report_text: str
-    table_urls: list[str]
-    report_urls: list[str]
-    date: str | None         # YYYY-MM-DD
-    republished: bool
-    raw_html: str
+def utc_now() -> str:
+    return dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+
+
+class Base(MappedAsDataclass, DeclarativeBase):
+    """Subclasses are both dataclasses and database tables."""
+    type_annotation_map = {
+        Section: sa.Enum(Section, values_callable=lambda sections: [s.key for s in sections]),
+        list[str]: sa.JSON,
+    }
+
+
+class Felling(Base):
+    """One published notice: a row of one of the page's tables."""
+    __tablename__ = "fellings"
+    __table_args__ = (
+        sa.UniqueConstraint("page", "section", "seq"),
+        sa.UniqueConstraint("page", "section", "label", "report_text", "table_urls", "report_urls"),
+    )
+
+    # Set when the row is stored
+    id: Mapped[int] = mapped_column(init=False, primary_key=True)
+    page: Mapped[str] = mapped_column(init=False)   # page path, as in --path
+    first_seen: Mapped[str] = mapped_column(init=False, insert_default=utc_now)
+
+    section: Mapped[Section]
+    seq: Mapped[int]                 # position from the bottom of the table (oldest = 0)
+    label: Mapped[str]               # text of column 1, Italian as on the site
+    report_text: Mapped[str]         # text of column 2, link texts joined with " | "
+    table_urls: Mapped[list[str]]    # PDF links in column 1 (may be empty)
+    report_urls: Mapped[list[str]]   # PDF links in column 2 (at least one)
+    date: Mapped[str | None]         # publication date from the label, YYYY-MM-DD
+    republished: Mapped[bool]        # the label says "già pubblicato in data ..."
+    raw_html: Mapped[str]            # the row's <tr>...</tr> exactly as published
 
     @classmethod
     def from_html(cls, section: Section, seq: int, tr: str, follow_redirects: bool = False) -> "Felling":
@@ -211,9 +206,16 @@ class Felling:
         return f"[{self.section}] {self.date or '----------'}  {self.label}  -> {'  '.join(self.report_urls)}"
 
 
-class StoredRow(NamedTuple):
-    id: int
-    raw_html: str
+class Run(Base):
+    """One run that stored its results."""
+    __tablename__ = "runs"
+
+    id: Mapped[int] = mapped_column(init=False, primary_key=True)
+    fetched_at: Mapped[str] = mapped_column(init=False, insert_default=utc_now)
+    page: Mapped[str]                  # page path, as in --path
+    page_changed: Mapped[str | None]   # the page's own last-modified timestamp
+    n_rows: Mapped[int]
+    n_added: Mapped[int]
 
 
 @dataclass
@@ -233,7 +235,7 @@ class RawTable:
             raise SpecError(f"{section}: first row is not the expected header: {table[:200]!r}")
         return cls(section, table.removeprefix(HEADER_ROW))
 
-    def strip_stored(self, stored: list[StoredRow]) -> "RawTable":
+    def strip_stored(self, stored: Sequence[Felling]) -> "RawTable":
         """The append-only check, on the literal HTML: new == (new - old) ++ old.
 
         Takes the stored rows (oldest first) off the bottom; the table returned has only the new ones.
@@ -263,48 +265,6 @@ def split_tables(html: str) -> tuple[RawTable, RawTable]:
     before_street, street, before_green, green, _ = parts
     return (RawTable.from_html(Section.STREET_TREES, before_street, street),
             RawTable.from_html(Section.GREEN_AREAS, before_green, green))
-
-
-# --- Database ---
-
-def load_rows(db: Path, page: str) -> dict[Section, list[StoredRow]]:
-    """The stored rows of one page, by section, oldest first (read-only)."""
-    stored: dict[Section, list[StoredRow]] = {section: [] for section in Section}
-    if not db.exists():
-        return stored
-    con = sqlite3.connect(db.resolve().as_uri() + "?mode=ro", uri=True)
-    try:
-        if con.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'fellings'").fetchone():
-            for section in Section:
-                rows = con.execute("SELECT id, raw_html FROM fellings WHERE page = ? AND section = ? ORDER BY seq",
-                                   (page, section.key))
-                stored[section] = [StoredRow(*row) for row in rows]
-        return stored
-    finally:
-        con.close()
-
-
-@contextmanager
-def transaction(db: Path) -> Iterator[sqlite3.Connection]:
-    """The database, created if needed: committed at the end of the block, rolled back if anything fails in it."""
-    con = sqlite3.connect(db)
-    try:
-        con.executescript(SCHEMA)
-        with con:
-            yield con
-    finally:
-        con.close()
-
-
-def save(con: sqlite3.Connection, page: str, added: list[Felling], n_rows: int, page_changed: str | None) -> None:
-    """Insert the new rows and a line in the runs table."""
-    now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
-    for f in added:
-        row = {"page": page, **asdict(f), "section": f.section.key, "first_seen": now}
-        row |= {k: json.dumps(row[k], ensure_ascii=False) for k in ("table_urls", "report_urls")}
-        con.execute(f"INSERT INTO fellings ({', '.join(row)}) VALUES (:{', :'.join(row)})", row)
-    con.execute("INSERT INTO runs (fetched_at, page, page_changed, n_rows, n_added)"
-                " VALUES (?, ?, ?, ?, ?)", (now, page, page_changed, n_rows, len(added)))
 
 
 # --- Telegram ---
@@ -350,25 +310,31 @@ def parse_args() -> argparse.Namespace:
 def main() -> int:
     args = parse_args()
     try:
-        stored = load_rows(args.db, args.path)
         page = json.loads(args.from_file.read_text()) if args.from_file else fetch_page(args.path)
-        added: list[Felling] = []
-        for table in split_tables(extract_html(page)):
-            old = stored[table.section]
-            added += table.strip_stored(old).parse(len(old), args.follow_redirects)
-        if args.follow_redirects:  # older reports: one API request per legacy link of a new row
-            for f in added:
-                f.table_urls = [resolve_redirect(u) for u in f.table_urls]
-                f.report_urls = [resolve_redirect(u) for u in f.report_urls]
+        tables = split_tables(extract_html(page))
 
-        n_stored = sum(map(len, stored.values()))
-        n_rows = n_stored + len(added)
-        page_changed = page["data"].get("changed")
-        added.sort(key=lambda f: (f.date or "", f.seq))   # oldest first, so ids roughly follow publication order
-        if not args.dry_run:
-            with transaction(args.db) as con:
-                save(con, args.path, added, n_rows, page_changed)
-                if args.send and n_stored and added:   # before the commit: a failed send undoes the insert
+        engine = sa.create_engine(f"sqlite:///{args.db}", hide_parameters=True)
+        Base.metadata.create_all(engine)
+        # One transaction: committed at the end of the block, undone if anything in it fails.
+        with Session(engine, expire_on_commit=False) as session, session.begin():
+            stored = session.scalars(sa.select(Felling).where(Felling.page == args.path).order_by(Felling.seq)).all()
+            added: list[Felling] = []
+            for table in tables:
+                old = [f for f in stored if f.section is table.section]
+                added += table.strip_stored(old).parse(len(old), args.follow_redirects)
+            added.sort(key=lambda f: (f.date or "", f.seq))   # oldest first, so ids roughly follow publication order
+            for f in added:
+                f.page = args.path
+                if args.follow_redirects:  # older reports: one API request per legacy link
+                    f.table_urls = [resolve_redirect(u) for u in f.table_urls]
+                    f.report_urls = [resolve_redirect(u) for u in f.report_urls]
+
+            n_rows = len(stored) + len(added)
+            page_changed = page["data"].get("changed")
+            if not args.dry_run:
+                session.add_all([*added, Run(args.path, page_changed, n_rows, len(added))])
+                session.flush()   # insert now, so that database errors come before sending
+                if args.send and stored and added:
                     asyncio.run(send_telegram(telegram_message(added, args.path)))
     except SpecError as e:
         print(f"ERROR: the page does not match the expected layout: {e}", file=sys.stderr)
@@ -377,7 +343,7 @@ def main() -> int:
         print(f"ERROR: {e}", file=sys.stderr)
         return 2
 
-    if not n_stored:
+    if not stored:
         print(f"First run for {args.path}: {n_rows} rows.")
     for f in added:
         print(f"+ NEW  {f}")

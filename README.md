@@ -17,7 +17,7 @@ uv run fellings.py                       # fetch, check, print new rows, store t
 uv run fellings.py --path archivio-interventi-sugli-alberi-area-pubblica-anno-2025-0   # track another page
 uv run fellings.py --path archivio-interventi-sugli-alberi-area-pubblica-anno-2024 --follow-redirects   # older reports
 uv run fellings.py --send                # also send new rows to Telegram
-uv run fellings.py --dry-run             # same, but open the db read-only, write and send nothing
+uv run fellings.py --dry-run             # same, but store and send nothing
 uv run fellings.py --from-file page.json # use a saved API response (offline testing)
 uv run fellings.py --db other.db         # use a different database file
 ./init.sh                                # delete fellings.db and rebuild it from the tracked pages
@@ -37,7 +37,7 @@ uv run fellings.py --db other.db         # use a different database file
 - A link that doesn't redirect to a PDF is an error (exit 2).
 - The first run of the 2024 archive takes about a minute. Later runs make no requests unless there are new rows.
 
-The one dependency is [`python-telegram-bot`](https://python-telegram-bot.org/), used by `--send`. Everything else is the standard library (Python ≥ 3.10).
+It uses [SQLAlchemy](https://www.sqlalchemy.org/) for the database and [`python-telegram-bot`](https://python-telegram-bot.org/) for `--send`.
 
 Exit codes:
 - `0`: success, with or without new rows.
@@ -131,7 +131,7 @@ A republication counts as a new row on top. For example, the poplar's notice rea
 
 ## Database (`fellings.db`)
 
-A SQLite file, created on the first run and ignored by version control (`*.db` in `.gitignore`). There is no migration: if the schema changes, rebuild it with `./init.sh`.
+A SQLite file, created on the first run and ignored by version control (`*.db` in `.gitignore`). The tables are defined by the `Felling` and `Run` classes in `fellings.py`. There is no migration: if they change, rebuild the file with `./init.sh`.
 
 **`fellings`**: one row per publication per page.
 

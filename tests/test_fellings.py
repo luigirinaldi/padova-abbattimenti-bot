@@ -10,7 +10,7 @@ from typing import Any, Callable
 import pytest
 
 import fellings
-from fellings import HEADER_ROW, ROW, Felling, RawTable, Section, SpecError, StoredRow
+from fellings import HEADER_ROW, ROW, Felling, RawTable, Section, SpecError
 
 HERE = Path(__file__).parent
 PDF = "https://www.comune.padova.it/sites/default/files/x"
@@ -93,7 +93,7 @@ def test_failed_send_stores_nothing_and_is_retried(tracker: Tracker) -> None:
 
 def test_dry_run_changes_nothing(tracker: Tracker) -> None:
     assert tracker.run(BEFORE, "--dry-run") == 0
-    assert not tracker.db.exists()
+    assert tracker.rows() == []
     tracker.run(BEFORE)
     assert tracker.run(AFTER, "--dry-run") == 0
     assert len(tracker.rows()) == 4 and tracker.sent == []
@@ -135,7 +135,14 @@ def test_unexpected_page_stores_and_sends_nothing(tracker: Tracker, html: str) -
 
 # --- The append-only check ---
 
-STORED = [StoredRow(1, "<tr>a</tr>"), StoredRow(2, "<tr>b</tr>")]   # oldest first; on the page: b, a
+def stored_row(id: int, raw_html: str) -> Felling:
+    f = Felling(section=Section.STREET_TREES, seq=id - 1, label="x", report_text="x", table_urls=[], report_urls=[],
+                date=None, republished=False, raw_html=raw_html)
+    f.id = id
+    return f
+
+
+STORED = [stored_row(1, "<tr>a</tr>"), stored_row(2, "<tr>b</tr>")]   # oldest first; on the page: b, a
 
 
 def strip(html: str) -> str:
