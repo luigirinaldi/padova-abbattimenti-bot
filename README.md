@@ -64,7 +64,15 @@ TELEGRAM_TOKEN=… TELEGRAM_CHAT_ID=@channelname uv run fellings.py --send
 - The rows are inserted, then the message is sent, then the database is committed. If the database or Telegram fails, the script exits with 2 and stores nothing, so the next run tries again.
 - Telegram allows 4096 characters per message. Rows that don't fit are replaced by "… e altri N", and the message always ends with a link to the page.
 
-To test the whole chain, run `tests/send_test.sh` with the same two variables. It builds a small database from a cached page, finds the one new row in a second cached page, and **really sends it** to the channel, labelled "PROVA del bot, non è un vero abbattimento". It doesn't touch `fellings.db`.
+To test the real Telegram bot, run `tests/send_test.sh` with the same two variables. It builds a small database from a cached page, finds the one new row in a second cached page, and **really sends it** to the channel, labelled "PROVA del bot, non è un vero abbattimento". It doesn't touch `fellings.db`.
+
+## Tests
+
+```sh
+uv run pytest
+```
+
+They run offline in under a second, with temporary databases and a fake Telegram. They cover whole runs (first run, new row, failed send, dry run), changes to old rows, wrong page layouts, malformed rows, the older reports and the message.
 
 ## Daily run (GitHub Actions)
 
