@@ -188,77 +188,76 @@ class Felling:
         return f"[{self.section}] {self.date or '----------'}  {self.label}  -> {'  '.join(self.report_urls)}"
 
 
-def parse_page(html, follow_redirects=False):
-    """All the fellings on the page, in page order (newest first in each table)."""
+def split_tables(html):
+    """Check the page layout; return {section: HTML of its rows}, without the header rows."""
     parts = TABLE.split(html)   # [before, table 1, between, table 2, after]
     if len(parts) != 5 or html.count("<table") != 2:
         raise SpecError(f"expected 2 plain tables, found {len(parts) // 2} (<table> tags: {html.count('<table')})")
 
-    fellings = []
+    tables = {}
     for (section, (title, _)), before, table in zip(SECTIONS.items(), parts[::2], parts[1::2]):
         headings = [h for h in map(clean, re.findall(r"<strong>(.*?)</strong>", before, re.S)) if h]
         if not headings or title not in headings[-1].upper():
             raise SpecError(f"{section}: expected a heading with {title!r} before the table, found {headings[-1:]}")
-        header, *rows = ROW.findall(table) or [""]
-        if header != HEADER_ROW:
-            raise SpecError(f"{section}: first row is not the expected header: {header[:200]!r}")
-        if ROW.sub("", table).strip():
-            raise SpecError(f"{section}: unexpected content between rows: {ROW.sub('', table).strip()[:200]!r}")
-        fellings += [Felling.from_html(section, seq, tr, follow_redirects)
-                     for seq, tr in zip(reversed(range(len(rows))), rows)]
-
-    seen = set()
-    for f in fellings:   # same columns as the UNIQUE constraint
-        key = (f.section, f.label, f.report_text, *f.table_urls, None, *f.report_urls)
-        if key in seen:
-            raise SpecError(f"{f.section}: duplicate row: {f.raw_html[:200]!r}")
-        seen.add(key)
-    return fellings
+        if not table.startswith(HEADER_ROW):
+            raise SpecError(f"{section}: first row is not the expected header: {table[:200]!r}")
+        tables[section] = table.removeprefix(HEADER_ROW)
+    return tables
 
 
-def check_append_only(old, new):
-    """new == (new - old) ++ old, per section, comparing raw HTML. Returns the new fellings."""
-    added = []
-    for section in SECTIONS:
-        o = [(id, raw) for id, s, raw in old if s == section]
-        n = [f for f in new if f.section == section]
-        k = len(n) - len(o)
-        if k < 0:
-            raise SpecError(f"{section}: page has {len(n)} rows but {len(o)} are stored; rows were removed")
-        for i, ((id, raw), f) in enumerate(zip(o, n[k:]), k):
-            if raw != f.raw_html:
-                raise SpecError(f"{section}: stored row #{id} should be at position {i} from the top, "
-                                f"but the HTML differs\n  stored: {raw[:300]}\n  page:   {f.raw_html[:300]}")
-        added += n[:k]
-    return added
+def strip_stored(section, html, stored):
+    """The append-only check, on the literal HTML: new == (new - old) ++ old.
+
+    Takes the stored rows (oldest first) off the bottom of the table; what is left is new.
+    """
+    for id, raw in stored:
+        if not html.endswith(raw):
+            raise SpecError(f"{section}: stored row #{id} was edited, moved or removed\n"
+                            f"  stored:        {raw[:300]}\n  page has here: {(ROW.findall(html) or ['nothing'])[-1][:300]}")
+        html = html.removesuffix(raw)
+    return html
+
+
+def parse_rows(section, html, first_seq, follow_redirects=False):
+    """Parse the HTML of consecutive rows, newest first; seq counts up from the last one."""
+    rows = ROW.findall(html)
+    if "".join(rows) != html:
+        raise SpecError(f"{section}: unexpected content between rows: {ROW.sub('', html)[:200]!r}")
+    return [Felling.from_html(section, first_seq + i, tr, follow_redirects)
+            for i, tr in reversed(list(enumerate(reversed(rows))))]
 
 
 def load_rows(db, page):
-    """Stored (id, section, raw_html) of one page, in page order (read-only); [] if there are none yet."""
+    """Stored (id, raw_html) of one page per section, oldest first (read-only)."""
+    stored = {section: [] for section in SECTIONS}
     if not db.exists():
-        return []
+        return stored
     con = sqlite3.connect(db.resolve().as_uri() + "?mode=ro", uri=True)
     try:
-        if not con.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'fellings'").fetchone():
-            return []
-        return con.execute("SELECT id, section, raw_html FROM fellings WHERE page = ? "
-                           "ORDER BY section, seq DESC", (page,)).fetchall()
+        if con.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'fellings'").fetchone():
+            for section, id, raw in con.execute(
+                    "SELECT section, id, raw_html FROM fellings WHERE page = ? ORDER BY seq", (page,)):
+                stored[section].append((id, raw))
+        return stored
     finally:
         con.close()
 
 
-def save(db, page, added, n_rows, page_changed):
+def save(db, page, added, n_rows, page_changed, message=None):
+    """Insert the new rows, send the message, then commit: if anything fails, nothing is stored."""
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     con = sqlite3.connect(db)
     try:
         con.executescript(SCHEMA)
-        with con:  # one transaction
+        with con:  # one transaction, rolled back on any exception
             for f in added:
                 row = {"page": page, **asdict(f), "first_seen": now}
                 row |= {k: json.dumps(row[k], ensure_ascii=False) for k in ("table_urls", "report_urls")}
                 con.execute(f"INSERT INTO fellings ({', '.join(row)}) VALUES (:{', :'.join(row)})", row)
             con.execute("INSERT INTO runs (fetched_at, page, page_changed, n_rows, n_added)"
                         " VALUES (?, ?, ?, ?, ?)", (now, page, page_changed, n_rows, len(added)))
+            if message:
+                asyncio.run(send_telegram(message))
     finally:
         con.close()
 
@@ -301,17 +300,24 @@ def main():
         ap.error("--send needs TELEGRAM_TOKEN and TELEGRAM_CHAT_ID in the environment")
 
     try:
-        old = load_rows(args.db, args.path)
+        stored = load_rows(args.db, args.path)
         page = json.loads(args.from_file.read_text()) if args.from_file else fetch_page(args.path)
-        new = parse_page(extract_html(page), args.follow_redirects)
-        added = check_append_only(old, new)
+        added = []
+        for section, html in split_tables(extract_html(page)).items():
+            new_html = strip_stored(section, html, stored[section])
+            added += parse_rows(section, new_html, len(stored[section]), args.follow_redirects)
         if args.follow_redirects:  # older reports: one API request per legacy link of a new row
             for f in added:
                 f.table_urls = [resolve_redirect(u) for u in f.table_urls]
                 f.report_urls = [resolve_redirect(u) for u in f.report_urls]
-        # Sent before the rows are stored: if this fails, the next run finds them again.
-        if args.send and old and added and not args.dry_run:
-            asyncio.run(send_telegram(telegram_message(added, args.path)))
+
+        n_stored = sum(map(len, stored.values()))
+        n_rows = n_stored + len(added)
+        page_changed = page["data"].get("changed")
+        message = telegram_message(added, args.path) if args.send and n_stored and added else None
+        added.sort(key=lambda f: (f.date or "", f.seq))   # so ids roughly follow publication order
+        if not args.dry_run:
+            save(args.db, args.path, added, n_rows, page_changed, message)
     except SpecError as e:
         print(f"ERROR: the page does not match the expected layout: {e}", file=sys.stderr)
         return 2
@@ -319,21 +325,12 @@ def main():
         print(f"ERROR: {e}", file=sys.stderr)
         return 2
 
-    added.sort(key=lambda f: (f.date or "", f.seq))   # so ids roughly follow publication order
-    page_changed = page.get("data", {}).get("changed")
-    if not args.dry_run:
-        try:
-            save(args.db, args.path, added, len(new), page_changed)
-        except sqlite3.Error as e:
-            print(f"ERROR: database: {e}", file=sys.stderr)
-            return 2
-
-    if not old:
-        print(f"First run for {args.path}: {len(new)} rows.")
+    if not n_stored:
+        print(f"First run for {args.path}: {n_rows} rows.")
     for f in added:
         print(f"+ NEW  {f}")
     if not added:
-        print(f"No changes in {args.path} ({len(new)} rows, page last modified {page_changed}).")
+        print(f"No changes in {args.path} ({n_rows} rows, page last modified {page_changed}).")
     return 0
 
 

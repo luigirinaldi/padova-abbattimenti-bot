@@ -46,9 +46,9 @@ Exit codes:
 Example output:
 ```
 + NEW  [street_trees] 2027-01-05  Abbattimento albero (tabella pubblicata in data 05/01/2027)  -> https://…/Relazione%20test.pdf
-ERROR: the page does not match the expected layout: street_trees: stored row #61 should be at position 2 from the top, but the HTML differs
-  stored: <tr><td><a href="…">Abbattimenti alberi</a> (tabella pubblicata in data 21/10/2026)</td>…
-  page:   <tr><td><a href="…">Abbattimenti alberi</a> (tabella pubblicata in data 22/10/2026)</td>…
+ERROR: the page does not match the expected layout: street_trees: stored row #61 was edited, moved or removed
+  stored:        <tr><td><a href="…">Abbattimenti alberi</a> (tabella pubblicata in data 21/10/2026)</td>…
+  page has here: <tr><td><a href="…">Abbattimenti alberi</a> (tabella pubblicata in data 22/10/2026)</td>…
 ```
 
 The labels stay in Italian, exactly as they appear on the site.
@@ -61,7 +61,7 @@ TELEGRAM_TOKEN=… TELEGRAM_CHAT_ID=@channelname uv run fellings.py --send
 ```
 
 - Nothing is sent if there are no new rows, or on a page's first run, when every row would count as new.
-- The message is sent before the rows are stored. If sending fails, the script exits with 2 and stores nothing, so the next run tries again.
+- The rows are inserted, then the message is sent, then the database is committed. If the database or Telegram fails, the script exits with 2 and stores nothing, so the next run tries again.
 - Telegram allows 4096 characters per message. Rows that don't fit are replaced by "… e altri N", and the message always ends with a link to the page.
 
 To test the whole chain, run `tests/send_test.sh` with the same two variables. It builds a small database from a cached page, finds the one new row in a second cached page, and **really sends it** to the channel, labelled "PROVA del bot, non è un vero abbattimento". It doesn't touch `fellings.db`.
@@ -113,7 +113,7 @@ These rules match the current page and the 2025 archive as they were on 28/12/20
 - Every link is `https://…` and ends in `.pdf`.
 - No two rows are identical. A row is identified by its section, the text of both columns and all its PDF links.
 
-**Rows are only ever added on top (append-only).** For each table, every stored row must appear at the bottom of the page with **exactly the same raw HTML** and in the same order. In other words, `new == (new − old) ++ old`, because the page lists newest first. The rows above the stored ones are the new ones.
+**Rows are only ever added on top (append-only).** For each table, every stored row must appear at the bottom of the page with **exactly the same raw HTML** and in the same order. In other words, `new == (new − old) ++ old`, because the page lists newest first. The script takes the stored rows' HTML off the bottom of each table and parses only what is left on top: the new rows.
 
 The script stops with an error, writing nothing, if a stored row was:
 - edited (even one character);
