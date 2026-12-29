@@ -2,6 +2,7 @@
 
 page_before.json is a small cached page with 2 rows per table; page_after.json has one more row on top.
 """
+
 import datetime as dt
 import json
 import sqlite3
@@ -18,7 +19,7 @@ PDF = "https://www.comune.padova.it/sites/default/files/x"
 
 
 def page_html(name: str) -> str:
-    return fellings.extract_html(json.loads((HERE / f"page_{name}.json").read_text()))
+  return fellings.extract_html(json.loads((HERE / f"page_{name}.json").read_text()))
 
 
 BEFORE, AFTER = page_html("before"), page_html("after")
@@ -27,106 +28,113 @@ ADDED = ROW.findall(AFTER)[1]
 
 
 class Tracker:
-    """Runs the command line on a given page, with a temporary database and a fake Telegram."""
+  """Runs the command line on a given page, with a temporary database and a fake Telegram."""
 
-    def __init__(self, tmp: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-        self.db, self.page = tmp / "test.db", tmp / "page.json"
-        self.sent: list[str] = []
-        self.telegram_down = False
-        self.monkeypatch = monkeypatch
+  def __init__(self, tmp: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    self.db, self.page = tmp / "test.db", tmp / "page.json"
+    self.sent: list[str] = []
+    self.telegram_down = False
+    self.monkeypatch = monkeypatch
 
-        async def fake_send(text: str) -> None:
-            if self.telegram_down:
-                raise RuntimeError("Telegram is down")
-            self.sent.append(text)
+    async def fake_send(text: str) -> None:
+      if self.telegram_down:
+        raise RuntimeError("Telegram is down")
+      self.sent.append(text)
 
-        monkeypatch.setattr(fellings, "send_telegram", fake_send)
-        monkeypatch.setenv("TELEGRAM_TOKEN", "x")
-        monkeypatch.setenv("TELEGRAM_CHAT_ID", "x")
+    monkeypatch.setattr(fellings, "send_telegram", fake_send)
+    monkeypatch.setenv("TELEGRAM_TOKEN", "x")
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "x")
 
-    def run(self, html: str, *options: str) -> int:
-        self.page.write_text(json.dumps(
-            {"data": {"changed": "2026-12-17T15:48:24+01:00", "information_partials": [{"text_body": {"processed": html}}]}}))
-        self.monkeypatch.setattr("sys.argv", ["fellings.py", "--db", str(self.db), "--from-file", str(self.page),
-                                              "--send", *options])
-        return fellings.main()
+  def run(self, html: str, *options: str) -> int:
+    self.page.write_text(
+      json.dumps(
+        {"data": {"changed": "2026-12-17T15:48:24+01:00", "information_partials": [{"text_body": {"processed": html}}]}}
+      )
+    )
+    self.monkeypatch.setattr(
+      "sys.argv", ["fellings.py", "--db", str(self.db), "--from-file", str(self.page), "--send", *options]
+    )
+    return fellings.main()
 
-    def rows(self) -> list[tuple[Any, ...]]:
-        con = sqlite3.connect(self.db)
-        try:
-            return con.execute("SELECT * FROM fellings ORDER BY id").fetchall()
-        finally:
-            con.close()
+  def rows(self) -> list[tuple[Any, ...]]:
+    con = sqlite3.connect(self.db)
+    try:
+      return con.execute("SELECT * FROM fellings ORDER BY id").fetchall()
+    finally:
+      con.close()
 
 
 @pytest.fixture
 def tracker(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Tracker:
-    return Tracker(tmp_path, monkeypatch)
+  return Tracker(tmp_path, monkeypatch)
 
 
 # --- Whole runs ---
 
+
 def test_first_run_stores_everything_and_sends_nothing(tracker: Tracker) -> None:
-    assert tracker.run(BEFORE) == 0
-    assert len(tracker.rows()) == 4
-    assert tracker.sent == []
+  assert tracker.run(BEFORE) == 0
+  assert len(tracker.rows()) == 4
+  assert tracker.sent == []
 
 
 def test_dates_are_stored_as_dates_and_utc_times(tracker: Tracker) -> None:
-    tracker.run(BEFORE)
-    con = sqlite3.connect(tracker.db)
-    dates = con.execute("SELECT date FROM fellings ORDER BY id").fetchall()
-    changed, fetched_at = con.execute("SELECT page_changed, fetched_at FROM runs").fetchone()
-    con.close()
-    assert dates == [("2026-08-18",), ("2026-10-21",), ("2026-10-29",), ("2026-12-03",)]
-    assert changed == "2026-12-17 14:48:24.000000"
-    age = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) - dt.datetime.fromisoformat(fetched_at)
-    assert abs(age) < dt.timedelta(minutes=1)
+  tracker.run(BEFORE)
+  con = sqlite3.connect(tracker.db)
+  dates = con.execute("SELECT date FROM fellings ORDER BY id").fetchall()
+  changed, fetched_at = con.execute("SELECT page_changed, fetched_at FROM runs").fetchone()
+  con.close()
+  assert dates == [("2026-08-18",), ("2026-10-21",), ("2026-10-29",), ("2026-12-03",)]
+  assert changed == "2026-12-17 14:48:24.000000"
+  age = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) - dt.datetime.fromisoformat(fetched_at)
+  assert abs(age) < dt.timedelta(minutes=1)
 
 
 def test_new_row_is_stored_and_sent_once(tracker: Tracker) -> None:
-    tracker.run(BEFORE)
-    old = tracker.rows()
-    assert tracker.run(AFTER) == 0
-    assert tracker.run(AFTER) == 0
-    assert tracker.rows()[:4] == old and len(tracker.rows()) == 5
-    assert len(tracker.sent) == 1
-    assert "PROVA del bot" in tracker.sent[0] and "Alberature stradali" in tracker.sent[0]
+  tracker.run(BEFORE)
+  old = tracker.rows()
+  assert tracker.run(AFTER) == 0
+  assert tracker.run(AFTER) == 0
+  assert tracker.rows()[:4] == old and len(tracker.rows()) == 5
+  assert len(tracker.sent) == 1
+  assert "PROVA del bot" in tracker.sent[0] and "Alberature stradali" in tracker.sent[0]
 
 
 def test_failed_send_stores_nothing_and_is_retried(tracker: Tracker) -> None:
-    tracker.run(BEFORE)
-    tracker.telegram_down = True
-    assert tracker.run(AFTER) == 2
-    assert len(tracker.rows()) == 4
-    tracker.telegram_down = False
-    assert tracker.run(AFTER) == 0
-    assert len(tracker.rows()) == 5 and len(tracker.sent) == 1
+  tracker.run(BEFORE)
+  tracker.telegram_down = True
+  assert tracker.run(AFTER) == 2
+  assert len(tracker.rows()) == 4
+  tracker.telegram_down = False
+  assert tracker.run(AFTER) == 0
+  assert len(tracker.rows()) == 5 and len(tracker.sent) == 1
 
 
 def test_dry_run_changes_nothing(tracker: Tracker) -> None:
-    assert tracker.run(BEFORE, "--dry-run") == 0
-    assert tracker.rows() == []
-    tracker.run(BEFORE)
-    assert tracker.run(AFTER, "--dry-run") == 0
-    assert len(tracker.rows()) == 4 and tracker.sent == []
+  assert tracker.run(BEFORE, "--dry-run") == 0
+  assert tracker.rows() == []
+  tracker.run(BEFORE)
+  assert tracker.run(AFTER, "--dry-run") == 0
+  assert len(tracker.rows()) == 4 and tracker.sent == []
 
 
 def test_pages_are_tracked_separately(tracker: Tracker) -> None:
-    tracker.run(BEFORE)
-    assert tracker.run(AFTER, "--path", "another-page") == 0
-    assert tracker.run(BEFORE) == 0
-    assert len(tracker.rows()) == 9 and tracker.sent == []
+  tracker.run(BEFORE)
+  assert tracker.run(AFTER, "--path", "another-page") == 0
+  assert tracker.run(BEFORE) == 0
+  assert len(tracker.rows()) == 9 and tracker.sent == []
 
 
 def test_send_needs_token(tracker: Tracker) -> None:
-    tracker.monkeypatch.delenv("TELEGRAM_TOKEN")
-    with pytest.raises(SystemExit) as e:
-        tracker.run(BEFORE)
-    assert e.value.code == 2
+  tracker.monkeypatch.delenv("TELEGRAM_TOKEN")
+  with pytest.raises(SystemExit) as e:
+    tracker.run(BEFORE)
+  assert e.value.code == 2
 
 
-@pytest.mark.parametrize("html", [
+@pytest.mark.parametrize(
+  "html",
+  [
     pytest.param(BEFORE.replace(STREET_OLD, STREET_OLD.replace("Abbattimenti", "Abbattimento")), id="old row edited"),
     pytest.param(BEFORE.replace(STREET_OLD, ""), id="oldest row removed"),
     pytest.param(BEFORE.replace(GREEN_NEW, ""), id="newest row removed"),
@@ -137,37 +145,50 @@ def test_send_needs_token(tracker: Tracker) -> None:
     pytest.param(AFTER.replace("</a> (tabella", "</a><b>x</b> (tabella", 1), id="malformed new row"),
     pytest.param(AFTER.replace(ADDED, ADDED + "text"), id="text after the new row"),
     pytest.param(AFTER.replace(ADDED, ADDED.replace("<tr>", '<tr class="x">')), id="attribute on the new tr"),
-])
+  ],
+)
 def test_unexpected_page_stores_and_sends_nothing(tracker: Tracker, html: str) -> None:
-    assert html not in (BEFORE, AFTER)
-    tracker.run(BEFORE)
-    old = tracker.rows()
-    assert tracker.run(html) == 2
-    assert tracker.rows() == old and tracker.sent == []
+  assert html not in (BEFORE, AFTER)
+  tracker.run(BEFORE)
+  old = tracker.rows()
+  assert tracker.run(html) == 2
+  assert tracker.rows() == old and tracker.sent == []
 
 
 # --- The append-only check ---
 
+
 def stored_row(id: int, raw_html: str) -> Felling:
-    f = Felling(section=Section.STREET_TREES, seq=id - 1, label="x", report_text="x", table_urls=[], report_urls=[],
-                date=None, republished=False, raw_html=raw_html)
-    f.id = id
-    return f
+  f = Felling(
+    section=Section.STREET_TREES,
+    seq=id - 1,
+    label="x",
+    report_text="x",
+    table_urls=[],
+    report_urls=[],
+    date=None,
+    republished=False,
+    raw_html=raw_html,
+  )
+  f.id = id
+  return f
 
 
-STORED = [stored_row(1, "<tr>a</tr>"), stored_row(2, "<tr>b</tr>")]   # oldest first; on the page: b, a
+STORED = [stored_row(1, "<tr>a</tr>"), stored_row(2, "<tr>b</tr>")]  # oldest first; on the page: b, a
 
 
 def strip(html: str) -> str:
-    return RawTable(Section.STREET_TREES, html).strip_stored(STORED).html
+  return RawTable(Section.STREET_TREES, html).strip_stored(STORED).html
 
 
 def test_only_the_new_rows_are_left() -> None:
-    assert strip("<tr>b</tr><tr>a</tr>") == ""
-    assert strip("<tr>d</tr><tr>c</tr><tr>b</tr><tr>a</tr>") == "<tr>d</tr><tr>c</tr>"
+  assert strip("<tr>b</tr><tr>a</tr>") == ""
+  assert strip("<tr>d</tr><tr>c</tr><tr>b</tr><tr>a</tr>") == "<tr>d</tr><tr>c</tr>"
 
 
-@pytest.mark.parametrize("html, message", [
+@pytest.mark.parametrize(
+  "html, message",
+  [
     ("<tr>b</tr><tr>A</tr>", "#1 edited or removed"),
     ("<tr>b</tr>", "#1 edited or removed"),
     ("<tr>a</tr>", "#2 edited or removed"),
@@ -175,10 +196,11 @@ def test_only_the_new_rows_are_left() -> None:
     ("<tr>a</tr><tr>b</tr>", "rows moved or inserted"),
     ("<tr>b</tr><tr>c</tr><tr>a</tr>", "rows moved or inserted"),
     ("<tr>b</tr><tr>a</tr><tr>c</tr>", "rows moved or inserted"),
-])
+  ],
+)
 def test_changed_old_rows_are_rejected(html: str, message: str) -> None:
-    with pytest.raises(SpecError, match=message):
-        strip(html)
+  with pytest.raises(SpecError, match=message):
+    strip(html)
 
 
 # --- Page layout ---
@@ -186,7 +208,9 @@ def test_changed_old_rows_are_rejected(html: str, message: str) -> None:
 GREEN_START = BEFORE.index("<p><strong>ELENCO ABBATTIMENTI ALBERATURE IN AREE VERDI")
 
 
-@pytest.mark.parametrize("html", [
+@pytest.mark.parametrize(
+  "html",
+  [
     pytest.param("<p>niente</p>", id="no tables"),
     pytest.param(BEFORE[:GREEN_START], id="one table"),
     pytest.param(BEFORE + "<table><tbody></tbody></table>", id="three tables"),
@@ -194,52 +218,66 @@ GREEN_START = BEFORE.index("<p><strong>ELENCO ABBATTIMENTI ALBERATURE IN AREE VE
     pytest.param(BEFORE.replace("STRADALI", "ALTRE"), id="wrong heading"),
     pytest.param(BEFORE.replace(HEADER_ROW, "", 1), id="no header row"),
     pytest.param(BEFORE.replace("<tbody>", "", 1), id="no tbody"),
-])
+  ],
+)
 def test_wrong_layout_is_rejected(html: str) -> None:
-    with pytest.raises(SpecError):
-        fellings.split_tables(html)
+  with pytest.raises(SpecError):
+    fellings.split_tables(html)
 
 
-@pytest.mark.parametrize("page", [{}, {"data": {"information_partials": []}},
-                                  {"data": {"information_partials": [{"text_body": None}]}}])
+@pytest.mark.parametrize(
+  "page", [{}, {"data": {"information_partials": []}}, {"data": {"information_partials": [{"text_body": None}]}}]
+)
 def test_missing_html_is_rejected(page: dict[str, Any]) -> None:
-    with pytest.raises(SpecError, match="has the page structure changed"):
-        fellings.extract_html(page)
+  with pytest.raises(SpecError, match="has the page structure changed"):
+    fellings.extract_html(page)
 
 
 # --- One row ---
 
+
 def row(col1: str, col2: str) -> str:
-    return f"<tr><td>{col1}</td><td>{col2}</td></tr>"
+  return f"<tr><td>{col1}</td><td>{col2}</td></tr>"
 
 
 REPORT = f'<a href="{PDF}.pdf">Relazione</a>'
 
 
 def parse(tr: str, follow_redirects: bool = False) -> Felling:
-    return Felling.from_html(Section.GREEN_AREAS, 0, tr, follow_redirects)
+  return Felling.from_html(Section.GREEN_AREAS, 0, tr, follow_redirects)
 
 
 def test_row_with_all_fields() -> None:
-    tr = row(f'<a href="{PDF}%20t.pdf">Abbattimenti</a>&nbsp;\u200b(tabella pubblicata in data 3/12/2026)',
-             f'<a href="{PDF}1.pdf">Censimento</a><br><a href="{PDF}2.pdf">Parere</a>')
-    assert parse(tr) == Felling(
-        section=Section.GREEN_AREAS, seq=0, label="Abbattimenti (tabella pubblicata in data 3/12/2026)",
-        report_text="Censimento | Parere", table_urls=[f"{PDF}%20t.pdf"], report_urls=[f"{PDF}1.pdf", f"{PDF}2.pdf"],
-        date=dt.date(2026, 12, 3), republished=False, raw_html=tr)
+  tr = row(
+    f'<a href="{PDF}%20t.pdf">Abbattimenti</a>&nbsp;\u200b(tabella pubblicata in data 3/12/2026)',
+    f'<a href="{PDF}1.pdf">Censimento</a><br><a href="{PDF}2.pdf">Parere</a>',
+  )
+  assert parse(tr) == Felling(
+    section=Section.GREEN_AREAS,
+    seq=0,
+    label="Abbattimenti (tabella pubblicata in data 3/12/2026)",
+    report_text="Censimento | Parere",
+    table_urls=[f"{PDF}%20t.pdf"],
+    report_urls=[f"{PDF}1.pdf", f"{PDF}2.pdf"],
+    date=dt.date(2026, 12, 3),
+    republished=False,
+    raw_html=tr,
+  )
 
 
 def test_row_without_table_link_or_date() -> None:
-    f = parse(row("Abbattimenti SIR 2", REPORT))
-    assert (f.table_urls, f.date, f.republished) == ([], None, False)
+  f = parse(row("Abbattimenti SIR 2", REPORT))
+  assert (f.table_urls, f.date, f.republished) == ([], None, False)
 
 
 def test_republished_row() -> None:
-    f = parse(row("Abbattimento (già pubblicato in data 18/8/2026)", REPORT))
-    assert (f.date, f.republished) == (dt.date(2026, 8, 18), True)
+  f = parse(row("Abbattimento (già pubblicato in data 18/8/2026)", REPORT))
+  assert (f.date, f.republished) == (dt.date(2026, 8, 18), True)
 
 
-@pytest.mark.parametrize("tr", [
+@pytest.mark.parametrize(
+  "tr",
+  [
     pytest.param("<tr><td>x</td></tr>", id="one cell"),
     pytest.param(row("x", f"{REPORT}</td><td>y"), id="three cells"),
     pytest.param(row("", REPORT), id="empty label"),
@@ -251,10 +289,11 @@ def test_republished_row() -> None:
     pytest.param(row("x", REPORT.replace("</a>", "")), id="unclosed link"),
     pytest.param(row("x", REPORT.replace("https:", "http:")), id="link is not https"),
     pytest.param(row("x", REPORT.replace(".pdf", ".docx")), id="link is not a pdf"),
-])
+  ],
+)
 def test_malformed_row_is_rejected(tr: str) -> None:
-    with pytest.raises(SpecError):
-        parse(tr)
+  with pytest.raises(SpecError):
+    parse(tr)
 
 
 # --- Older reports (--follow-redirects) ---
@@ -264,35 +303,38 @@ LEGACY_ROW = row("x", f'<a href="{LEGACY}" target="_blank">Relazione</a>')
 
 
 def test_legacy_links_need_the_flag() -> None:
-    with pytest.raises(SpecError):
-        parse(LEGACY_ROW)
-    assert parse(LEGACY_ROW, follow_redirects=True).report_urls == [LEGACY]
-    with pytest.raises(SpecError):
-        parse(LEGACY_ROW.replace("padovanet.it", "example.com"), follow_redirects=True)
+  with pytest.raises(SpecError):
+    parse(LEGACY_ROW)
+  assert parse(LEGACY_ROW, follow_redirects=True).report_urls == [LEGACY]
+  with pytest.raises(SpecError):
+    parse(LEGACY_ROW.replace("padovanet.it", "example.com"), follow_redirects=True)
 
 
 def test_redirect_is_resolved_to_the_pdf(monkeypatch: pytest.MonkeyPatch) -> None:
-    answers = {"relazione-x": {"is_redirected": True, "redirect": "/sites/default/files/x.pdf"},
-               "a-page": {"data": {}}}
-    fake_fetch: Callable[[str], Any] = answers.__getitem__
-    monkeypatch.setattr(fellings, "fetch_page", fake_fetch)
-    assert fellings.resolve_redirect(LEGACY) == f"{PDF}.pdf"
-    with pytest.raises(SpecError):
-        fellings.resolve_redirect("https://padovanet.it/a-page")
+  answers = {"relazione-x": {"is_redirected": True, "redirect": "/sites/default/files/x.pdf"}, "a-page": {"data": {}}}
+  fake_fetch: Callable[[str], Any] = answers.__getitem__
+  monkeypatch.setattr(fellings, "fetch_page", fake_fetch)
+  assert fellings.resolve_redirect(LEGACY) == f"{PDF}.pdf"
+  with pytest.raises(SpecError):
+    fellings.resolve_redirect("https://padovanet.it/a-page")
 
 
 # --- Telegram message ---
 
+
 def test_message_links_and_escaping() -> None:
-    f = parse(row("a &lt; b &amp; c", f'<a href="{PDF}1.pdf">R</a><br><a href="{PDF}2.pdf">S</a>'))
-    assert f.to_message() == (f'<b>Aree verdi</b>: a &lt; b &amp; c\n<a href="{PDF}1.pdf">Relazione 1</a>'
-                              f' | <a href="{PDF}2.pdf">Relazione 2</a>')
+  f = parse(row("a &lt; b &amp; c", f'<a href="{PDF}1.pdf">R</a><br><a href="{PDF}2.pdf">S</a>'))
+  assert f.to_message() == (
+    f'<b>Aree verdi</b>: a &lt; b &amp; c\n<a href="{PDF}1.pdf">Relazione 1</a> | <a href="{PDF}2.pdf">Relazione 2</a>'
+  )
 
 
 @pytest.mark.parametrize("others, more", [(0, ""), (1, "… e un altro\n\n"), (2, "… e altri 2\n\n")])
 def test_message_shows_the_newest_and_counts_the_others(others: int, more: str) -> None:
-    newest = parse(row("Nuovo", REPORT))
-    message = fellings.telegram_message([parse(row("Vecchio", REPORT))] * others + [newest], "p")
-    assert message == ("<b>Nuovi abbattimenti di alberi pubblicati</b>\n\n"
-                       f"{newest.to_message()}\n\n{more}"
-                       '<a href="https://www.comune.padova.it/p">Pagina del Comune</a>')
+  newest = parse(row("Nuovo", REPORT))
+  message = fellings.telegram_message([parse(row("Vecchio", REPORT))] * others + [newest], "p")
+  assert message == (
+    "<b>Nuovi abbattimenti di alberi pubblicati</b>\n\n"
+    f"{newest.to_message()}\n\n{more}"
+    '<a href="https://www.comune.padova.it/p">Pagina del Comune</a>'
+  )
