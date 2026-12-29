@@ -43,9 +43,9 @@ Exit codes:
 - `0`: success, with or without new rows.
 - `2`: error. That covers network, database and Telegram failures and **any** page that breaks the rules below. On an error nothing is written, so the script keeps failing until someone looks at the page.
 
-Example output (`#n` is the row's id in the database):
+Example output:
 ```
-+ NEW  #74   [street_trees] 2027-01-05  Abbattimento albero (tabella pubblicata in data 05/01/2027)  -> https://…/Relazione%20test.pdf
++ NEW  [street_trees] 2027-01-05  Abbattimento albero (tabella pubblicata in data 05/01/2027)  -> https://…/Relazione%20test.pdf
 ERROR: the page does not match the expected layout: street_trees: stored row #61 should be at position 2 from the top, but the HTML differs
   stored: <tr><td><a href="…">Abbattimenti alberi</a> (tabella pubblicata in data 21/10/2026)</td>…
   page:   <tr><td><a href="…">Abbattimenti alberi</a> (tabella pubblicata in data 22/10/2026)</td>…
@@ -102,7 +102,7 @@ https://www.comune.padova.it/api/entity?path=/interventi-sugli-alberi-area-pubbl
 These rules match the current page and the 2025 archive as they were on 28/12/2026 (the 2024 archive also passes with `--follow-redirects`). The script fails with exit 2 if any of them is broken.
 
 **Layout**
-- There are exactly two `<table>`s, each preceded by a `<strong>` heading:
+- There are exactly two `<table>`s, in this order, each preceded by a `<strong>` heading:
   - **ELENCO ABBATTIMENTI ALBERATURE STRADALI** (street trees) becomes `street_trees`;
   - **ELENCO ABBATTIMENTI ALBERATURE IN AREE VERDI** (trees in parks and green areas) becomes `green_areas`.
 - The first row of each table is exactly

@@ -25,8 +25,8 @@ import sqlite3
 import sys
 import urllib.parse
 import urllib.request
-from html import escape
-from html.parser import HTMLParser
+from dataclasses import asdict, dataclass
+from html import escape, unescape
 from pathlib import Path
 
 from telegram import Bot, LinkPreviewOptions
@@ -36,10 +36,17 @@ SITE = "https://www.comune.padova.it/"
 DEFAULT_PATH = "interventi-sugli-alberi-area-pubblica"
 DEFAULT_DB = Path(__file__).with_name("fellings.db")
 
-SECTIONS = ("street_trees", "green_areas")
+# The two tables, in page order: section -> (text in its heading, name in the message)
+SECTIONS = {"street_trees": ("ALBERATURE STRADALI", "Alberature stradali"),
+            "green_areas": ("AREE VERDI", "Aree verdi")}
 HEADER_ROW = ("<tr><td><strong>Elenco alberi</strong></td>"
               "<td><strong>Informazioni sugli alberi</strong></td></tr>")
-ROW_TAGS = {"td", "a", "br"}   # the only tags allowed inside a data row
+
+# Regexes are enough because the layout is fixed: whatever they don't match is an error.
+TABLE = re.compile(r"<table[^>]*><tbody>(.*?)</tbody></table>", re.S)
+ROW = re.compile(r"<tr>.*?</tr>", re.S)
+CELLS = re.compile(r"<tr><td>(.*?)</td><td>(.*?)</td></tr>", re.S)
+LINK = re.compile(r'<a href="([^"]+)">(.*?)</a>', re.S)
 
 # Special case for the older reports (the 2024 archive): their links point to old
 # padovanet.it pages instead of PDFs, and one link has target="_blank". On
@@ -50,7 +57,6 @@ ROW_TAGS = {"td", "a", "br"}   # the only tags allowed inside a data row
 LEGACY_HOSTS = {"padovanet.it", "www.padovanet.it"}
 
 MESSAGE_LIMIT = 4096   # Telegram's maximum message length
-SECTION_NAMES = {"street_trees": "Alberature stradali", "green_areas": "Aree verdi"}
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS fellings (
@@ -78,8 +84,6 @@ CREATE TABLE IF NOT EXISTS runs (
     n_added      INTEGER NOT NULL
 );
 """
-COLUMNS = ("section", "seq", "label", "report_text", "table_urls", "report_urls",
-           "date", "republished", "raw_html")
 
 
 class SpecError(Exception):
@@ -117,277 +121,153 @@ def extract_html(page):
 
 
 def clean(s):
-    s = re.sub(r"[\u200b\u00a0]", " ", s)   # zero-width spaces and &nbsp; from the CMS
-    return re.sub(r"\s+", " ", s).strip()
-
-
-class TableParser(HTMLParser):
-    """Collect the tables of the page, each with its rows' raw HTML, cells and links.
-
-    tables: [(heading, [row])], row = {"raw_html", "tags", "cells": [(text, [(url, link_text)])]}
-    Raises SpecError on any structure it does not expect.
-    """
-
-    def __init__(self, html, follow_redirects=False):
-        super().__init__(convert_charrefs=True)
-        self.html = html
-        self.follow_redirects = follow_redirects
-        self.line_starts = [0] + [m.end() for m in re.finditer("\n", html)]
-        self.tables = []
-        self.heading = ""          # last <strong> text seen outside a table
-        self.table = self.row = self.cell = self.link = None
-        self.strong = None         # text parts of a <strong> outside a table
-
-    def abs_pos(self):
-        """Absolute position in self.html of the tag being handled (HTMLParser.offset is its column)."""
-        line, col = self.getpos()
-        return self.line_starts[line - 1] + col
-
-    def fail(self, msg):
-        at = self.abs_pos()
-        raise SpecError(f"{msg} near {self.html[at:at + 150]!r}")
-
-    def handle_starttag(self, tag, attrs):
-        if self.table is None:
-            if tag == "table":
-                self.table = []
-                self.tables.append((self.heading, self.table))
-            elif tag in ("tr", "td", "tbody"):
-                self.fail(f"<{tag}> outside a table")
-            elif tag == "strong":
-                self.strong = []
-            return
-        if self.row is None:
-            if tag == "tr":
-                start = self.abs_pos()
-                if self.html[start:start + 3].lower() != "<tr":
-                    self.fail("internal error: <tr> offset mismatch")
-                self.row = {"start": start, "tags": set(), "cells": []}
-            elif tag != "tbody":
-                self.fail(f"<{tag}> inside a table but outside a row")
-            return
-        self.row["tags"].add(tag)
-        if tag in ("table", "tr"):
-            self.fail(f"<{tag}> inside a row")
-        elif tag == "td":
-            if self.cell is not None:
-                self.fail("<td> inside an open cell")
-            self.cell = {"text": [], "links": []}
-        elif self.cell is None:
-            self.fail(f"<{tag}> inside a row but outside a cell")
-        elif tag == "a":
-            if self.link is not None:
-                self.fail("nested <a>")
-            keys = [k for k, _ in attrs if not (self.follow_redirects and k == "target")]  # older reports
-            if keys != ["href"]:
-                self.fail(f"<a> with attributes {[k for k, _ in attrs]}, expected only href")
-            self.link = {"url": dict(attrs)["href"], "text": []}
-        elif tag == "br":
-            self.cell["text"].append(" | ")
-
-    def handle_endtag(self, tag):
-        if self.table is None:
-            if tag == "strong" and self.strong is not None:
-                text = clean("".join(self.strong))
-                if text:
-                    self.heading = text
-                self.strong = None
-            return
-        if tag == "a" and self.link is not None:
-            self.cell["links"].append((self.link["url"], clean("".join(self.link["text"]))))
-            self.link = None
-        elif tag == "td" and self.cell is not None:
-            if self.link is not None:
-                self.fail("unclosed <a>")
-            self.row["cells"].append((clean("".join(self.cell["text"])), self.cell["links"]))
-            self.cell = None
-        elif tag == "tr" and self.row is not None:
-            if self.cell is not None:
-                self.fail("unclosed <td>")
-            at = self.abs_pos()
-            if self.html[at:at + 4].lower() != "</tr":
-                self.fail("internal error: </tr> offset mismatch")
-            self.row["raw_html"] = self.html[self.row.pop("start"):self.html.index(">", at) + 1]
-            self.table.append(self.row)
-            self.row = None
-        elif tag == "table":
-            if self.row is not None:
-                self.fail("unclosed <tr>")
-            self.table = None
-
-    def handle_data(self, data):
-        if self.cell is not None:
-            self.cell["text"].append(data)
-            if self.link is not None:
-                self.link["text"].append(data)
-        elif self.table is not None:
-            if clean(data):
-                self.fail(f"text {data!r} inside a table but outside a cell")
-        elif self.strong is not None:
-            self.strong.append(data)
-
-    def close(self):
-        super().close()
-        if self.table is not None:
-            raise SpecError("unclosed <table>")
-
-
-def section_key(heading):
-    """Map the Italian table heading to a stable English key."""
-    h = heading.upper()
-    if "STRADAL" in h:        # "ELENCO ABBATTIMENTI ALBERATURE STRADALI"
-        return "street_trees"
-    if "AREE VERDI" in h:     # "ELENCO ABBATTIMENTI ALBERATURE IN AREE VERDI"
-        return "green_areas"
-    return heading or "(no heading)"
+    """Plain text: entities decoded, zero-width spaces and &nbsp; from the CMS turned into spaces."""
+    return " ".join(unescape(s).replace("\u200b", " ").split())
 
 
 def iso_date(text):
     """First dd/mm/yyyy date in the text, as YYYY-MM-DD (or None)."""
     m = re.search(r"(\d{1,2})/(\d{1,2})/(\d{4})", text)
-    if not m:
-        return None
-    d, mth, y = map(int, m.groups())
     try:
-        return dt.date(y, mth, d).isoformat()
+        return dt.date(int(m[3]), int(m[2]), int(m[1])).isoformat() if m else None
     except ValueError:
         return None
 
 
-def identity(r):
-    return (r["section"], r["label"], r["report_text"], tuple(r["table_urls"]), tuple(r["report_urls"]))
+@dataclass
+class Felling:
+    """One published notice: a row of the page and, with the same field names, of the database."""
+    section: str
+    seq: int
+    label: str
+    report_text: str
+    table_urls: list[str]
+    report_urls: list[str]
+    date: str | None
+    republished: bool
+    raw_html: str
 
+    @classmethod
+    def from_html(cls, section, seq, tr, follow_redirects=False):
+        """Parse one <tr>...</tr>; anything but two cells of text, PDF links and <br> is a SpecError."""
+        def fail(why):
+            raise SpecError(f"{section}: {why}: {tr[:300]!r}")
 
-def parse_rows(html, follow_redirects=False):
-    """Parse and validate the page; rows are returned in page order (newest first)."""
-    p = TableParser(html, follow_redirects)
-    p.feed(html)
-    p.close()
-
-    sections = [section_key(h) for h, _ in p.tables]
-    if sorted(sections) != sorted(SECTIONS):
-        raise SpecError(f"expected one table each for {list(SECTIONS)}, found {sections}")
-
-    rows = []
-    for heading, table in p.tables:
-        section = section_key(heading)
-        if not table or table[0]["raw_html"] != HEADER_ROW:
-            got = table[0]["raw_html"][:200] if table else "(empty table)"
-            raise SpecError(f"{section}: first row is not the expected header: {got!r}")
-        data = table[1:]
-        for i, r in enumerate(data):
-            where = f"{section}, row {i} from the top"
-            extra = r["tags"] - ROW_TAGS
-            if extra:
-                raise SpecError(f"{where}: unexpected tag(s) {sorted(extra)}: {r['raw_html'][:200]!r}")
-            if len(r["cells"]) != 2:
-                raise SpecError(f"{where}: {len(r['cells'])} cells, expected 2: {r['raw_html'][:200]!r}")
-            (label, table_links), (report_text, report_links) = r["cells"]
-            if not label:
-                raise SpecError(f"{where}: empty first column: {r['raw_html'][:200]!r}")
-            if not report_links:
-                raise SpecError(f"{where}: no report link in the second column: {r['raw_html'][:200]!r}")
-            for url, _ in table_links + report_links:
+        def cell(html):
+            text = re.sub(r"<br ?/?>", " | ", LINK.sub(r"\2", html))
+            if "<" in text:
+                fail(f"unexpected HTML {text[text.index('<'):][:60]!r}")
+            urls = [unescape(url) for url, _ in LINK.findall(html)]
+            for url in urls:
                 legacy = follow_redirects and urllib.parse.urlsplit(url).hostname in LEGACY_HOSTS
                 if not (is_pdf(url) or legacy):
-                    raise SpecError(f"{where}: link is not an https PDF: {url!r}")
-            rows.append({
-                "section": section,
-                "seq": len(data) - 1 - i,
-                "label": label,
-                "report_text": report_text,
-                "table_urls": [u for u, _ in table_links],
-                "report_urls": [u for u, _ in report_links],
-                "date": iso_date(label),
-                "republished": "già pubblicat" in label.lower(),
-                "raw_html": r["raw_html"],
-            })
+                    fail(f"link is not an https PDF: {url!r}")
+            return clean(text), urls
+
+        cells = CELLS.fullmatch(tr.replace(' target="_blank"', "") if follow_redirects else tr)
+        if not cells:
+            fail("row doesn't have two plain cells")
+        (label, table_urls), (report_text, report_urls) = map(cell, cells.groups())
+        if not label:
+            fail("empty first column")
+        if not report_urls:
+            fail("no report link in the second column")
+        return cls(section, seq, label, report_text, table_urls, report_urls,
+                   iso_date(label), "già pubblicat" in label.lower(), tr)
+
+    def to_message(self):
+        """This row's part of the Telegram message (HTML): label and PDF links."""
+        def links(name, urls):
+            return [f'<a href="{escape(u)}">{name}{f" {i}" if len(urls) > 1 else ""}</a>'
+                    for i, u in enumerate(urls, 1)]
+
+        return (f"<b>{SECTIONS[self.section][1]}</b>: {escape(self.label)}\n"
+                + " | ".join(links("Elenco alberi", self.table_urls) + links("Relazione", self.report_urls)))
+
+    def __str__(self):
+        return f"[{self.section}] {self.date or '----------'}  {self.label}  -> {'  '.join(self.report_urls)}"
+
+
+def parse_page(html, follow_redirects=False):
+    """All the fellings on the page, in page order (newest first in each table)."""
+    parts = TABLE.split(html)   # [before, table 1, between, table 2, after]
+    if len(parts) != 5 or html.count("<table") != 2:
+        raise SpecError(f"expected 2 plain tables, found {len(parts) // 2} (<table> tags: {html.count('<table')})")
+
+    fellings = []
+    for (section, (title, _)), before, table in zip(SECTIONS.items(), parts[::2], parts[1::2]):
+        headings = [h for h in map(clean, re.findall(r"<strong>(.*?)</strong>", before, re.S)) if h]
+        if not headings or title not in headings[-1].upper():
+            raise SpecError(f"{section}: expected a heading with {title!r} before the table, found {headings[-1:]}")
+        header, *rows = ROW.findall(table) or [""]
+        if header != HEADER_ROW:
+            raise SpecError(f"{section}: first row is not the expected header: {header[:200]!r}")
+        if ROW.sub("", table).strip():
+            raise SpecError(f"{section}: unexpected content between rows: {ROW.sub('', table).strip()[:200]!r}")
+        fellings += [Felling.from_html(section, seq, tr, follow_redirects)
+                     for seq, tr in zip(reversed(range(len(rows))), rows)]
 
     seen = set()
-    for r in rows:
-        if identity(r) in seen:
-            raise SpecError(f"{r['section']}: duplicate row: {r['raw_html'][:200]!r}")
-        seen.add(identity(r))
-    return rows
+    for f in fellings:   # same columns as the UNIQUE constraint
+        key = (f.section, f.label, f.report_text, *f.table_urls, None, *f.report_urls)
+        if key in seen:
+            raise SpecError(f"{f.section}: duplicate row: {f.raw_html[:200]!r}")
+        seen.add(key)
+    return fellings
 
 
 def check_append_only(old, new):
-    """new == (new - old) ++ old, per section, comparing raw HTML. Returns the new rows."""
+    """new == (new - old) ++ old, per section, comparing raw HTML. Returns the new fellings."""
     added = []
     for section in SECTIONS:
-        o = [r for r in old if r["section"] == section]   # page order (seq DESC)
-        n = [r for r in new if r["section"] == section]
+        o = [(id, raw) for id, s, raw in old if s == section]
+        n = [f for f in new if f.section == section]
         k = len(n) - len(o)
         if k < 0:
             raise SpecError(f"{section}: page has {len(n)} rows but {len(o)} are stored; rows were removed")
-        for i, (a, b) in enumerate(zip(o, n[k:])):
-            if a["raw_html"] != b["raw_html"]:
-                raise SpecError(f"{section}: stored row #{a['id']} should be at position {k + i} from the top, "
-                                f"but the HTML differs\n  stored: {a['raw_html'][:300]}\n  page:   {b['raw_html'][:300]}")
+        for i, ((id, raw), f) in enumerate(zip(o, n[k:]), k):
+            if raw != f.raw_html:
+                raise SpecError(f"{section}: stored row #{id} should be at position {i} from the top, "
+                                f"but the HTML differs\n  stored: {raw[:300]}\n  page:   {f.raw_html[:300]}")
         added += n[:k]
     return added
 
 
 def load_rows(db, page):
-    """Stored rows of one page, in page order (read-only); [] if there are none yet."""
+    """Stored (id, section, raw_html) of one page, in page order (read-only); [] if there are none yet."""
     if not db.exists():
         return []
     con = sqlite3.connect(db.resolve().as_uri() + "?mode=ro", uri=True)
-    con.row_factory = sqlite3.Row
     try:
         if not con.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'fellings'").fetchone():
             return []
-        rows = [dict(r) for r in con.execute(
-            "SELECT id, " + ", ".join(COLUMNS) + " FROM fellings WHERE page = ? ORDER BY section, seq DESC", (page,))]
+        return con.execute("SELECT id, section, raw_html FROM fellings WHERE page = ? "
+                           "ORDER BY section, seq DESC", (page,)).fetchall()
     finally:
         con.close()
-    for r in rows:
-        r["table_urls"] = json.loads(r["table_urls"])
-        r["report_urls"] = json.loads(r["report_urls"])
-        r["republished"] = bool(r["republished"])
-    return rows
 
 
 def save(db, page, added, n_rows, page_changed):
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
-    insert = (f"INSERT INTO fellings (page, {', '.join(COLUMNS)}, first_seen) "
-              f"VALUES (:page, {', '.join(':' + c for c in COLUMNS)}, :first_seen)")
     con = sqlite3.connect(db)
     try:
         con.executescript(SCHEMA)
         with con:  # one transaction
-            # Insert in date order so ids roughly follow publication order.
-            for r in sorted(added, key=lambda r: (r["date"] or "", r["seq"])):
-                params = {**r, "page": page, "first_seen": now,
-                          "table_urls": json.dumps(r["table_urls"], ensure_ascii=False),
-                          "report_urls": json.dumps(r["report_urls"], ensure_ascii=False)}
-                r["id"] = con.execute(insert, params).lastrowid
+            for f in added:
+                row = {"page": page, **asdict(f), "first_seen": now}
+                row |= {k: json.dumps(row[k], ensure_ascii=False) for k in ("table_urls", "report_urls")}
+                con.execute(f"INSERT INTO fellings ({', '.join(row)}) VALUES (:{', :'.join(row)})", row)
             con.execute("INSERT INTO runs (fetched_at, page, page_changed, n_rows, n_added)"
                         " VALUES (?, ?, ?, ?, ?)", (now, page, page_changed, n_rows, len(added)))
     finally:
         con.close()
 
 
-def fmt(r):
-    rid = f"#{r['id']:<4} " if r.get("id") else ""
-    return (f"{rid}[{r['section']}] {r['date'] or '----------'}  {r['label']}"
-            f"  -> {'  '.join(r['report_urls'])}")
-
-
 def telegram_message(added, path):
-    """One Italian message (Telegram HTML) with the new rows and their PDF links.
-
-    Rows that don't fit in MESSAGE_LIMIT are replaced by a count.
-    """
-    def links(name, urls):
-        return [f'<a href="{escape(u)}">{name}{f" {i}" if len(urls) > 1 else ""}</a>'
-                for i, u in enumerate(urls, 1)]
-
+    """One Italian message (Telegram HTML); fellings that don't fit in MESSAGE_LIMIT become a count."""
     head = "<b>Nuovi abbattimenti di alberi pubblicati</b>"
     foot = f'<a href="{escape(SITE + path)}">Pagina del Comune</a>'
-    blocks = [f"<b>{SECTION_NAMES[r['section']]}</b>: {escape(r['label'])}\n"
-              + " | ".join(links("Elenco alberi", r["table_urls"]) + links("Relazione", r["report_urls"]))
-              for r in added]
+    blocks = [f.to_message() for f in added]
     for shown in range(len(blocks), -1, -1):
         rest = len(blocks) - shown
         more = [f"… e altri {rest}"] if rest else []
@@ -423,12 +303,12 @@ def main():
     try:
         old = load_rows(args.db, args.path)
         page = json.loads(args.from_file.read_text()) if args.from_file else fetch_page(args.path)
-        new = parse_rows(extract_html(page), args.follow_redirects)
+        new = parse_page(extract_html(page), args.follow_redirects)
         added = check_append_only(old, new)
         if args.follow_redirects:  # older reports: one API request per legacy link of a new row
-            for r in added:
-                r["table_urls"] = [resolve_redirect(u) for u in r["table_urls"]]
-                r["report_urls"] = [resolve_redirect(u) for u in r["report_urls"]]
+            for f in added:
+                f.table_urls = [resolve_redirect(u) for u in f.table_urls]
+                f.report_urls = [resolve_redirect(u) for u in f.report_urls]
         # Sent before the rows are stored: if this fails, the next run finds them again.
         if args.send and old and added and not args.dry_run:
             asyncio.run(send_telegram(telegram_message(added, args.path)))
@@ -439,6 +319,7 @@ def main():
         print(f"ERROR: {e}", file=sys.stderr)
         return 2
 
+    added.sort(key=lambda f: (f.date or "", f.seq))   # so ids roughly follow publication order
     page_changed = page.get("data", {}).get("changed")
     if not args.dry_run:
         try:
@@ -449,8 +330,8 @@ def main():
 
     if not old:
         print(f"First run for {args.path}: {len(new)} rows.")
-    for r in sorted(added, key=lambda r: (r["date"] or "", r["seq"])):
-        print("+ NEW  " + fmt(r))
+    for f in added:
+        print(f"+ NEW  {f}")
     if not added:
         print(f"No changes in {args.path} ({len(new)} rows, page last modified {page_changed}).")
     return 0
