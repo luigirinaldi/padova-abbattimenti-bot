@@ -10,7 +10,8 @@ reappear unchanged (same raw HTML, same order) at the bottom, and only the rows
 above them are new. Anything outside that, or outside the expected page layout,
 is an error and nothing is written.
 
-With --send, new rows are also announced in one Telegram message.
+With --send, new rows are also announced in one Telegram message. Errors, and runs
+that find nothing new, are reported to a separate dev channel.
 
 Exit codes: 0 = success (with or without new rows), 2 = error (network, database, Telegram, layout).
 """
@@ -42,6 +43,11 @@ API = "https://www.comune.padova.it/api/entity?path=/"
 SITE = "https://www.comune.padova.it/"
 DEFAULT_PATH = "interventi-sugli-alberi-area-pubblica"
 DEFAULT_DB = Path(__file__).with_name("fellings.db")
+
+
+# Environment variables with the ids of the two Telegram channels
+PUBLIC_CHAT = "TELEGRAM_CHAT_ID"
+DEV_CHAT = "TELEGRAM_DEV_CHAT_ID"
 
 
 class Section(Enum):
@@ -317,11 +323,17 @@ def telegram_message(added: list[Felling], path: str) -> str:
   return "\n\n".join(parts)
 
 
-async def send_telegram(text: str) -> None:
+async def send_telegram(chat_variable: str, text: str) -> None:
+  """Send an HTML message to the channel whose id is in the given environment variable."""
   async with Bot(os.environ["TELEGRAM_TOKEN"]) as bot:
     await bot.send_message(
-      os.environ["TELEGRAM_CHAT_ID"], text, parse_mode="HTML", link_preview_options=LinkPreviewOptions(is_disabled=True)
+      os.environ[chat_variable], text, parse_mode="HTML", link_preview_options=LinkPreviewOptions(is_disabled=True)
     )
+
+
+def send_dev(text: str) -> None:
+  """Send plain text to the dev channel, cut to fit Telegram's limit of 4096 characters."""
+  asyncio.run(send_telegram(DEV_CHAT, escape(text[:4000])))
 
 
 # --- Command line ---
@@ -346,18 +358,20 @@ def parse_args() -> argparse.Namespace:
   ap.add_argument(
     "--send",
     action="store_true",
-    help="send new rows to Telegram, except on a page's first run; "
-    "needs TELEGRAM_TOKEN and TELEGRAM_CHAT_ID in the environment",
+    help="send new rows to Telegram, except on a page's first run, and errors and runs without new rows to the "
+    f"dev channel; needs TELEGRAM_TOKEN, {PUBLIC_CHAT} and {DEV_CHAT} in the environment",
   )
   ap.add_argument("--from-file", type=Path, help="use a saved API JSON instead of fetching")
   args = ap.parse_args()
-  if args.send and not (os.environ.get("TELEGRAM_TOKEN") and os.environ.get("TELEGRAM_CHAT_ID")):
-    ap.error("--send needs TELEGRAM_TOKEN and TELEGRAM_CHAT_ID in the environment")
+  missing = [v for v in ("TELEGRAM_TOKEN", PUBLIC_CHAT, DEV_CHAT) if not os.environ.get(v)]
+  if args.send and missing:
+    ap.error(f"--send needs {', '.join(missing)} in the environment")
   return args
 
 
 def main() -> int:
   args = parse_args()
+  notify = args.send and not args.dry_run
   try:
     page = json.loads(args.from_file.read_text()) if args.from_file else fetch_page(args.path)
     tables = split_tables(extract_html(page))
@@ -384,28 +398,30 @@ def main() -> int:
       if not args.dry_run:
         session.add_all([*added, Run(args.path, page_changed, n_rows, len(added))])
         session.flush()  # insert now, so that database errors come before sending
-        if args.send and added and not first_run:
-          asyncio.run(send_telegram(telegram_message(added, args.path)))
-  except SpecError as e:
-    print(f"ERROR: the page does not match the expected layout: {e}", file=sys.stderr)
-    return 2
-  except (
-    OSError,
-    HTTPException,
-    ValueError,
-    SQLAlchemyError,
-    TelegramError,
-  ) as e:  # network, JSON, database, Telegram
-    print(f"ERROR: {e}", file=sys.stderr)
-    return 2
+        if notify and added and not first_run:
+          asyncio.run(send_telegram(PUBLIC_CHAT, telegram_message(added, args.path)))
 
-  if first_run:
-    print(f"First run for {args.path}: {n_rows} rows.")
-  for f in added:
-    print(f"+ NEW  {f}")
-  if not added:
-    print(f"No changes in {args.path} ({n_rows} rows, page last modified {page_changed}).")
-  return 0
+    if first_run:
+      print(f"First run for {args.path}: {n_rows} rows.")
+    for f in added:
+      print(f"+ NEW  {f}")
+    if not added:
+      summary = f"No changes in {args.path} ({n_rows} rows, page last modified {page_changed})."
+      print(summary)
+      if notify:
+        send_dev(summary)
+    return 0
+  # layout, network, JSON, database, Telegram
+  except (SpecError, OSError, HTTPException, ValueError, SQLAlchemyError, TelegramError) as e:
+    layout = "the page does not match the expected layout: " if isinstance(e, SpecError) else ""
+    error = f"ERROR: {layout}{e}"
+    print(error, file=sys.stderr)
+    if notify:
+      try:
+        send_dev(f"{args.path}\n{error}")
+      except TelegramError as dev_error:
+        print(f"ERROR: could not report it to the dev channel: {dev_error}", file=sys.stderr)
+    return 2
 
 
 if __name__ == "__main__":

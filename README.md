@@ -55,14 +55,15 @@ The labels stay in Italian, exactly as they appear on the site.
 
 `--send` announces new rows in one Italian message, with the label and PDF links of the newest one:
 ```sh
-TELEGRAM_TOKEN=… TELEGRAM_CHAT_ID=@channelname uv run fellings.py --send
+TELEGRAM_TOKEN=… TELEGRAM_CHAT_ID=@channelname TELEGRAM_DEV_CHAT_ID=-100… uv run fellings.py --send
 ```
 
-- Nothing is sent if there are no new rows, or on a page's first run, when every row would count as new.
+- Nothing goes to the public channel if there are no new rows, or on a page's first run, when every row would count as new.
 - The rows are inserted, then the message is sent, then the database is committed. If the database or Telegram fails, the script exits with 2 and stores nothing, so the next run tries again.
 - If there is more than one new row, the message shows the newest and then how many others there are ("… e altri N"). It always ends with a link to the page.
+- The dev channel (`TELEGRAM_DEV_CHAT_ID`) gets a message when a run fails, with the error, and when a run works but finds nothing new. The same bot posts in both channels.
 
-To test the real Telegram bot, run `tests/send_test.sh` with the same two variables. It builds a small database from a cached page, finds the one new row in a second cached page, and **really sends it** to the channel, labelled "PROVA del bot, non è un vero abbattimento". It doesn't touch `fellings.db`.
+To test the real Telegram bot, run `tests/send_test.sh` with the same three variables. It builds a small database from a cached page, finds the one new row in a second cached page, and **really sends it** to the channel, labelled "PROVA del bot, non è un vero abbattimento". It then sends a "No changes" and an error to the dev channel. It doesn't touch `fellings.db`.
 
 ## Tests
 
@@ -80,8 +81,8 @@ They run offline in under a second, with temporary databases and a fake Telegram
 - **The database is missing:** the run fails. Otherwise it would count as a first run and announce nothing.
 
 Setup:
-1. Create a bot with [@BotFather](https://t.me/BotFather) and add it to the channel as an admin that can post.
-2. In the GitHub repository settings, add the Actions secrets `TELEGRAM_TOKEN` and `TELEGRAM_CHAT_ID` (`@channelname`, or the numeric id of a private channel).
+1. Create a bot with [@BotFather](https://t.me/BotFather) and add it to both channels as an admin that can post.
+2. In the GitHub repository settings, add the Actions secrets `TELEGRAM_TOKEN`, `TELEGRAM_CHAT_ID` and `TELEGRAM_DEV_CHAT_ID` (`@channelname`, or the numeric id of a private channel).
 3. Create the `data` branch from a fresh local database:
    ```sh
    ./init.sh
@@ -89,7 +90,7 @@ Setup:
    tree=$(printf '100644 blob %s\tfellings.db\n' "$blob" | git mktree)
    git push origin "$(git commit-tree "$tree" -m 'Add fellings.db')":refs/heads/data
    ```
-4. Start the workflow once by hand from the Actions tab to check that it passes. It only sends something if there are new rows, so use `tests/send_test.sh` to check the bot itself.
+4. Start the workflow once by hand from the Actions tab to check that it passes. It should report "No changes" to the dev channel. To check the public one, use `tests/send_test.sh` to check the bot itself.
 
 Once a year the run fails on purpose and needs a manual step: see [YEARLY_ROLLOVER.md](YEARLY_ROLLOVER.md).
 

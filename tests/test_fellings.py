@@ -14,7 +14,7 @@ import pytest
 from telegram.error import TelegramError
 
 import fellings
-from fellings import HEADER_ROW, ROW, Felling, RawTable, Section, SpecError
+from fellings import DEV_CHAT, HEADER_ROW, PUBLIC_CHAT, ROW, Felling, RawTable, Section, SpecError
 
 HERE = Path(__file__).parent
 PDF = "https://www.comune.padova.it/sites/default/files/x"
@@ -34,18 +34,20 @@ class Tracker:
 
   def __init__(self, tmp: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     self.db, self.page = tmp / "test.db", tmp / "page.json"
-    self.sent: list[str] = []
-    self.telegram_down = False
+    self.sent: list[str] = []  # to the public channel
+    self.dev: list[str] = []  # to the dev channel
+    self.down: set[str] = set()  # channels that fail
     self.monkeypatch = monkeypatch
 
-    async def fake_send(text: str) -> None:
-      if self.telegram_down:
+    async def fake_send(chat: str, text: str) -> None:
+      if chat in self.down:
         raise TelegramError("Telegram is down")
-      self.sent.append(text)
+      {PUBLIC_CHAT: self.sent, DEV_CHAT: self.dev}[chat].append(text)
 
     monkeypatch.setattr(fellings, "send_telegram", fake_send)
     monkeypatch.setenv("TELEGRAM_TOKEN", "x")
-    monkeypatch.setenv("TELEGRAM_CHAT_ID", "x")
+    monkeypatch.setenv(PUBLIC_CHAT, "x")
+    monkeypatch.setenv(DEV_CHAT, "x")
 
   def run(self, html: str, *options: str) -> int:
     self.page.write_text(
@@ -114,10 +116,11 @@ def test_first_row_after_an_empty_page_is_sent(tracker: Tracker) -> None:
 
 def test_failed_send_stores_nothing_and_is_retried(tracker: Tracker) -> None:
   tracker.run(BEFORE)
-  tracker.telegram_down = True
+  tracker.down = {PUBLIC_CHAT}
   assert tracker.run(AFTER) == 2
   assert len(tracker.rows()) == 4
-  tracker.telegram_down = False
+  assert len(tracker.dev) == 1 and "Telegram is down" in tracker.dev[0]
+  tracker.down = set()
   assert tracker.run(AFTER) == 0
   assert len(tracker.rows()) == 5 and len(tracker.sent) == 1
 
@@ -137,11 +140,43 @@ def test_pages_are_tracked_separately(tracker: Tracker) -> None:
   assert len(tracker.rows()) == 9 and tracker.sent == []
 
 
-def test_send_needs_token(tracker: Tracker) -> None:
-  tracker.monkeypatch.delenv("TELEGRAM_TOKEN")
+@pytest.mark.parametrize("variable", ["TELEGRAM_TOKEN", PUBLIC_CHAT, DEV_CHAT])
+def test_send_needs_all_variables(tracker: Tracker, variable: str) -> None:
+  tracker.monkeypatch.delenv(variable)
   with pytest.raises(SystemExit) as e:
     tracker.run(BEFORE)
   assert e.value.code == 2
+
+
+def test_dev_channel_hears_when_nothing_is_new(tracker: Tracker) -> None:
+  tracker.run(BEFORE)
+  tracker.run(AFTER)
+  assert tracker.dev == []  # first run and new fellings: nothing to report
+  tracker.run(AFTER, "--dry-run")
+  assert tracker.dev == []
+  assert tracker.run(AFTER) == 0
+  assert len(tracker.dev) == 1 and tracker.dev[0].startswith("No changes in")
+
+
+def test_dev_channel_hears_about_errors(tracker: Tracker) -> None:
+  assert tracker.run(BEFORE.replace(STREET_OLD, "<tr><td>x</td></tr>")) == 2
+  assert "two plain cells" in tracker.dev[0] and "&lt;tr&gt;&lt;td&gt;x" in tracker.dev[0]
+  assert tracker.sent == []
+
+
+def test_long_error_is_cut(tracker: Tracker) -> None:
+  tracker.down = {PUBLIC_CHAT}
+  fellings.send_dev("x" * 9000)
+  assert tracker.dev == ["x" * 4000]
+
+
+def test_dev_channel_down(tracker: Tracker) -> None:
+  tracker.run(BEFORE)
+  tracker.down = {DEV_CHAT}
+  assert tracker.run("<p>niente</p>") == 2
+  assert tracker.run(AFTER) == 0  # new fellings don't depend on it
+  assert len(tracker.sent) == 1
+  assert tracker.run(AFTER) == 2  # but a broken dev channel is noticed
 
 
 @pytest.mark.parametrize(
@@ -164,7 +199,7 @@ def test_unexpected_page_stores_and_sends_nothing(tracker: Tracker, html: str) -
   tracker.run(BEFORE)
   old = tracker.rows()
   assert tracker.run(html) == 2
-  assert tracker.rows() == old and tracker.sent == []
+  assert tracker.rows() == old and tracker.sent == [] and len(tracker.dev) == 1
 
 
 # --- The append-only check ---
