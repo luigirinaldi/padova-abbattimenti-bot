@@ -177,6 +177,7 @@ class Felling(Base):
   id: Mapped[int] = mapped_column(init=False, primary_key=True)
   page: Mapped[str] = mapped_column(init=False)  # page path, as in --path
   first_seen: Mapped[dt.datetime] = mapped_column(init=False, insert_default=utc_now)
+  has_trees: Mapped[bool] = mapped_column(init=False, default=False)  # set by tracker/update_trees.py
 
   section: Mapped[Section]
   seq: Mapped[int]  # position from the bottom of the table (oldest = 0)
@@ -346,6 +347,12 @@ def send_dev(text: str) -> None:
 # --- Command line ---
 
 
+def check_environment(ap: argparse.ArgumentParser, *variables: str) -> None:
+  """Stop with a usage error if a variable that --send needs is missing."""
+  if missing := [v for v in ("TELEGRAM_TOKEN", *variables) if not os.environ.get(v)]:
+    ap.error(f"--send needs {', '.join(missing)} in the environment")
+
+
 def parse_args() -> argparse.Namespace:
   ap = argparse.ArgumentParser(description="Tracks tree-felling notices published by the Comune di Padova.")
   ap.add_argument(
@@ -370,9 +377,8 @@ def parse_args() -> argparse.Namespace:
   )
   ap.add_argument("--from-file", type=Path, help="use a saved API JSON instead of fetching")
   args = ap.parse_args()
-  missing = [v for v in ("TELEGRAM_TOKEN", PUBLIC_CHAT, DEV_CHAT) if not os.environ.get(v)]
-  if args.send and missing:
-    ap.error(f"--send needs {', '.join(missing)} in the environment")
+  if args.send:
+    check_environment(ap, PUBLIC_CHAT, DEV_CHAT)
   return args
 
 

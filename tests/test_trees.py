@@ -8,7 +8,7 @@ from tracker.trees import ParseError, Tree, check_trees, load_yaml
 
 
 @pytest.mark.parametrize(
-  "trees",
+  "wrong",
   [
     [],
     [Tree("", "Acer")],
@@ -20,9 +20,9 @@ from tracker.trees import ParseError, Tree, check_trees, load_yaml
     [Tree("Via Sorio", "Acer", district=7)],
   ],
 )
-def test_check_trees_rejects(trees: list[Tree]) -> None:
+def test_check_trees_rejects(wrong: list[Tree]) -> None:
   with pytest.raises(ParseError):
-    check_trees(trees)
+    check_trees(wrong)
 
 
 def test_yaml_written_by_hand(tmp_path: Path) -> None:

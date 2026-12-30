@@ -1,6 +1,7 @@
 """The trees of each notice, read from the YAML files next to the PDFs.
 
-The files are written by pdfs/parsers.py, or by hand when no parser can read the PDF:
+The files are written by pdfs/parsers.py. If no parser can read a PDF, its file has "parser: none" and no trees,
+which can then be added by hand:
 
   source: https://www.comune.padova.it/sites/default/files/2026-08/tabella.pdf
   parser: manual
@@ -66,9 +67,13 @@ def check_trees(trees: list[Tree]) -> None:
 
 
 def load_yaml(path: Path) -> list[Tree]:
+  """The trees in a YAML file. Only a file with "parser: none" can have no trees."""
   try:
     # BaseLoader keeps every value as text: otherwise an unquoted area 2.090 would become the number 2.09
-    entries: list[dict[str, Any]] = yaml.load(path.read_text(), Loader=yaml.BaseLoader)["trees"]
+    data = yaml.load(path.read_text(), Loader=yaml.BaseLoader)
+    entries: list[dict[str, Any]] = data["trees"]
+    if data.get("parser") == "none" and entries == []:
+      return []
     for e in entries:
       e.update({k: int(e[k]) for k in ("district", "quantity") if k in e})
     trees = [Tree(**e) for e in entries]

@@ -20,8 +20,11 @@ uv run -m tracker.fellings --send                # also send new rows to Telegra
 uv run -m tracker.fellings --dry-run             # same, but store and send nothing
 uv run -m tracker.fellings --from-file page.json # use a saved API response (offline testing)
 uv run -m tracker.fellings --db other.db         # use a different database file
-./init.sh                                        # delete data/fellings.db and rebuild it from the tracked pages
+./init.sh                                        # delete data/fellings.db and rebuild it, trees included; keeps data/pdfs
+
+uv run -m tracker.update_trees                   # download the new PDFs and update the trees table
 ```
+The last one is explained in [Trees](#trees).
 
 `--path` takes the part of the page URL after `comune.padova.it/`, for any page with the same layout. The default is `interventi-sugli-alberi-area-pubblica`. Each page's rows are stored and checked separately in the same database.
 
@@ -65,31 +68,69 @@ TELEGRAM_TOKEN=… TELEGRAM_CHAT_ID=@channelname TELEGRAM_DEV_CHAT_ID=-100… uv
 
 To test the real Telegram bot, run `tests/send_test.sh` with the same three variables. It builds a small database from a cached page, finds the one new row in a second cached page, and **really sends it** to the channel, labelled "PROVA del bot, non è un vero abbattimento". It then sends a "No changes" and an error to the dev channel. It doesn't touch `fellings.db`.
 
+## Trees
+
+Most notices link an "Elenco alberi" PDF, a table of the trees to fell. `tracker/update_trees.py` turns them into rows of the `trees` table in three steps:
+1. **Download:** each PDF goes to `data/pdfs`, at the path it has on the site after `/sites/default/files/`, e.g. `data/pdfs/2026-08/tabella.pdf`. About 5 old links are dead: they are listed as errors every time, but the exit code is 0.
+2. **Parse:** `pdfs/parsers.py` has one parser per PDF layout and writes the trees to a YAML file next to the PDF, e.g. `tabella.yaml`. PDFs that no parser can read, such as scans, get a file with `parser: none`, the error and no trees.
+3. **Load:** the `trees` table is emptied and filled again from the YAML files, and `fellings.has_trees` is set for the notices that have any. If a file is wrong, the others are still loaded and the exit code is 2.
+
+With `--send`, it reports the problems to the dev channel in one message (it needs `TELEGRAM_TOKEN` and `TELEGRAM_DEV_CHAT_ID`). Failed downloads are reported only if the notice was found in the last 24 hours.
+
+**To add the trees of a PDF by hand**, edit its YAML file: remove the `error` and change `parser: none` to `manual`.
+```yaml
+source: https://www.comune.padova.it/sites/default/files/2026-08/tabella.pdf
+parser: manual
+trees:
+- place: Via Aspetti - Agostini   # required
+  area: 2.093                     # code of the green area
+  number: 30                      # inventory number
+  district: 2                     # quartiere, 1 to 6
+  species: Populus alba           # required
+  reason: Pianta morta
+- place: Via Sorio
+  quantity: 23                    # for trees without a number
+  species: Acer negundo
+```
+Existing YAML files are never overwritten, so they can also be corrected by hand. **To redo a parse**, delete the YAML file and run the command again. After adding a parser, do it for all the unread PDFs:
+```sh
+grep -rlZ --include='*.yaml' '^parser: none' data/pdfs | xargs -0 -r rm
+```
+
+The daily run uses the files on the `data` branch, so make corrections there, in the `../data` workspace (see [YEARLY_ROLLOVER.md](YEARLY_ROLLOVER.md) for the jj commands). The next run loads them.
+
 ## Tests
 
 ```sh
 uv run pytest
 ```
 
-They run offline in under a second, with temporary databases and a fake Telegram. They cover whole runs (first run, new row, failed send, dry run), changes to old rows, wrong page layouts, malformed rows, the older reports and the message.
+They run offline in under a second, with temporary databases and a fake Telegram. They cover whole runs (first run, new row, failed send, dry run), changes to old rows, wrong page layouts, malformed rows, the older reports and the message. They also cover the trees: download, parsers, YAML files and load.
 
 ## Daily run (GitHub Actions)
 
-`.github/workflows/track.yml` checks the current page once a day. If there are new rows it sends them to Telegram. After every successful run it commits `fellings.db` to the `data` branch, which holds only the database.
+`.github/workflows/track.yml` checks the current page once a day. If there are new rows it sends them to Telegram. Then it downloads the new PDFs, parses them and loads the trees. Finally it commits the changes to the `data` branch, which holds only `fellings.db` and `pdfs/`.
 - **Sending fails:** the rows aren't stored, so the next run finds the same rows and tries again.
 - **Sending works but the push fails:** the next run sends the same message again.
+- **No parser can read a new PDF:** the dev channel gets one message, when its YAML file is created. The run passes.
+- **A YAML file is wrong, or the command for the trees crashes:** everything is still saved, then the run counts as failed. The next run picks up the PDFs that were left.
 - **The database is missing:** the run fails. Otherwise it would count as a first run and announce nothing.
 
 Setup:
 1. Create a bot with [@BotFather](https://t.me/BotFather) and add it to both channels as an admin that can post.
 2. In the GitHub repository settings, add the Actions secrets `TELEGRAM_TOKEN`, `TELEGRAM_CHAT_ID` and `TELEGRAM_DEV_CHAT_ID` (`@channelname`, or the numeric id of a private channel).
-3. Create the `data` branch from a fresh local database:
+3. Create the `data` branch from fresh local data, using [jj](https://docs.jj-vcs.dev/) and a second workspace, `../data`:
    ```sh
    ./init.sh
-   blob=$(git hash-object -w data/fellings.db)
-   tree=$(printf '100644 blob %s\tfellings.db\n' "$blob" | git mktree)
-   git push origin "$(git commit-tree "$tree" -m 'Add fellings.db')":refs/heads/data
+   jj workspace add ../data -r 'root()'
+   cp -r data/fellings.db data/pdfs ../data/
+   cd ../data
+   jj config set --workspace snapshot.max-new-file-size 20MiB   # jj skips new files over 1 MiB, and some PDFs are larger
+   jj describe -m "Add the data"
+   jj bookmark set data -r @
+   jj git push -b data
    ```
+   If the branch already exists, follow steps 2 and 3 of [YEARLY_ROLLOVER.md](YEARLY_ROLLOVER.md) instead.
 4. Start the workflow once by hand from the Actions tab to check that it passes. It should report "No changes" to the dev channel. To check the public one, use `tests/send_test.sh` to check the bot itself.
 
 Once a year the run fails on purpose and needs a manual step: see [YEARLY_ROLLOVER.md](YEARLY_ROLLOVER.md).
@@ -134,7 +175,7 @@ A republication counts as a new row on top. For example, the poplar's notice rea
 
 ## Database (`data/fellings.db`)
 
-A SQLite file, created on the first run and ignored by version control (`/data/` in `.gitignore`). The tables are defined by the `Felling` and `Run` classes in `tracker/fellings.py`. There is no migration: if they change, rebuild the file with `./init.sh`.
+A SQLite file, created on the first run and ignored by version control (`/data/` in `.gitignore`). The tables are defined by the `Felling` and `Run` classes in `tracker/fellings.py` and `Tree` in `tracker/trees.py`. There is no migration: if they change, rebuild the file with `./init.sh`.
 
 **`fellings`**: one row per publication per page.
 
@@ -152,10 +193,25 @@ A SQLite file, created on the first run and ignored by version control (`/data/`
 | `republished` | 1 if the label says `già pubblicato in data …` |
 | `raw_html` | the row's `<tr>…</tr>` exactly as published, used for the append-only check |
 | `first_seen` | time of the run that added the row, in UTC |
+| `has_trees` | 1 if the notice has rows in `trees`. Set when the trees are loaded. |
 
 `UNIQUE(page, section, label, report_text, table_urls, report_urls)` makes sure the same publication can't be stored twice for one page.
 
 **`runs`**: one row per run that wrote to the database. It records `fetched_at`, the `page` path, the page's own `page_changed` timestamp, `n_rows` and `n_added`.
+
+**`trees`**: one row per tree in the notices' PDFs, or per group of trees without inventory numbers. A tree listed in two notices appears twice.
+
+| column | meaning |
+|---|---|
+| `id` | assigned by SQLite, in the order of the notices and of their lists. It can change at the next load. |
+| `felling_id` | the notice (`fellings.id`) |
+| `place` | street or green area, as in the PDF |
+| `species` | as in the PDF |
+| `quantity` | number of trees, more than 1 only without a `number` |
+| `area` | code of the green area, e.g. `2.093` (may be NULL) |
+| `number` | inventory number within the area or street, e.g. `30` or `11b` (may be NULL) |
+| `district` | *quartiere*, 1 to 6 (may be NULL) |
+| `reason` | reason for the felling, as in the PDF (may be NULL) |
 
 Example queries:
 ```sh
@@ -164,7 +220,7 @@ sqlite3 data/fellings.db "SELECT page, section, count(*) FROM fellings GROUP BY 
 sqlite3 data/fellings.db "SELECT f.id, f.date, r.value FROM fellings f, json_each(f.report_urls) r WHERE f.id = 12"
 sqlite3 data/fellings.db "SELECT id, first_seen, label FROM fellings WHERE first_seen > date('now', '-7 days')"
 sqlite3 data/fellings.db "SELECT * FROM runs ORDER BY id DESC LIMIT 5"
+sqlite3 data/fellings.db "SELECT id, date, table_urls FROM fellings WHERE NOT has_trees AND table_urls <> '[]'"   # still to do by hand
+sqlite3 data/fellings.db "SELECT species, sum(quantity) AS n FROM trees GROUP BY species ORDER BY n DESC LIMIT 10"
+sqlite3 data/fellings.db "SELECT f.date, t.* FROM trees t JOIN fellings f ON f.id = t.felling_id WHERE t.place LIKE '%Sorio%'"
 ```
-
-## Possible next steps
-- Download new PDFs and extract the individual trees (street, species, tag number).
