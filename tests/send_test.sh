@@ -10,18 +10,18 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
 # The existing db: the 4 rows of the page before the new notice.
-uv run fellings.py --db "$tmp/test.db" --from-file tests/page_before.json
+uv run -m tracker.fellings --db "$tmp/test.db" --from-file tests/page_before.json
 
 # The same page with one more row on top: exactly one new felling.
-uv run fellings.py --db "$tmp/test.db" --from-file tests/page_after.json --send | tee "$tmp/log"
+uv run -m tracker.fellings --db "$tmp/test.db" --from-file tests/page_after.json --send | tee "$tmp/log"
 [ "$(grep -c '^+ NEW' "$tmp/log")" -eq 1 ]
 echo "OK: 1 new felling found and sent to $TELEGRAM_CHAT_ID"
 
 # The same page again: nothing new, reported to the dev channel.
-uv run fellings.py --db "$tmp/test.db" --from-file tests/page_after.json --send
+uv run -m tracker.fellings --db "$tmp/test.db" --from-file tests/page_after.json --send
 
 # The older page: a stored row is gone, so it must fail and tell the dev channel.
-if uv run fellings.py --db "$tmp/test.db" --from-file tests/page_before.json --send; then
+if uv run -m tracker.fellings --db "$tmp/test.db" --from-file tests/page_before.json --send; then
   echo "expected an error" >&2
   exit 1
 fi

@@ -13,14 +13,14 @@ That is why it helps to know as soon as a new row appears.
 The project is managed with [uv](https://docs.astral.sh/uv/). `uv run` creates `.venv` the first time, using the Python version pinned in `.python-version` (3.13).
 
 ```sh
-uv run fellings.py                       # fetch, check, print new rows, store them in fellings.db
-uv run fellings.py --path archivio-interventi-sugli-alberi-area-pubblica-anno-2025-0   # track another page
-uv run fellings.py --path archivio-interventi-sugli-alberi-area-pubblica-anno-2024 --follow-redirects   # older reports
-uv run fellings.py --send                # also send new rows to Telegram
-uv run fellings.py --dry-run             # same, but store and send nothing
-uv run fellings.py --from-file page.json # use a saved API response (offline testing)
-uv run fellings.py --db other.db         # use a different database file
-./init.sh                                # delete fellings.db and rebuild it from the tracked pages
+uv run -m tracker.fellings                       # fetch, check, print new rows, store them in data/fellings.db
+uv run -m tracker.fellings --path archivio-interventi-sugli-alberi-area-pubblica-anno-2025-0   # track another page
+uv run -m tracker.fellings --path archivio-interventi-sugli-alberi-area-pubblica-anno-2024 --follow-redirects   # older reports
+uv run -m tracker.fellings --send                # also send new rows to Telegram
+uv run -m tracker.fellings --dry-run             # same, but store and send nothing
+uv run -m tracker.fellings --from-file page.json # use a saved API response (offline testing)
+uv run -m tracker.fellings --db other.db         # use a different database file
+./init.sh                                        # delete data/fellings.db and rebuild it from the tracked pages
 ```
 
 `--path` takes the part of the page URL after `comune.padova.it/`, for any page with the same layout. The default is `interventi-sugli-alberi-area-pubblica`. Each page's rows are stored and checked separately in the same database.
@@ -55,7 +55,7 @@ The labels stay in Italian, exactly as they appear on the site.
 
 `--send` announces new rows in one Italian message, with the label and PDF links of the newest one:
 ```sh
-TELEGRAM_TOKEN=… TELEGRAM_CHAT_ID=@channelname TELEGRAM_DEV_CHAT_ID=-100… uv run fellings.py --send
+TELEGRAM_TOKEN=… TELEGRAM_CHAT_ID=@channelname TELEGRAM_DEV_CHAT_ID=-100… uv run -m tracker.fellings --send
 ```
 
 - Nothing goes to the public channel if there are no new rows, or on a page's first run, when every row would count as new.
@@ -86,7 +86,7 @@ Setup:
 3. Create the `data` branch from a fresh local database:
    ```sh
    ./init.sh
-   blob=$(git hash-object -w fellings.db)
+   blob=$(git hash-object -w data/fellings.db)
    tree=$(printf '100644 blob %s\tfellings.db\n' "$blob" | git mktree)
    git push origin "$(git commit-tree "$tree" -m 'Add fellings.db')":refs/heads/data
    ```
@@ -132,9 +132,9 @@ The script stops with an error, writing nothing, if a stored row was:
 
 A republication counts as a new row on top. For example, the poplar's notice reads `Abbattimento (già pubblicato in data 18/8/2026)`, so it is marked `republished`.
 
-## Database (`fellings.db`)
+## Database (`data/fellings.db`)
 
-A SQLite file, created on the first run and ignored by version control (`*.db` in `.gitignore`). The tables are defined by the `Felling` and `Run` classes in `fellings.py`. There is no migration: if they change, rebuild the file with `./init.sh`.
+A SQLite file, created on the first run and ignored by version control (`/data/` in `.gitignore`). The tables are defined by the `Felling` and `Run` classes in `tracker/fellings.py`. There is no migration: if they change, rebuild the file with `./init.sh`.
 
 **`fellings`**: one row per publication per page.
 
@@ -159,11 +159,11 @@ A SQLite file, created on the first run and ignored by version control (`*.db` i
 
 Example queries:
 ```sh
-sqlite3 fellings.db "SELECT id, date, label FROM fellings WHERE page = 'interventi-sugli-alberi-area-pubblica' ORDER BY date DESC LIMIT 10"
-sqlite3 fellings.db "SELECT page, section, count(*) FROM fellings GROUP BY page, section"
-sqlite3 fellings.db "SELECT f.id, f.date, r.value FROM fellings f, json_each(f.report_urls) r WHERE f.id = 12"
-sqlite3 fellings.db "SELECT id, first_seen, label FROM fellings WHERE first_seen > date('now', '-7 days')"
-sqlite3 fellings.db "SELECT * FROM runs ORDER BY id DESC LIMIT 5"
+sqlite3 data/fellings.db "SELECT id, date, label FROM fellings WHERE page = 'interventi-sugli-alberi-area-pubblica' ORDER BY date DESC LIMIT 10"
+sqlite3 data/fellings.db "SELECT page, section, count(*) FROM fellings GROUP BY page, section"
+sqlite3 data/fellings.db "SELECT f.id, f.date, r.value FROM fellings f, json_each(f.report_urls) r WHERE f.id = 12"
+sqlite3 data/fellings.db "SELECT id, first_seen, label FROM fellings WHERE first_seen > date('now', '-7 days')"
+sqlite3 data/fellings.db "SELECT * FROM runs ORDER BY id DESC LIMIT 5"
 ```
 
 ## Possible next steps

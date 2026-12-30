@@ -8,7 +8,7 @@ Early in the year the Comune moves last year's notices to an archive page. The d
    ```sh
    jj git fetch
    (cd ../data && jj new data@origin)
-   cp fellings.db ../data/
+   cp data/fellings.db ../data/
    cd ../data
    jj describe -m "Rebuild fellings.db"
    jj bookmark set data -r @

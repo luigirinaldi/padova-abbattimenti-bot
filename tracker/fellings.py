@@ -3,7 +3,7 @@
 Fetches the "interventi sugli alberi in area pubblica" page (or another page
 with the same layout, chosen with --path, e.g. a yearly archive) through the
 site's JSON API, parses its two tables (street trees / green areas) and stores
-the rows in a SQLite database (fellings.db), separately for each page.
+the rows in a SQLite database (data/fellings.db), separately for each page.
 
 The page is expected to only grow on top: for each table, the stored rows must
 reappear unchanged (same raw HTML, same order) at the bottom, and only the rows
@@ -42,7 +42,7 @@ from telegram.error import TelegramError
 API = "https://www.comune.padova.it/api/entity?path=/"
 SITE = "https://www.comune.padova.it/"
 DEFAULT_PATH = "interventi-sugli-alberi-area-pubblica"
-DEFAULT_DB = Path(__file__).with_name("fellings.db")
+DEFAULT_DB = Path(__file__).parent.parent / "data" / "fellings.db"
 
 
 # Environment variables with the ids of the two Telegram channels
@@ -383,6 +383,7 @@ def main() -> int:
     page = json.loads(args.from_file.read_text()) if args.from_file else fetch_page(args.path)
     tables = split_tables(extract_html(page))
 
+    args.db.parent.mkdir(parents=True, exist_ok=True)
     engine = sa.create_engine(f"sqlite:///{args.db}", hide_parameters=True)
     Base.metadata.create_all(engine)
     # One transaction: committed at the end of the block, undone if anything in it fails.

@@ -30,7 +30,7 @@ jobs:
           TELEGRAM_DEV_CHAT_ID: ${{ secrets.TELEGRAM_DEV_CHAT_ID }}
         run: |
           test -s data/fellings.db   # without it this would be a silent first run
-          uv run --locked fellings.py --db data/fellings.db --send
+          uv run --locked -m tracker.fellings --db data/fellings.db --send
 
       # Every successful run is saved, because each one adds a line to the runs table.
       - name: Save the database

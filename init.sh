@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build a fresh fellings.db: delete it, then run the tracker once per page.
+# Build a fresh data/fellings.db: delete it, then run the tracker once per page.
 set -euo pipefail
 
 PAGES=(
@@ -8,10 +8,10 @@ PAGES=(
 )
 
 cd "$(dirname "$0")"
-rm -f fellings.db
+rm -f data/fellings.db
 for page in "${PAGES[@]}"; do
-  uv run fellings.py --path "$page"
+  uv run -m tracker.fellings --path "$page"
 done
 
 # Special case for the older reports: the 2024 archive links padovanet.it pages that redirect to the PDFs.
-uv run fellings.py --path archivio-interventi-sugli-alberi-area-pubblica-anno-2024 --follow-redirects
+uv run -m tracker.fellings --path archivio-interventi-sugli-alberi-area-pubblica-anno-2024 --follow-redirects

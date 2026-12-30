@@ -13,8 +13,8 @@ from typing import Any
 import pytest
 from telegram.error import TelegramError
 
-import fellings
-from fellings import DEV_CHAT, HEADER_ROW, PUBLIC_CHAT, ROW, Felling, RawTable, Section, SpecError
+from tracker import fellings
+from tracker.fellings import DEV_CHAT, HEADER_ROW, PUBLIC_CHAT, ROW, Felling, RawTable, Section, SpecError
 
 HERE = Path(__file__).parent
 PDF = "https://www.comune.padova.it/sites/default/files/x"
