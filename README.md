@@ -1,12 +1,21 @@
 # comune-padova-tracker
 
-A minimal script that reports new **tree-felling notices** published by the Comune di Padova on the
+Reports new **tree-felling notices** on Telegram and extracts the trees they list. The Comune di Padova publishes them on the
 [interventi sugli alberi in area pubblica](https://www.comune.padova.it/interventi-sugli-alberi-area-pubblica) page
 ("work on trees in public areas").
 
 The Comune fells a tree 30 days after it publishes the notice. During those 30 days anyone can send a counter-assessment
 (*contro-perizia*), signed by a qualified professional, by certified email (PEC) to verde@pec.comune.padova.it.
 That is why it helps to know as soon as a new row appears.
+
+| file | what it does |
+|---|---|
+| `tracker/fellings.py` | command: checks the page, stores and announces new notices |
+| `tracker/update_trees.py` | command: downloads the notices' PDFs and fills the `trees` table |
+| `tracker/trees.py` | what a tree is: the table, its checks and the `trees.yaml` files |
+| `pdfs/parsers.py` | reads the trees in a PDF, with one function per layout |
+| `init.sh` | rebuilds the database from the site |
+| `.github/workflows/track.yml` | runs the two commands every day |
 
 ## Usage
 
@@ -20,9 +29,9 @@ uv run -m tracker.fellings --send                # also send new rows to Telegra
 uv run -m tracker.fellings --dry-run             # same, but store and send nothing
 uv run -m tracker.fellings --from-file page.json # use a saved API response (offline testing)
 uv run -m tracker.fellings --db other.db         # use a different database file
-./init.sh                                        # delete data/fellings.db and rebuild it, trees included; keeps data/pdfs
+./init.sh                                        # delete data/fellings.db and rebuild it, trees included; keeps data/notices
 
-uv run -m tracker.update_trees                   # download the new PDFs and update the trees table
+uv run -m tracker.update_trees                   # read the new notices' PDFs and update the trees table
 ```
 The last one is explained in [Trees](#trees).
 
@@ -70,14 +79,19 @@ To test the real Telegram bot, run `tests/send_test.sh` with the same three vari
 
 ## Trees
 
-Most notices link an "Elenco alberi" PDF, a table of the trees to fell. `tracker/update_trees.py` turns them into rows of the `trees` table in three steps:
-1. **Download:** each PDF goes to `data/pdfs`, at the path it has on the site after `/sites/default/files/`, e.g. `data/pdfs/2026-08/tabella.pdf`. About 5 old links are dead: they are listed as errors every time, but the exit code is 0.
-2. **Parse:** `pdfs/parsers.py` has one parser per PDF layout and writes the trees to a YAML file next to the PDF, e.g. `tabella.yaml`. PDFs that no parser can read, such as scans, get a file with `parser: none`, the error and no trees.
-3. **Load:** the `trees` table is emptied and filled again from the YAML files, and `fellings.has_trees` is set for the notices that have any. If a file is wrong, the others are still loaded and the exit code is 2.
+`tracker/update_trees.py` keeps one folder per notice and fills the `trees` table from them:
+```
+data/notices/2026/2026-08-18 green_areas Abbattimenti/
+  elenco.pdf    the "Elenco alberi" PDF, a table of the trees to fell
+  trees.yaml    the trees
+```
+1. **Folders:** each new notice gets one, named after its date, section and text. The name is only for people, so it can be changed: a folder belongs to the notice whose first PDF link is the `source` in `trees.yaml`.
+2. **PDFs:** the "Elenco alberi" is downloaded and read by `pdfs/parsers.py`, which has one parser per layout. If that isn't possible (no such PDF, a dead link, a scan), `trees.yaml` has `parser: none`, the error and no trees. Every run tries these notices again, in case the site or the parsers have changed. The reports are not downloaded.
+3. **Table:** `trees` is emptied and filled again from the `trees.yaml` files, and `fellings.has_trees` is set. If a file is wrong, nothing is changed and the exit code is 2.
 
-With `--send`, it reports the problems to the dev channel in one message (it needs `TELEGRAM_TOKEN` and `TELEGRAM_DEV_CHAT_ID`). Failed downloads are reported only if the notice was found in the last 24 hours.
+With `--send`, new notices without trees and wrong files are reported to the dev channel (it needs `TELEGRAM_TOKEN` and `TELEGRAM_DEV_CHAT_ID`).
 
-**To add the trees of a PDF by hand**, edit its YAML file: remove the `error` and change `parser: none` to `manual`.
+**To add the trees of a notice by hand**, for example from its report, edit its `trees.yaml`: remove the `error` and change `parser: none` to `manual`.
 ```yaml
 source: https://www.comune.padova.it/sites/default/files/2026-08/tabella.pdf
 parser: manual
@@ -92,10 +106,7 @@ trees:
   quantity: 23                    # for trees without a number
   species: Acer negundo
 ```
-Existing YAML files are never overwritten, so they can also be corrected by hand. **To redo a parse**, delete the YAML file and run the command again. After adding a parser, do it for all the unread PDFs:
-```sh
-grep -rlZ --include='*.yaml' '^parser: none' data/pdfs | xargs -0 -r rm
-```
+Files with trees are never overwritten, so they can also be corrected by hand. **To read a PDF again**, set `parser: none` and `trees: []`.
 
 The daily run uses the files on the `data` branch, so make corrections there, in the `../data` workspace (see [YEARLY_ROLLOVER.md](YEARLY_ROLLOVER.md) for the jj commands). The next run loads them.
 
@@ -105,15 +116,15 @@ The daily run uses the files on the `data` branch, so make corrections there, in
 uv run pytest
 ```
 
-They run offline in under a second, with temporary databases and a fake Telegram. They cover whole runs (first run, new row, failed send, dry run), changes to old rows, wrong page layouts, malformed rows, the older reports and the message. They also cover the trees: download, parsers, YAML files and load.
+They run offline in under a second, with temporary databases and a fake Telegram. There is one test file per module.
 
 ## Daily run (GitHub Actions)
 
-`.github/workflows/track.yml` checks the current page once a day. If there are new rows it sends them to Telegram. Then it downloads the new PDFs, parses them and loads the trees. Finally it commits the changes to the `data` branch, which holds only `fellings.db` and `pdfs/`.
+`.github/workflows/track.yml` checks the current page once a day. If there are new rows it sends them to Telegram. Then it updates the trees. Finally it commits the changes to the `data` branch, which holds only `fellings.db` and `notices/`.
 - **Sending fails:** the rows aren't stored, so the next run finds the same rows and tries again.
 - **Sending works but the push fails:** the next run sends the same message again.
-- **No parser can read a new PDF:** the dev channel gets one message, when its YAML file is created. The run passes.
-- **A YAML file is wrong, or the command for the trees crashes:** everything is still saved, then the run counts as failed. The next run picks up the PDFs that were left.
+- **A new notice has no trees** (no PDF, or no parser can read it): the dev channel gets one message. The run passes.
+- **A `trees.yaml` is wrong, or the command for the trees crashes:** the fellings are still saved, then the run counts as failed. The next run picks up what was left.
 - **The database is missing:** the run fails. Otherwise it would count as a first run and announce nothing.
 
 Setup:
@@ -123,7 +134,7 @@ Setup:
    ```sh
    ./init.sh
    jj workspace add ../data -r 'root()'
-   cp -r data/fellings.db data/pdfs ../data/
+   cp -r data/fellings.db data/notices ../data/
    cd ../data
    jj config set --workspace snapshot.max-new-file-size 20MiB   # jj skips new files over 1 MiB, and some PDFs are larger
    jj describe -m "Add the data"
@@ -131,7 +142,7 @@ Setup:
    jj git push -b data
    ```
    If the branch already exists, follow steps 2 and 3 of [YEARLY_ROLLOVER.md](YEARLY_ROLLOVER.md) instead.
-4. Start the workflow once by hand from the Actions tab to check that it passes. It should report "No changes" to the dev channel. To check the public one, use `tests/send_test.sh` to check the bot itself.
+4. Start the workflow once by hand from the Actions tab to check that it passes. It should report "No changes" to the dev channel. To check the public channel, run `tests/send_test.sh`.
 
 Once a year the run fails on purpose and needs a manual step: see [YEARLY_ROLLOVER.md](YEARLY_ROLLOVER.md).
 

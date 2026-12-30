@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build a fresh data/fellings.db: delete it, run the tracker once per page, then add the trees listed in the PDFs.
-# data/pdfs is kept: it may hold YAML files written by hand.
+# data/notices is kept: it may hold trees added by hand.
 set -euo pipefail
 
 PAGES=(

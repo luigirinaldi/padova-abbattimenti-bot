@@ -1,4 +1,4 @@
-"""Offline tests for reading PDFs and writing the YAML files, with fake PDFs. Run with `uv run pytest`."""
+"""Offline tests for reading PDFs, with fake ones. Run with `uv run pytest`."""
 
 from collections.abc import Sequence
 from pathlib import Path
@@ -8,8 +8,8 @@ from typing import Any
 import pytest
 
 from pdfs import parsers
-from pdfs.parsers import green_areas, read_rows, save_yaml, split_numbers, storm_list, street_trees
-from tracker.trees import ParseError, Tree, load_yaml
+from pdfs.parsers import green_areas, read_rows, split_numbers, storm_list, street_trees
+from tracker.trees import ParseError, Tree
 
 HEADINGS = ["VIA / PIAZZA", "COD. AREA", "QUART.", "QUANTIT\nA' ALBERI", "SPECIE", "N. INVENT.\nALBERI", "MOTIVO"]
 ROW = ["Via\nSorio", "5.010", "5", "1", "Acer negundo", "7", "Pianta morta"]
@@ -67,22 +67,6 @@ def test_split_numbers(text: str, quantity: int, numbers: list[str | None]) -> N
 def test_split_numbers_must_match_the_quantity() -> None:
   with pytest.raises(ParseError):
     split_numbers("71-98", 1)
-
-
-def test_yaml_round_trip(tmp_path: Path) -> None:
-  path = tmp_path / "x.yaml"
-  trees = [
-    Tree('Città: "Giardino"', "Acer", area="2.090", number="007", district=2, reason="È morta"),
-    Tree("Via Sorio", "Tilia", quantity=23),
-  ]
-  save_yaml(path, "https://x/y.pdf", "some_parser", trees)
-
-  def fields(ts: list[Tree]) -> list[tuple[Any, ...]]:
-    return [(t.place, t.species, t.quantity, t.area, t.number, t.district, t.reason) for t in ts]
-
-  assert fields(load_yaml(path)) == fields(trees)
-  with pytest.raises(FileExistsError):
-    save_yaml(path, "https://x/y.pdf", "some_parser", trees)
 
 
 def test_parse_pdf_uses_the_first_parser_that_works(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -218,10 +202,8 @@ def test_storm_list() -> None:
     storm_list(fake_pdf([HEADINGS, ROW]))  # the green areas table has no date
 
 
-def test_write_yaml_for_a_pdf_that_no_parser_can_read(tmp_path: Path) -> None:
+def test_a_broken_pdf(tmp_path: Path) -> None:
   pdf = tmp_path / "broken.pdf"
   pdf.write_text("not a PDF")
-  error = parsers.write_yaml(pdf, "https://x/broken.pdf")
-  text = pdf.with_suffix(".yaml").read_text()
-  assert error and "parser: none\nerror: " in text and text.endswith("trees: []\n")
-  assert load_yaml(pdf.with_suffix(".yaml")) == []
+  parser, trees, error = parsers.try_parse(pdf)
+  assert (parser, trees) == ("none", []) and error

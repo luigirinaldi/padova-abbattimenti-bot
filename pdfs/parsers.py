@@ -1,4 +1,4 @@
-"""Read the trees listed in an "Elenco alberi" PDF and write them to a YAML file. Never opens the database.
+"""Read the trees listed in an "Elenco alberi" PDF. Doesn't use the database or the network.
 
 The PDFs come in several layouts. Each layout has a function (a Parser) that turns the open PDF into
 a list of trees, or raises ParseError if the PDF isn't in its layout. parse_pdf() tries the PARSERS in
@@ -13,14 +13,9 @@ from pathlib import Path
 from typing import Any
 
 import pdfplumber
-import yaml
 from pdfplumber.pdf import PDF
 
 from tracker.trees import ParseError, Tree, check_trees
-
-# The fields of a tree in the YAML file, in order
-FIELDS = ("place", "area", "number", "district", "quantity", "species", "reason")
-
 
 # --- Helpers shared by the parsers ---
 
@@ -44,6 +39,11 @@ Row = dict[str, str]  # column name (a value of HEADINGS) -> text of the cell
 
 def clean(cell: str | None) -> str:
   return " ".join((cell or "").split())
+
+
+def table_cells(pdf: PDF) -> set[str]:
+  """The text of all the cells, to recognise a layout by its headings."""
+  return {clean(c) for page in pdf.pages for table in page.extract_tables() for row in table for c in row}
 
 
 def read_rows(pdf: PDF) -> list[Row]:
@@ -92,8 +92,6 @@ def split_numbers(text: str, quantity: int) -> list[str | None]:
 
 # --- One parser per layout ---
 
-Parser = Callable[[PDF], list[Tree]]
-
 
 def split_area(text: str) -> tuple[str | None, str]:
   """The area code at the start of a cell, and the rest: "3,109/41" -> "3.109", "41"."""
@@ -103,8 +101,7 @@ def split_area(text: str) -> tuple[str | None, str]:
 
 def green_areas(pdf: PDF) -> list[Tree]:
   """Trees in parks, gardens and schools. The area code can be in its own column or at the start of another one."""
-  cells = [cell for page in pdf.pages for table in page.extract_tables() for row in table for cell in row]
-  if not any(re.fullmatch(r"quart ?\.", clean(c).lower()) for c in cells):
+  if not any(re.fullmatch(r"quart ?\.", c.lower()) for c in table_cells(pdf)):
     raise ParseError("no QUART. heading (street tables have QUARTIERE)")
   trees = []
   for row in read_rows(pdf):
@@ -146,8 +143,7 @@ def split_streets(text: str) -> list[tuple[str, str]]:
 
 def street_trees(pdf: PDF) -> list[Tree]:
   """The street trees (ALBERI STRADALI): one street per row, or several, repeated next to their numbers."""
-  cells = [clean(c) for page in pdf.pages for table in page.extract_tables() for row in table for c in row]
-  if "QUARTIERE" not in cells:  # the green areas have QUART.
+  if "QUARTIERE" not in table_cells(pdf):  # the green areas have QUART.
     raise ParseError("no QUARTIERE column")
   trees = []
   for row in read_rows(pdf):
@@ -199,6 +195,8 @@ def storm_list(pdf: PDF) -> list[Tree]:
   return trees
 
 
+Parser = Callable[[PDF], list[Tree]]
+
 PARSERS: list[Parser] = [green_areas, street_trees, storm_list]
 
 
@@ -219,21 +217,9 @@ def parse_pdf(path: Path) -> tuple[str, list[Tree]]:
   raise ParseError("no parser works: " + "; ".join(errors))
 
 
-def save_yaml(path: Path, source: str, parser: str, trees: list[Tree], error: str | None = None) -> None:
-  """Write a new file. Fails if it exists, so that corrections made by hand are never lost."""
-  entries = [{f: getattr(t, f) for f in FIELDS if getattr(t, f) is not None} for t in trees]
-  data = {"source": source, "parser": parser, **({"error": error} if error else {}), "trees": entries}
-  text = yaml.safe_dump(data, sort_keys=False, allow_unicode=True, width=120)
-  with path.open("x") as file:
-    file.write(text)
-
-
-def write_yaml(pdf: Path, source: str) -> str | None:
-  """Write the YAML file of a PDF, even if no parser can read it. In that case, returns the error."""
-  error = None
+def try_parse(pdf: Path) -> tuple[str, list[Tree], str | None]:
+  """Like parse_pdf, but never fails: for a PDF that can't be read, returns "none", no trees and the error."""
   try:
-    parser, trees = parse_pdf(pdf)
+    return *parse_pdf(pdf), None
   except Exception as e:  # noqa: BLE001 - a broken PDF can make pdfplumber fail in many ways
-    parser, trees, error = "none", [], f"{type(e).__name__}: {e}"
-  save_yaml(pdf.with_suffix(".yaml"), source, parser, trees, error)
-  return error
+    return "none", [], f"{type(e).__name__}: {e}"

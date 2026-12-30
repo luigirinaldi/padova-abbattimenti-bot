@@ -44,7 +44,6 @@ SITE = "https://www.comune.padova.it/"
 DEFAULT_PATH = "interventi-sugli-alberi-area-pubblica"
 DEFAULT_DB = Path(__file__).parent.parent / "data" / "fellings.db"
 
-
 # Environment variables with the ids of the two Telegram channels
 PUBLIC_CHAT = "TELEGRAM_CHAT_ID"
 DEV_CHAT = "TELEGRAM_DEV_CHAT_ID"
@@ -92,11 +91,16 @@ def is_pdf(url: str) -> bool:
   return url.startswith("https://") and url.lower().endswith(".pdf")
 
 
+def fetch(url: str) -> bytes:
+  request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+  with urllib.request.urlopen(request, timeout=60) as r:
+    content: bytes = r.read()
+  return content
+
+
 def fetch_page(path: str) -> dict[str, Any]:
   """The API's JSON for a page of the site."""
-  req = urllib.request.Request(API + path, headers={"User-Agent": "Mozilla/5.0"})
-  with urllib.request.urlopen(req, timeout=60) as r:
-    answer: dict[str, Any] = json.load(r)
+  answer: dict[str, Any] = json.loads(fetch(API + path))
   return answer
 
 

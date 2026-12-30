@@ -1,7 +1,7 @@
-"""The trees of each notice, read from the YAML files next to the PDFs.
+"""The trees of each notice, kept in the trees.yaml file in the notice's folder.
 
-The files are written by pdfs/parsers.py. If no parser can read a PDF, its file has "parser: none" and no trees,
-which can then be added by hand:
+The files are written by update_trees.py. If the trees could not be read, the file has "parser: none", the error
+and no trees, which can then be added by hand:
 
   source: https://www.comune.padova.it/sites/default/files/2026-08/tabella.pdf
   parser: manual
@@ -25,6 +25,9 @@ import yaml
 from sqlalchemy.orm import Mapped, mapped_column
 
 from tracker.fellings import Base
+
+# The fields of a tree in the YAML file, in order
+FIELDS = ("place", "area", "number", "district", "quantity", "species", "reason")
 
 
 class ParseError(Exception):
@@ -66,18 +69,25 @@ def check_trees(trees: list[Tree]) -> None:
       raise ParseError(f"wrong district: {t}")
 
 
-def load_yaml(path: Path) -> list[Tree]:
-  """The trees in a YAML file. Only a file with "parser: none" can have no trees."""
+def load_yaml(path: Path) -> tuple[str, list[Tree]]:
+  """The source and the trees in a YAML file. Only a file with "parser: none" can have no trees."""
   try:
     # BaseLoader keeps every value as text: otherwise an unquoted area 2.090 would become the number 2.09
     data = yaml.load(path.read_text(), Loader=yaml.BaseLoader)
+    source: str = data["source"]
     entries: list[dict[str, Any]] = data["trees"]
     if data.get("parser") == "none" and entries == []:
-      return []
+      return source, []
     for e in entries:
       e.update({k: int(e[k]) for k in ("district", "quantity") if k in e})
     trees = [Tree(**e) for e in entries]
     check_trees(trees)
   except (yaml.YAMLError, ParseError, KeyError, TypeError, ValueError, AttributeError) as e:
     raise ParseError(f"{path}: {e}") from e
-  return trees
+  return source, trees
+
+
+def save_yaml(path: Path, source: str, parser: str, trees: list[Tree], error: str | None = None) -> None:
+  entries = [{f: getattr(t, f) for f in FIELDS if getattr(t, f) is not None} for t in trees]
+  data = {"source": source, "parser": parser, **({"error": error} if error else {}), "trees": entries}
+  path.write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True, width=120))

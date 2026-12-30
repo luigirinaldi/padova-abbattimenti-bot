@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/checkout@v7
         with:
-          ref: data        # holds only fellings.db and pdfs/
+          ref: data        # holds only fellings.db and notices/
           path: data
       - uses: astral-sh/setup-uv@v10.4.2
 
@@ -31,11 +31,11 @@ jobs:
           TELEGRAM_DEV_CHAT_ID: ${{ secrets.TELEGRAM_DEV_CHAT_ID }}
         run: |
           test -s data/fellings.db   # without it this would be a silent first run
-          uv run --locked -m tracker.fellings --db data/fellings.db --send
+          uv run --locked -m tracker.fellings --send
 
       # If this fails, the next run picks up what is left. The time limit is shorter than the job's, so that a
       # slow site can't stop the next step.
-      - name: Update the trees from the new PDFs
+      - name: Update the trees
         timeout-minutes: 10
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
@@ -44,13 +44,12 @@ jobs:
 
       # Every successful check is saved, because it adds a line to the runs table. Problems with the PDFs make
       # the run fail but don't stop this step, otherwise the next run would announce the same rows again.
-      - name: Save the database and the PDFs
+      - name: Save the database and the notices
         if: ${{ !cancelled() && steps.announce.outcome == 'success' }}
         working-directory: data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          mkdir -p pdfs
-          git add fellings.db pdfs
+          git add fellings.db notices
           git commit -m "Update the data"
           git push
