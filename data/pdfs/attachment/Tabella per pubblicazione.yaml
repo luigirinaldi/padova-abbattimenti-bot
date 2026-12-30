@@ -1,0 +1,5 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/Tabella%20per%20pubblicazione.pdf
+parser: none
+error: 'ParseError: no parser works: green_areas: no QUART. heading (street tables have QUARTIERE); street_trees: not a single
+  street: ''Si veda la relazione''; storm_list: no column for area'
+trees: []

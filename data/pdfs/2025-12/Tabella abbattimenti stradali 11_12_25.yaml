@@ -1,0 +1,9 @@
+source: https://www.comune.padova.it/sites/default/files/2025-12/Tabella%20abbattimenti%20stradali%2011_12_25.pdf
+parser: street_trees
+trees:
+- place: via Configliachi
+  number: 22b
+  district: 4
+  quantity: 1
+  species: Parrotia persica
+  reason: riparazione condotta idrica sottostante pianta

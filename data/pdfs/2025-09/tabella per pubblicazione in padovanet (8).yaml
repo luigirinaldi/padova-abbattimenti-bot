@@ -1,0 +1,9 @@
+source: https://www.comune.padova.it/sites/default/files/2025-09/tabella%20per%20pubblicazione%20in%20padovanet%20%288%29.pdf
+parser: street_trees
+trees:
+- place: Venzone
+  number: '22'
+  district: 5
+  quantity: 1
+  species: Tilia cordata (Tiglio selvatico)
+  reason: Esito VTA, interferenza edificio

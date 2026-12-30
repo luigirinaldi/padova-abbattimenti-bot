@@ -1,0 +1,18 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/tabella%20abbattimenti%20scuola%20rodari.pdf
+parser: green_areas
+trees:
+- place: Scuola Primaria G. Rodari - Via Mortise, 123
+  area: '3.134'
+  number: '9'
+  district: 3
+  quantity: 1
+  species: Quercus ilex (Leccio)
+  reason: Colletto interrato, carpofori su branche, necrosi e carie in chioma, fusto inclinato, disseccamento diffuso in chioma
+- place: Scuola Primaria G. Rodari - Via Mortise, 123
+  area: '3.134'
+  number: '4'
+  district: 3
+  quantity: 1
+  species: Betula humilis (Betulla umile)
+  reason: Radici affioranti decorticate, contrafforte di reazione, depressioni e concavità al fusto, necrosi e carie su branche,
+    microfillia e disseccamento diffuso in chioma.

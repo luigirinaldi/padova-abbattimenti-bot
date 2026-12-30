@@ -1,0 +1,69 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/tabella%20per%20pubblicazione%20in%20padovanet%20q%201-2-3.pdf
+parser: street_trees
+trees:
+- place: via Berchet
+  number: '13'
+  district: 1
+  quantity: 1
+  species: Tiglio. Crataegus
+  reason: Esito Vta , tutela pubblica incolumità
+- place: via Sant’alberto Magno
+  number: '16'
+  district: 1
+  quantity: 1
+  species: Tiglio. Crataegus
+  reason: Esito Vta , tutela pubblica incolumità
+- place: Via Faggin
+  number: '2'
+  district: 2
+  quantity: 1
+  species: Prunus,Acero,Cercis,Crat aegus
+  reason: Esito Vta , tutela pubblica incolumità
+- place: via Benedetti
+  number: '14'
+  district: 2
+  quantity: 1
+  species: Prunus,Acero,Cercis,Crat aegus
+  reason: Esito Vta , tutela pubblica incolumità
+- place: Via de’ Menabuoi
+  number: '31'
+  district: 2
+  quantity: 1
+  species: Prunus,Acero,Cercis,Crat aegus
+  reason: Esito Vta , tutela pubblica incolumità
+- place: Via Aspetti
+  number: '40'
+  district: 2
+  quantity: 1
+  species: Prunus,Acero,Cercis,Crat aegus
+  reason: Esito Vta , tutela pubblica incolumità
+- place: Via Torre
+  number: '7'
+  district: 3
+  quantity: 1
+  species: Koelreuteria paniculata, Prunus,Tiglio,Acero
+  reason: Esito Vta , tutela pubblica incolumità
+- place: Via Torre
+  number: '17'
+  district: 3
+  quantity: 1
+  species: Koelreuteria paniculata, Prunus,Tiglio,Acero
+  reason: Esito Vta , tutela pubblica incolumità
+- place: Via Torre
+  number: '49'
+  district: 3
+  quantity: 1
+  species: Koelreuteria paniculata, Prunus,Tiglio,Acero
+  reason: Esito Vta , tutela pubblica incolumità
+- place: via Gattamelata
+  number: '102'
+  district: 3
+  quantity: 1
+  species: Koelreuteria paniculata, Prunus,Tiglio,Acero
+  reason: Esito Vta , tutela pubblica incolumità
+- place: via Vigonovese
+  number: '202'
+  district: 3
+  quantity: 1
+  species: Koelreuteria paniculata, Prunus,Tiglio,Acero
+  reason: Esito Vta , tutela pubblica incolumità

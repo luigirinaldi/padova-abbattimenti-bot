@@ -1,0 +1,24 @@
+source: https://www.comune.padova.it/sites/default/files/2025-04/Tabella%20abbattimenti%2010_04_25_0.pdf
+parser: green_areas
+trees:
+- place: Cimitero maggiore interno
+  area: '6.113'
+  number: '258'
+  district: 6
+  quantity: 1
+  species: Prunus serrulata
+  reason: Pianta giunta a fine ciclo, diffusi i seccumi in chioma.
+- place: Cimitero maggiore interno
+  area: '6.113'
+  number: '284'
+  district: 6
+  quantity: 1
+  species: Prunus serrulata
+  reason: Pianta giunta a fine ciclo, diffusi i seccumi in chioma.
+- place: Cimitero maggiore interno
+  area: '6.113'
+  number: '13'
+  district: 6
+  quantity: 1
+  species: Prunus cerasifera
+  reason: Pianta giunta a fine ciclo, diffusi i seccumi in chioma.

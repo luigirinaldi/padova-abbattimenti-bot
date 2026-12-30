@@ -1,0 +1,63 @@
+source: https://www.comune.padova.it/sites/default/files/2025-03/tabella%20per%20pubblicazione%20in%20padovanet%20%284%29.pdf
+parser: street_trees
+trees:
+- place: via Romana Aponenese
+  number: '54'
+  district: 5
+  quantity: 1
+  species: Platanus hybrida
+  reason: Esito Vta classe D , tutela pubblica incolumità
+- place: via Romana Aponenese
+  number: '57'
+  district: 5
+  quantity: 1
+  species: Platanus hybrida
+  reason: Esito Vta classe D , tutela pubblica incolumità
+- place: via Fabrici Girolamo D’Acquapendente
+  number: '20'
+  district: 4
+  quantity: 1
+  species: Platanus hybrida
+  reason: Esito Vta classe D , tutela pubblica incolumità
+- place: via Colli(Dei)
+  number: '7'
+  district: 6
+  quantity: 1
+  species: Platanus hybrida
+  reason: Esito Vta classe D , tutela pubblica incolumità
+- place: Passeggiata Francesco Camillotti
+  number: '224'
+  district: 4
+  quantity: 1
+  species: Platanus hybrida
+  reason: Esito Vta classe D , tutela pubblica incolumità
+- place: Viale Colombo
+  number: '7'
+  district: 4
+  quantity: 1
+  species: Platanus hybrida
+  reason: Esito Vta classe D , tutela pubblica incolumità
+- place: Via Cernaia
+  number: '25'
+  district: 1
+  quantity: 1
+  species: Platanus hybrida
+  reason: Esito Vta classe D , tutela pubblica incolumità
+- place: Via Cernaia
+  number: '39'
+  district: 1
+  quantity: 1
+  species: Platanus hybrida
+  reason: Esito Vta classe D , tutela pubblica incolumità
+- place: Via Cernaia
+  number: '40'
+  district: 1
+  quantity: 1
+  species: Platanus hybrida
+  reason: Esito Vta classe D , tutela pubblica incolumità
+- place: Via Fabbrici Girolamo D’Acquapendente
+  number: '7'
+  district: 4
+  quantity: 1
+  species: Platanus hybrida
+  reason: Esito Vta classe D , tutela pubblica incolumità

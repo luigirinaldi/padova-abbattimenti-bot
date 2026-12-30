@@ -1,0 +1,9 @@
+source: https://www.comune.padova.it/sites/default/files/2025-07/tabella%20per%20pubblicazione%20sito%20istituzionale.pdf
+parser: street_trees
+trees:
+- place: Via Antonio Simeone Sografi
+  number: '17'
+  district: 4
+  quantity: 1
+  species: Fraxinus ornus
+  reason: Lavori per la realizzazione della nuova linea tramviaria di Padova

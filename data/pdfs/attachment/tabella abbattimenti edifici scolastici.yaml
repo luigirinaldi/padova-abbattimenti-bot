@@ -1,0 +1,24 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/tabella%20abbattimenti%20edifici%20scolastici.pdf
+parser: green_areas
+trees:
+- place: Scuola Primaria D. Valeri - Via Monte Santo, 24
+  area: '5.106'
+  number: '46'
+  district: 5
+  quantity: 1
+  species: Pinus pinea (Pino domestico)
+  reason: Vedi Allegato Prot. n. 0508701 del 02/10/2024
+- place: Scuola Primaria D. Valeri - Via Monte Santo, 24
+  area: '5.106'
+  number: '34'
+  district: 5
+  quantity: 1
+  species: Cedrus deodara (Cedro dell'Himalaya)
+  reason: Vedi Allegato Prot. n. 0508701 del 02/10/2024
+- place: Scuola Secondaria Falconetto - Via Dorighello, 16
+  area: '3.228'
+  number: '38'
+  district: 3
+  quantity: 1
+  species: Populus nigra (Pioppo nero)
+  reason: Vedi Allegato Prot. n. 0508701 del 02/10/2024

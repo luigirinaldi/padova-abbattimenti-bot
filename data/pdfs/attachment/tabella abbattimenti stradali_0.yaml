@@ -1,0 +1,69 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/tabella%20abbattimenti%20stradali_0.pdf
+parser: street_trees
+trees:
+- place: via Fistomba
+  number: '12'
+  district: 1
+  quantity: 1
+  species: Celtis Australis
+  reason: Esito Vta e strumentale classe D, tutela pubblica incolumità
+- place: via Venezia
+  number: '24'
+  district: 1
+  quantity: 1
+  species: Celtis Australis
+  reason: Esito Vta e strumentale classe D, tutela pubblica incolumità
+- place: via Nazareth
+  number: '7'
+  district: 3
+  quantity: 1
+  species: Tiglio
+  reason: Esito Vta e strumentale classe D, tutela pubblica incolumità
+- place: via M.Sanmicheli
+  number: '48'
+  district: 1
+  quantity: 1
+  species: Tiglio
+  reason: Esito Vta e strumentale classe D, tutela pubblica incolumità
+- place: via G.Bruno
+  number: '13'
+  district: 4
+  quantity: 1
+  species: Platano
+  reason: Esito Vta e strumentale classe D, tutela pubblica incolumità
+- place: via Gattamelata
+  number: '61'
+  district: 1
+  quantity: 1
+  species: Tigli
+  reason: Esito Vta e strumentale classe D, tutela pubblica incolumità
+- place: via Gattamelata
+  number: '69'
+  district: 1
+  quantity: 1
+  species: Tigli
+  reason: Esito Vta e strumentale classe D, tutela pubblica incolumità
+- place: via Rovereto
+  number: '59'
+  district: 5
+  quantity: 1
+  species: Robinia
+  reason: Esito Vta e strumentale classe D, tutela pubblica incolumità
+- place: via Raggio di Sole
+  number: '8'
+  district: 1
+  quantity: 1
+  species: Olmo
+  reason: Esito Vta e strumentale classe D, tutela pubblica incolumità
+- place: via Manfroni
+  number: '29'
+  district: 4
+  quantity: 1
+  species: Frassino
+  reason: Esito Vta e strumentale classe D, tutela pubblica incolumità
+- place: Jacopo Avanzo
+  number: '194'
+  district: 2
+  quantity: 1
+  species: Tiglio
+  reason: Esito Vta e strumentale classe D, tutela pubblica incolumità

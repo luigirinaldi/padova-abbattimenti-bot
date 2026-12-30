@@ -1,0 +1,21 @@
+source: https://www.comune.padova.it/sites/default/files/2026-08/tabella%20per%20pubblicazione%20in%20padovanet%20alberi%20morti.pdf
+parser: street_trees
+trees:
+- place: Via S. Maria In Vanzo
+  number: 21b
+  district: 4
+  quantity: 1
+  species: Tilia cordata greenspire
+  reason: Pianta morta
+- place: Via Marconi
+  number: '149'
+  district: 4
+  quantity: 1
+  species: Prunus serrulata 'Amanogawa'
+  reason: Pianta morta
+- place: Via Marsand
+  number: 21b
+  district: 4
+  quantity: 1
+  species: Fraxinus excelsior Westhof's Glorie
+  reason: Pianta morta

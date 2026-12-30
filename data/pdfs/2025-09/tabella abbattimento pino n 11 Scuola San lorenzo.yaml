@@ -1,0 +1,16 @@
+source: https://www.comune.padova.it/sites/default/files/2025-09/tabella%20abbattimento%20pino%20n%2011%20Scuola%20San%20lorenzo.pdf
+parser: green_areas
+trees:
+- place: Scuola dell'Infanzia comunale San Lorenzo da Brindisi - Via Beethoven, 7
+  area: '2.118'
+  number: '11'
+  district: 2
+  quantity: 1
+  species: Pinus pinea (Pino domestico)
+  reason: In seguito ad ispezione in quota a livello della chioma, sono state individuate diverse branche primarie torte/fessurate,
+    con alto pericolo di caduta. E' stata prontamente delimitata l'area di pericolo in modo da impedire la presenza o il passaggio
+    di persone. Non essendo possibile, per questa specie, la ricostituzione dell'architettura della chioma tramite potature
+    è necessario procedere con l'abbattimento in urgenza dell'albero. Si riscontra un elevato livello di rischio, sia per
+    la dimensione delle branche soggette a rottura sia per la posizione del soggetto arboreo in quanto è sito nel cortile
+    della Scuola San Lorenzo. L'abbattimento risulta necessario e da eseguire urgentemente per garantire la sicurezza dei
+    bambini e operatori che frequentano quest'area.

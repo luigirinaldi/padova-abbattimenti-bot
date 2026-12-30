@@ -1,0 +1,5 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/tabella%20%281%29.pdf
+parser: none
+error: 'ParseError: no parser works: green_areas: no QUART. heading (street tables have QUARTIERE); street_trees: no QUARTIERE
+  column; storm_list: no column for area, district, place'
+trees: []

@@ -1,0 +1,10 @@
+source: https://www.comune.padova.it/sites/default/files/2025-08/tabella%20abbattimenti%20%2810%29.pdf
+parser: green_areas
+trees:
+- place: Via Ravenna
+  area: '5.082'
+  number: '1'
+  district: 5
+  quantity: 1
+  species: Pinus pinea
+  reason: ALBERO SCHIANTATO A TERRA DURANTE TEMPORALE DEL 21 AGOSTO 2025

@@ -1,0 +1,48 @@
+source: https://www.comune.padova.it/sites/default/files/2025-02/Tabella%20per%20pubblicazione_Via%20Rizzato.pdf
+parser: street_trees
+trees:
+- place: Via Rizzato
+  number: '2'
+  district: 2
+  quantity: 1
+  species: Pinus pinea
+  reason: 'Abbattimento per danni alla proprietà privata. Accertamento tecnico preventivo n. 1176/2023 R.G. promosso innanzi
+    al Tribunale di Padova dal Condominio Gamma nei confronti del Comune di Padova. Accordo di negoziazione assistita: Delibera
+    autorizzativa dell’accordo n. 24 del 21/01/2025. Accordo sottoscritto tra le parti in data 17/02/2025, oltre a n.8 atti
+    di rinuncia a pretese/azioni risarcitorie nei confronti del Comune di Padova dei condomini del Condominio Gamma.'
+- place: Via Rizzato
+  number: '3'
+  district: 2
+  quantity: 1
+  species: Pinus pinea
+  reason: 'Abbattimento per danni alla proprietà privata. Accertamento tecnico preventivo n. 1176/2023 R.G. promosso innanzi
+    al Tribunale di Padova dal Condominio Gamma nei confronti del Comune di Padova. Accordo di negoziazione assistita: Delibera
+    autorizzativa dell’accordo n. 24 del 21/01/2025. Accordo sottoscritto tra le parti in data 17/02/2025, oltre a n.8 atti
+    di rinuncia a pretese/azioni risarcitorie nei confronti del Comune di Padova dei condomini del Condominio Gamma.'
+- place: Via Rizzato
+  number: '4'
+  district: 2
+  quantity: 1
+  species: Pinus pinea
+  reason: 'Abbattimento per danni alla proprietà privata. Accertamento tecnico preventivo n. 1176/2023 R.G. promosso innanzi
+    al Tribunale di Padova dal Condominio Gamma nei confronti del Comune di Padova. Accordo di negoziazione assistita: Delibera
+    autorizzativa dell’accordo n. 24 del 21/01/2025. Accordo sottoscritto tra le parti in data 17/02/2025, oltre a n.8 atti
+    di rinuncia a pretese/azioni risarcitorie nei confronti del Comune di Padova dei condomini del Condominio Gamma.'
+- place: Via Rizzato
+  number: '5'
+  district: 2
+  quantity: 1
+  species: Pinus pinea
+  reason: 'Abbattimento per danni alla proprietà privata. Accertamento tecnico preventivo n. 1176/2023 R.G. promosso innanzi
+    al Tribunale di Padova dal Condominio Gamma nei confronti del Comune di Padova. Accordo di negoziazione assistita: Delibera
+    autorizzativa dell’accordo n. 24 del 21/01/2025. Accordo sottoscritto tra le parti in data 17/02/2025, oltre a n.8 atti
+    di rinuncia a pretese/azioni risarcitorie nei confronti del Comune di Padova dei condomini del Condominio Gamma.'
+- place: Via Rizzato
+  number: '6'
+  district: 2
+  quantity: 1
+  species: Pinus pinea
+  reason: 'Abbattimento per danni alla proprietà privata. Accertamento tecnico preventivo n. 1176/2023 R.G. promosso innanzi
+    al Tribunale di Padova dal Condominio Gamma nei confronti del Comune di Padova. Accordo di negoziazione assistita: Delibera
+    autorizzativa dell’accordo n. 24 del 21/01/2025. Accordo sottoscritto tra le parti in data 17/02/2025, oltre a n.8 atti
+    di rinuncia a pretese/azioni risarcitorie nei confronti del Comune di Padova dei condomini del Condominio Gamma.'

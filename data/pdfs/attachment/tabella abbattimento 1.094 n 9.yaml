@@ -1,0 +1,11 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/tabella%20abbattimento%201.094%20n%209.pdf
+parser: green_areas
+trees:
+- place: Scuola dell'Infanzia statale Fornasari - Via Gradenigo, 10
+  area: '1.094'
+  number: '9'
+  district: 1
+  quantity: 1
+  species: Populus nigra (Pioppo nero)
+  reason: 'Anomalie riscontrate: radici affioranti, contrafforte lesionato, corteccia inclusa al castello con codominanza,
+    spiombatura della chioma fuori asse con disseccamento difffuso.Programmata la sostituzione con un nuovo impianto.'

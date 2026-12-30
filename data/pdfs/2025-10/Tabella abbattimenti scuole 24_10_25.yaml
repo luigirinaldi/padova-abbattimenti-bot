@@ -1,0 +1,11 @@
+source: https://www.comune.padova.it/sites/default/files/2025-10/Tabella%20abbattimenti%20scuole%2024_10_25.pdf
+parser: green_areas
+trees:
+- place: Scuola Primaria Muratori - Via Dignano, 2
+  area: '2.152'
+  district: 2
+  quantity: 1
+  species: Eleagnus angustifolia
+  reason: Pianta con fusto e branche marcescenti, dalla chioma estremamente ridotta e sofferente a causa della competizione
+    degli alberi sovrastanti, e che ha sbrancato in data 24/10/2025. Presenza di numerosi carpofori di Fomitiporia spp. Vista
+    la frequentazione del sito (giardino scolastico) e il pessimo stato fitosanitario della pianta, si prescrive abbattimento.

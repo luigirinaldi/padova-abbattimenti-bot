@@ -1,0 +1,5 @@
+source: https://www.comune.padova.it/sites/default/files/2025-05/tabella%20abbattimenti%20stradali.pdf
+parser: none
+error: 'ParseError: no parser works: green_areas: no QUART. heading (street tables have QUARTIERE); street_trees: no QUARTIERE
+  column; storm_list: no table with a SPECIE column'
+trees: []

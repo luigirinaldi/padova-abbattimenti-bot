@@ -1,0 +1,10 @@
+source: https://www.comune.padova.it/sites/default/files/2025-09/tabella%20schianto%20Via%20Da%20Murano.pdf
+parser: storm_list
+trees:
+- place: Via Antonio da Murano
+  area: '2.3003'
+  number: '87'
+  district: 2
+  quantity: 1
+  species: Cercis siliquastrum (Albero di Giuda)
+  reason: Schianto per avverse condizioni meteo

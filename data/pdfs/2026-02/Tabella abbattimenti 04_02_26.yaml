@@ -1,0 +1,12 @@
+source: https://www.comune.padova.it/sites/default/files/2026-02/Tabella%20abbattimenti%2004_02_26.pdf
+parser: green_areas
+trees:
+- place: Scuola dell'Infanzia comunale Mago di Oz - Via Jacopo da Ponte, 1/A
+  area: 2.023a
+  number: '42'
+  district: 2
+  quantity: 1
+  species: Acer spp.
+  reason: Albero gravemente compromesso a livello della corona, presentante necrosi, carie, corteccia inclusa e disseccamento
+    della chioma. Vista l'elevata frequentazione dell'area (ludico-ricreativa) da parte di bambini in tenera età, e considerati
+    i recenti episodi di sbrancamento, si prescrive l'abbattimento della Pianta.

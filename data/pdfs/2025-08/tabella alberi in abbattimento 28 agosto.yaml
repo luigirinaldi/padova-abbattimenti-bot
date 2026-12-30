@@ -1,0 +1,27 @@
+source: https://www.comune.padova.it/sites/default/files/2025-08/tabella%20alberi%20in%20abbattimento%2028%20agosto.pdf
+parser: street_trees
+trees:
+- place: Via Guizza
+  number: '89'
+  district: 4
+  quantity: 1
+  species: a Robinia pseudoacacia monophylla (Robinia var. 'Monofilla')
+  reason: Esito Vta classe D , tutela pubblica incolumità
+- place: Via Leopardi
+  number: '13'
+  district: 4
+  quantity: 1
+  species: a Acer pseudoplatanus (Acero montano)
+  reason: Esito Vta classe D , tutela pubblica incolumità
+- place: Via Giolitti
+  number: '19'
+  district: 3
+  quantity: 1
+  species: Tilia x europaea
+  reason: Esito Vta classe D , tutela pubblica incolumità
+- place: Via Lucca
+  number: '13'
+  district: 5
+  quantity: 1
+  species: Acer campestre (Acero campestre)
+  reason: Esito Vta, tutela pubblica incolumità

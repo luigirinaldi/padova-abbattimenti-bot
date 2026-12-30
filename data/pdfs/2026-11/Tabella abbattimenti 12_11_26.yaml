@@ -1,0 +1,4 @@
+source: https://www.comune.padova.it/sites/default/files/2026-11/Tabella%20abbattimenti%2012_11_26.pdf
+parser: none
+error: 'ParseError: no text, only images'
+trees: []

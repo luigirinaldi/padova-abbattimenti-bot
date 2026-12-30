@@ -1,0 +1,24 @@
+source: https://www.comune.padova.it/sites/default/files/2026-03/Tabella%20abbattimenti%2004_03_26.pdf
+parser: green_areas
+trees:
+- place: Peep 8 Guizza
+  area: '4.029'
+  number: '150'
+  district: 4
+  quantity: 1
+  species: Salix babylonica (Salice piangente)
+  reason: Pianta gravemente deperiente, seccumi diffusi su tutta la chioma, decorticazione del fusto.
+- place: Giardino Arcobaleno
+  area: '3.126'
+  number: '4'
+  district: 3
+  quantity: 1
+  species: Hibiscus syriacus (Ibisco)
+  reason: Buona parte della chioma secca. Totalmente sbilanciata. Significativo crack al castello.
+- place: Scuola dell'Infanzia Statale Boranga - Via L. Benedetti, 14
+  area: 2.049a
+  number: '51'
+  district: 2
+  quantity: 1
+  species: Prunus cerasifera pissardii (Mirabolano var. 'Pissardii')
+  reason: 'Criticità: branche secche e crettate. Carpofori al colletto. Pianta scarsamente vigorosa.'

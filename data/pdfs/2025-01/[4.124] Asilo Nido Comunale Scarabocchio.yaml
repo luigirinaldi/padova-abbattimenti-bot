@@ -1,0 +1,11 @@
+source: https://www.comune.padova.it/sites/default/files/2025-01/%5B4.124%5D%20Asilo%20Nido%20Comunale%20Scarabocchio.pdf
+parser: green_areas
+trees:
+- place: Via Vecchia, 1/f - Asilo Nido comunale Lo Scarabocchio
+  area: '4.124'
+  number: '1'
+  district: 4
+  quantity: 1
+  species: Ulmus minor
+  reason: Abbattimento per incompatibilità con la proprietà privata confinante – pianta nata spontaneamente che non rispetta
+    le distanze minime dal confine, apportando danni.

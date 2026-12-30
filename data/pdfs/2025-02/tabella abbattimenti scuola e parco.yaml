@@ -1,0 +1,19 @@
+source: https://www.comune.padova.it/sites/default/files/2025-02/tabella%20abbattimenti%20scuola%20e%20parco.pdf
+parser: green_areas
+trees:
+- place: Asilo Nido comunale Lo Scricciolo - Via Bajardi, 3
+  area: '3.125'
+  number: '4'
+  district: 3
+  quantity: 1
+  species: Pinus pinea (Pino domestico)
+  reason: Radice strozzante, Colletto interrato, Ferite da taglio marcescenti, Lesioni cicatrizzate, Codominanza, Corteccia
+    inclusa
+- place: Parco Giochi Perlasca
+  area: '4.240'
+  number: '17'
+  district: 4
+  quantity: 1
+  species: Liquidambar styraciflua (Storace americano)
+  reason: Sollevamento zolla,Colletto Allargato,fusto con Codominanza - fusto policormico, Corteccia inclusa, Branche Seccumi,
+    Chioma Asimmetria per competizione laterale, Asimmetrica, Spiombatura in asse, Spiombatura fuori asse

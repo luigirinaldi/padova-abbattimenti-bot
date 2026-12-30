@@ -1,0 +1,24 @@
+source: https://www.comune.padova.it/sites/default/files/2026-11/Tabella%20abbattimenti%2006_11_26.pdf
+parser: green_areas
+trees:
+- place: Scuola dell'Infanzia comunale Cremonese - Via Giolitti, 53/interno 1
+  area: '3.076'
+  number: '16'
+  district: 3
+  quantity: 1
+  species: Tilia cordata
+  reason: Pianta secca, morta in piedi
+- place: Scuola Primaria San Camillo - Via Sanudo, 2
+  area: '3.236'
+  number: '1'
+  district: 3
+  quantity: 1
+  species: Prunus sp.
+  reason: pianta sofferente e gravemente compromessa, coperta da edera e in conflitto con altri arbusti.
+- place: Parco Europa
+  area: '3.095'
+  number: '47'
+  district: 3
+  quantity: 1
+  species: Liriodendron tulipifera
+  reason: Pianta secca, morta in piedi

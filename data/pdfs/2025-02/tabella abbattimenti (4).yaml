@@ -1,0 +1,10 @@
+source: https://www.comune.padova.it/sites/default/files/2025-02/tabella%20abbattimenti%20%284%29.pdf
+parser: green_areas
+trees:
+- place: Scuola Primaria A. Fogazzaro – via Chiesanuova, 136
+  area: '6.142'
+  number: '70'
+  district: 6
+  quantity: 1
+  species: Acer negundo
+  reason: Buona parte della chioma secca e decadimento lungo il fusto

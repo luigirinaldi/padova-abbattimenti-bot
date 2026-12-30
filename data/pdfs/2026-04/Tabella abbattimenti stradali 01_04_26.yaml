@@ -1,0 +1,9 @@
+source: https://www.comune.padova.it/sites/default/files/2026-04/Tabella%20abbattimenti%20stradali%2001_04_26.pdf
+parser: street_trees
+trees:
+- place: Via Marzolo
+  number: '5'
+  district: 1
+  quantity: 1
+  species: Cercis siliquastrum
+  reason: Esito Vsa e strumentale classe D

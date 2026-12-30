@@ -1,0 +1,23 @@
+source: https://www.comune.padova.it/sites/default/files/2025-09/tabella%20%287%29.pdf
+parser: green_areas
+trees:
+- place: Via Jacopo Avanzo
+  area: '2.110'
+  district: 2
+  quantity: 1
+  species: Populus alba (Pioppo bianco)
+  reason: Schianto per avverse condizioni meteo
+- place: Piazza Ongaro Basaglia
+  area: '2.206'
+  number: '30'
+  district: 2
+  quantity: 1
+  species: Quercus robur (Farnia)
+  reason: Morta
+- place: via Saetta
+  area: '2.034'
+  number: '6'
+  district: 2
+  quantity: 1
+  species: Acer pseudoplatanus (Acero montano)
+  reason: Schianto per avverse condizioni meteo

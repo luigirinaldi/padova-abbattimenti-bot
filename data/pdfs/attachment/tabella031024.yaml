@@ -1,0 +1,27 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/tabella031024.pdf
+parser: green_areas
+trees:
+- place: Passeggiata Bruno Da Longobucco
+  number: '4'
+  district: 5
+  quantity: 1
+  species: Populus alba
+  reason: Soggetto di grande dimensione molto inclinato, cavità interna individuata strumentalmente.
+- place: Via Ravenna
+  number: '12'
+  district: 5
+  quantity: 1
+  species: Picea abies, Pinus strobus
+  reason: Soggetti gravemente deperenti non recuperabili con interventi colturali
+- place: Via Ravenna
+  number: '15'
+  district: 5
+  quantity: 1
+  species: Picea abies, Pinus strobus
+  reason: Soggetti gravemente deperenti non recuperabili con interventi colturali
+- place: Via Ravenna
+  number: '18'
+  district: 5
+  quantity: 1
+  species: Picea abies, Pinus strobus
+  reason: Soggetti gravemente deperenti non recuperabili con interventi colturali

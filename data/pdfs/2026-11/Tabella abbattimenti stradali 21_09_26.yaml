@@ -1,0 +1,99 @@
+source: https://www.comune.padova.it/sites/default/files/2026-11/Tabella%20abbattimenti%20stradali%2021_09_26.pdf
+parser: street_trees
+trees:
+- place: via Antonio Grassi
+  number: '12'
+  district: 3
+  quantity: 1
+  species: Ulmus glabra
+  reason: Esito VTA e indagini strumentali classe CPC D, tutela pubblica incolumità
+- place: via Camillo Manfroni
+  number: '1'
+  district: 4
+  quantity: 1
+  species: Fraxinus excelsior
+  reason: Esito VTA e indagini strumentali classe CPC D, tutela pubblica incolumità
+- place: via Cernaia
+  number: '16'
+  district: 1
+  quantity: 1
+  species: Acer platanoides
+  reason: Esito VTA classe CPC D, tutela pubblica incolumità
+- place: via Francesco Marzolo
+  number: '27'
+  district: 1
+  quantity: 1
+  species: Cercis siliquastrum
+  reason: Esito VTA classe CPC D, tutela pubblica incolumità
+- place: via Gattamelata
+  number: '114'
+  district: 3
+  quantity: 1
+  species: Tilia x europaea
+  reason: Esito VTA e indagini strumentali classe CPC D, tutela pubblica incolumità
+- place: via Giacomo Leopardi
+  number: '4'
+  district: 4
+  quantity: 1
+  species: Platanus x hispanica
+  reason: Esito VTA e indagini strumentali classe CPC D, tutela pubblica incolumità
+- place: Via Giosuè Carducci
+  number: '20'
+  district: 4
+  quantity: 1
+  species: Prunus cerasifera ‘Pissardii’
+  reason: Esito VTA e indagini strumentali classe CPC D, tutela pubblica incolumità
+- place: via Gugliemo Ongarello
+  number: '2'
+  district: 3
+  quantity: 1
+  species: Pinus pinea
+  reason: Esito VTA e indagini strumentali classe CPC D, tutela pubblica incolumità
+- place: via Guizza
+  number: '85'
+  district: 4
+  quantity: 1
+  species: Platanus x hispanica
+  reason: Esito VTA e indagini strumentali classe CPC D, tutela pubblica incolumità
+- place: via Guizza
+  number: '96'
+  district: 4
+  quantity: 1
+  species: Platanus x hispanica
+  reason: Esito VTA e indagini strumentali classe CPC D, tutela pubblica incolumità
+- place: via Guizza
+  number: '136'
+  district: 4
+  quantity: 1
+  species: Platanus x hispanica
+  reason: Esito VTA classe CPC D, tutela pubblica incolumità
+- place: via Michele Sanmicheli
+  number: '28'
+  district: 1
+  quantity: 1
+  species: Tilia x europaea
+  reason: Esito VTA e indagini strumentali classe CPC D, tutela pubblica incolumità
+- place: via Pietro bembo
+  number: '147'
+  district: 4
+  quantity: 1
+  species: Robinia pseudoacacia ‘Monophylla’
+  reason: Esito VTA e indagini strumentali classe CPC D, tutela pubblica incolumità
+- place: via Sorio
+  number: '104'
+  district: 5
+  quantity: 1
+  species: Prunus serrulata ‘Accolade’
+  reason: Esito VTA e indagini strumentali classe CPC D, tutela pubblica incolumità
+- place: via Sorio
+  number: '121'
+  district: 5
+  quantity: 1
+  species: Prunus serrulata ‘Accolade’
+  reason: Esito VTA e indagini strumentali classe CPC D, tutela pubblica incolumità
+- place: via Trieste
+  number: '15'
+  district: 1
+  quantity: 1
+  species: Acer platanoides
+  reason: Esito VTA e indagini strumentali classe CPC D, tutela pubblica incolumità

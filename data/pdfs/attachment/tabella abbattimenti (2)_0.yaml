@@ -1,0 +1,25 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/tabella%20abbattimenti%20%282%29_0.pdf
+parser: green_areas
+trees:
+- place: Giardino Residenza Del Sole
+  area: '3.207'
+  number: '58'
+  district: 3
+  quantity: 1
+  species: Populus nigra (Pioppo nero)
+  reason: 'Anomalie: colletto allargato, decadimento basale e mal strutturata in quota. Rimuovere entrambi i fusti.'
+- place: Giardino Residenza Del Sole
+  area: '3.207'
+  number: '89'
+  district: 3
+  quantity: 1
+  species: Populus nigra (Pioppo nero)
+  reason: 'Anomalie: radici affioranti decorticate, contrafforte di reazione, autoriduzione della chioma con disseccamenti
+    diffusi'
+- place: Via Basilicata
+  area: '3.292'
+  number: '2'
+  district: 3
+  quantity: 1
+  species: Populus nigra (Pioppo nero)
+  reason: 'Anomalie: radici affioranti, depressioni e concavità al colletto e al fusto'

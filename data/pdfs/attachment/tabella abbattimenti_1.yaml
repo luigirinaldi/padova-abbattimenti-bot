@@ -1,0 +1,24 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/tabella%20abbattimenti_1.pdf
+parser: green_areas
+trees:
+- place: Via Lippi
+  area: '2.088'
+  number: '16'
+  district: 2
+  quantity: 1
+  species: Acer platanoides
+  reason: Carie radicale, frequenti disseccamenti in chioma e sbrancamenti
+- place: Giardino Quadrifoglio
+  area: '2.194'
+  number: '28'
+  district: 2
+  quantity: 1
+  species: Picea abies
+  reason: Codominanza, presenza di 3 cimali
+- place: Via Jacopo Della Quercia
+  area: '2.194'
+  number: '29'
+  district: 2
+  quantity: 1
+  species: Robinia pseudoacacia
+  reason: Patogeno agente di carie al fusto. Polyporus squamosus

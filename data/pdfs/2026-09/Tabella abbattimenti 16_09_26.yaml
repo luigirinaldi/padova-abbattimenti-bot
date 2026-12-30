@@ -1,0 +1,10 @@
+source: https://www.comune.padova.it/sites/default/files/2026-09/Tabella%20abbattimenti%2016_09_26.pdf
+parser: green_areas
+trees:
+- place: Monumento Ai Caduti - Via Curzola
+  area: '2.151'
+  number: '3'
+  district: 2
+  quantity: 1
+  species: Pinus pinea (Pino domestico)
+  reason: Pianta morta.

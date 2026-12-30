@@ -1,0 +1,17 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/tabella_14.pdf
+parser: green_areas
+trees:
+- place: Tronco Maestro
+  area: '1.009'
+  number: '1050'
+  district: 1
+  quantity: 1
+  species: Ficus carica
+  reason: LP – Interferenza con i lavori di restauro al ponte San Leonardo
+- place: Tronco Maestro
+  area: '1.009'
+  number: '1051'
+  district: 1
+  quantity: 1
+  species: Ficus carica
+  reason: LP – Interferenza con i lavori di restauro al ponte San Leonardo

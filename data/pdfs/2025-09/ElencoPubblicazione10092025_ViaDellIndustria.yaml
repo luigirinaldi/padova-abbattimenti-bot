@@ -1,0 +1,13 @@
+source: https://www.comune.padova.it/sites/default/files/2025-09/ElencoPubblicazione10092025_ViaDellIndustria.pdf
+parser: storm_list
+trees:
+- place: via Dell’Industria, 70
+  district: 3
+  quantity: 1
+  species: Populus Nigra
+  reason: Schianto – vedi verbale VVFF
+- place: via Dell’Industria, 70
+  district: 3
+  quantity: 1
+  species: Populus Nigra
+  reason: Sollevamento radicale – vedi verbale VVFF

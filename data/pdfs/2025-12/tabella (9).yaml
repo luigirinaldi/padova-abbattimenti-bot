@@ -1,0 +1,24 @@
+source: https://www.comune.padova.it/sites/default/files/2025-12/tabella%20%289%29.pdf
+parser: green_areas
+trees:
+- place: Via Rubaltelli
+  area: '2.128'
+  number: '30'
+  district: 2
+  quantity: 1
+  species: Populus alba (Pioppo bianco)
+  reason: danni provocati dalle radici alla proprietà privata
+- place: Via Rubaltelli
+  area: '2.128'
+  number: '26'
+  district: 2
+  quantity: 1
+  species: Ulmus minor (Olmo campestre)
+  reason: Cavitá e disseccamenti difusi, sbrancamenti frequenti
+- place: Palazzo Gozzi
+  area: '1.080'
+  number: '12'
+  district: 1
+  quantity: 1
+  species: Robinia pseudoacacia (Robinia)
+  reason: Carie Inonotus hispidus

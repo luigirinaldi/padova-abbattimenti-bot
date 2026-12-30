@@ -1,0 +1,18 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/Abbattimento%20pioppi%20via%20basilicata.pdf
+parser: green_areas
+trees:
+- place: Via Basilicata
+  area: '3.292'
+  number: '1'
+  district: 3
+  quantity: 1
+  species: Populus nigra (Pioppo nero)
+  reason: Radici strozzanti, contrafforti lesionati, carie al fusto e al castello, fortemente capitozzato.
+- place: Via Basilicata
+  area: '3.292'
+  number: '4'
+  district: 3
+  quantity: 1
+  species: Populus nigra (Pioppo nero)
+  reason: Danni a livello radicale, sollevamento zolla, inclinato lato strada colletto allargato con ferite aperte, essudati,
+    carie al fusto e al castello, capitozzato

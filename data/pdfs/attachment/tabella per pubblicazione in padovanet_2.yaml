@@ -1,0 +1,39 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/tabella%20per%20pubblicazione%20in%20padovanet_2.pdf
+parser: street_trees
+trees:
+- place: Via Fornace Morandi
+  number: '1005'
+  district: 2
+  quantity: 1
+  species: Fraxinus excelsior
+  reason: Esito Vta , tutela pubblica incolumità
+- place: Via Granze Sud (Delle)
+  number: '2'
+  district: 3
+  quantity: 1
+  species: Fraxinus excelsior
+  reason: Esito Vta , tutela pubblica incolumità
+- place: Via Bembo Pietro
+  number: '82'
+  district: 4
+  quantity: 1
+  species: Robinia pseudoacaccia
+  reason: Esito Vta , tutela pubblica incolumità
+- place: Via Bembo Pietro
+  number: '108'
+  district: 4
+  quantity: 1
+  species: Robinia pseudoacaccia
+  reason: Esito Vta , tutela pubblica incolumità
+- place: Via Guizza
+  number: '89'
+  district: 4
+  quantity: 1
+  species: Robinia pseudoacaccia (monophylla)
+  reason: Esito Vta , tutela pubblica incolumità
+- place: Via Tron Nicolò
+  number: '2'
+  district: 4
+  quantity: 1
+  species: Tillia x europaea
+  reason: Esito Vta classe D , tutela pubblica incolumità

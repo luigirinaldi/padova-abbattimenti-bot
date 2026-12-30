@@ -1,0 +1,10 @@
+source: https://www.comune.padova.it/sites/default/files/2026-05/tabella1.pdf
+parser: green_areas
+trees:
+- place: via Lussino
+  area: '2.158'
+  number: '3'
+  district: 2
+  quantity: 1
+  species: Quercus ilex
+  reason: Grave sbrancamento per carie Fomitiporia punctata

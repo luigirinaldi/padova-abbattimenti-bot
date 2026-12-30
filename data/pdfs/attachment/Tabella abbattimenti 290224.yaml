@@ -1,0 +1,27 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/Tabella%20abbattimenti%20290224.pdf
+parser: green_areas
+trees:
+- place: Asilo Nido comunale Colibrì – Via Montanari, 59
+  area: '6.132'
+  number: '54'
+  district: 6
+  quantity: 1
+  species: Acer pseudoplatanus
+  reason: Corteccia inclusa tra cormi codominanti, inclinati, con inserzione instabile al colletto, presenza di carie ed essudati.
+    L’impossibilità di alleggerire con ulteriori potature la chioma già compromessa, rendono maggiore il pericolo di cedimento,
+    considerando inoltre l’alto grado di frequentazione del cortile dell’asilo.
+- place: Scuola infanzia statale Fornasari – Via Gradenigo, 10
+  area: '1.094'
+  number: '1006'
+  district: 1
+  quantity: 1
+  species: Populus nigra
+  reason: Carie al colletto, cavità esposta di grandi dimensioni al castello e su branca primaria. Anomalie alla percussione
+- place: Scuola infanzia statale Fornasari – Via Gradenigo, 10
+  area: '1.094'
+  number: '1010'
+  district: 1
+  quantity: 1
+  species: Populus nigra
+  reason: Gravi difetti al colletto e apparato radicale, presenza di Armillaria mellea. Anomalie alla percussione sia al colletto
+    che al fusto, inclinato con cavità esposta di profondità superiore ai 70 cm. Chioma con molteplici zone marcescenti.

@@ -1,0 +1,4 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/Tabella%20abbattimento_11_07_24.pdf
+parser: none
+error: 'ParseError: no text, only images'
+trees: []

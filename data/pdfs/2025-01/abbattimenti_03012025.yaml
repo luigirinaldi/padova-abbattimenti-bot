@@ -1,0 +1,28 @@
+source: https://www.comune.padova.it/sites/default/files/2025-01/abbattimenti_03012025.pdf
+parser: green_areas
+trees:
+- place: PUA MARGHERITA
+  area: '3.329'
+  number: '1014'
+  district: 3
+  quantity: 1
+  species: Populus nigra
+  reason: Cavità interna del soggetto posto a nord e pertanto si ritiene necessario abbattere anche quello immediatamente
+    a sud.
+- place: LUNGARGINE PIOVEGO
+  area: '3.159'
+  number: '6'
+  district: 3
+  quantity: 1
+  species: Salix matsudana
+  reason: Presenza gravi danni alle radici affioranti, decorticate e spiralate. Presenza di carpofori al colletto con sollevamento
+    della zolla. Fusto Fusto inclinato con Corteccia inclusa,e cavità esposta al castello. Presenza di branche capitozzate
+    secche, compromesse e pericolanti.
+- place: VIA ONGARELLO
+  area: '3.2317'
+  number: '8'
+  district: 3
+  quantity: 1
+  species: Cedrus deodara
+  reason: Il soggetto presenta un carpoforo al colletto, da indagine strumentale è stato rilevato legno marcescente nella
+    sezione interna del colletto, presenta inoltre ampia curvatura del fusto con ampia porzione di chioma che eccede il confine.

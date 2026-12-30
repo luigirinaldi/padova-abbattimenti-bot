@@ -1,0 +1,26 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/tabella%20abbattimenti%20%285%29.pdf
+parser: green_areas
+trees:
+- place: Asilo Nido comunale Colibrì - Via Montanari, 59
+  area: '6.132'
+  number: '39'
+  district: 6
+  quantity: 1
+  species: Acer saccharinum (Acero argenteo)
+  reason: 'Anomalie: contrafforte di reazione lesionato, fusto inclinato con codominanza e corteccia inclusa, Chioma con spiombatura
+    fuori asse e disseccamenti diffusi. Programmata la sostituzione con un nuovo impianto.'
+- place: Scuola Primaria Giovanni XXIII - Via Carli, 1
+  area: '3.090'
+  number: '29'
+  district: 3
+  quantity: 1
+  species: Robinia pseudoacacia (Robinia)
+  reason: 'Anomalie: radici affioranti, contrafforti di reazione, codominanza al castello, disseccamenti diffusi in chioma,
+    spiombata fuori asse.'
+- place: Ludoteca Ambarabà
+  area: '4.222'
+  number: '8'
+  district: 4
+  quantity: 1
+  species: Picea abies (Abete rosso)
+  reason: 'Anomalie: colletto allargato con contrafforte lesionato, codominanza in chioma con corteccia inclusa.'

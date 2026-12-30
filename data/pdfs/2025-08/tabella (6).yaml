@@ -1,0 +1,19 @@
+source: https://www.comune.padova.it/sites/default/files/2025-08/tabella%20%286%29.pdf
+parser: green_areas
+trees:
+- place: Via Bronzetti Pilade
+  area: '1.022'
+  number: '6'
+  district: 1
+  quantity: 1
+  species: Populus nigra italica (Pioppo cipressino)
+  reason: Carie al fusto e apparato radicale con carpofori di Armillaria, diffusi disseccaemtni in chioma e sbrancamento dei
+    rami.
+- place: Via Antonio Noale
+  area: '2.166'
+  number: '2'
+  district: 2
+  quantity: 1
+  species: Populus x canadensis (Pioppo nero del Canada)
+  reason: Ferita basale, conflitto con un cordolo. Presenza di esteso Ganoderma che evidenzia carie basale e contrafforti
+    lesionati.

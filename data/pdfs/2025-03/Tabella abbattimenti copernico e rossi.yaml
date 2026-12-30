@@ -1,0 +1,19 @@
+source: https://www.comune.padova.it/sites/default/files/2025-03/Tabella%20abbattimenti%20copernico%20e%20rossi.pdf
+parser: green_areas
+trees:
+- place: Via Ernesto Rossi
+  area: '4.065'
+  number: '18'
+  district: 4
+  quantity: 1
+  species: Prunus cerasifera (Mirabolano)
+  reason: Radici affioranti decorticate, depressioni e concavità al fusto, contrafforte di reazione lesionato,carpofori, fessurazioni
+    longitudinali su fusto e branche, carie, seccumi diffusi.
+- place: Scuola Secondaria Copernico - Via Cortivo, 25
+  area: '2.072'
+  number: '40'
+  district: 2
+  quantity: 1
+  species: Populus x euroamericana
+  reason: Le indagini strumentali evidenziano diffuse porzioni degradate al colletto. Presenza di molte radici superficiali,
+    alcune marcescenti, particolarmente abbondanti ed affioranti nel tratto asfaltato ad est del Soggetto.

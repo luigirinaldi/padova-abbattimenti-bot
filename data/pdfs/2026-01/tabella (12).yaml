@@ -1,0 +1,17 @@
+source: https://www.comune.padova.it/sites/default/files/2026-01/tabella%20%2812%29.pdf
+parser: green_areas
+trees:
+- place: Via Rubaltelli
+  area: '2.128'
+  number: '26'
+  district: 2
+  quantity: 1
+  species: Ulmus minor (Olmo campestre)
+  reason: 'Albero in forte deperimento: cavitá, ferite da taglio marcescenti, branche secche, seccumi'
+- place: Via Durer
+  area: '2.126'
+  number: '4'
+  district: 2
+  quantity: 1
+  species: Pino himalayano (Pinus wallichiana)
+  reason: Estesa ferita aperta al colletto, marcato declino vegetativo, si prevede la rimozione

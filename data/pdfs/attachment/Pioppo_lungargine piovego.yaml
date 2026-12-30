@@ -1,0 +1,11 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/Pioppo_lungargine%20piovego.pdf
+parser: green_areas
+trees:
+- place: Lungargine Piovego
+  area: '3.159'
+  number: '27'
+  district: 3
+  quantity: 1
+  species: Populus nigra italica
+  reason: lo schianto di un pioppo limitrofo ha fatto si che venisse asportata metà della chioma e l'urto della caduta ha
+    piegato la pianta con l'evidente sollevamento della zolla radicale

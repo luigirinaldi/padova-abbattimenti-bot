@@ -1,0 +1,11 @@
+source: https://www.comune.padova.it/sites/default/files/2025-05/Tabella%20abbattimento.pdf
+parser: green_areas
+trees:
+- place: Piazzale - Via Cuoco
+  area: '4.073'
+  number: '3'
+  district: 4
+  quantity: 1
+  species: Pinus pinea (Pino domestico)
+  reason: Colletto Colletto interrato, Castello Codominanza, Corteccia inclusa,Branche Ferite rimarginate, Ferite da taglio
+    marcescenti, Seccumi, Chioma Spiombatura fuori asse.

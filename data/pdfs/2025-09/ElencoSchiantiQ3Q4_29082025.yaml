@@ -1,0 +1,52 @@
+source: https://www.comune.padova.it/sites/default/files/2025-09/ElencoSchiantiQ3Q4_29082025.pdf
+parser: storm_list
+trees:
+- place: Cavalcavia Maroncelli/via Friburgo
+  area: '3.084'
+  number: '74'
+  district: 3
+  quantity: 1
+  species: Robinia pseudoacacia (Robinia)
+  reason: Schianto per avverse condizioni meteo
+- place: Cavalcavia Maroncelli/via Friburgo
+  area: '3.084'
+  number: '114'
+  district: 3
+  quantity: 1
+  species: Ulmus minor (Olmo campestre)
+  reason: Schianto per avverse condizioni meteo
+- place: Via Longhin
+  area: '3.165'
+  number: '342'
+  district: 3
+  quantity: 1
+  species: Salix alba (Salice bianco)
+  reason: Schianto per avverse condizioni meteo
+- place: Via Longhin
+  area: '3.165'
+  number: '343'
+  district: 3
+  quantity: 1
+  species: Salix alba (Salice bianco)
+  reason: Schianto per avverse condizioni meteo
+- place: Via Bassa/Via Vigonovese
+  area: '3.274'
+  number: '7'
+  district: 3
+  quantity: 1
+  species: Celtis australis (Bagolaro)
+  reason: Schianto per avverse condizioni meteo
+- place: Via delle Granze Sud
+  area: '3.309'
+  number: '86'
+  district: 3
+  quantity: 1
+  species: Broussonetia papyrifera (Gelso da carta)
+  reason: Schianto per avverse condizioni meteo
+- place: Via Matilde Serao
+  area: '4.094'
+  number: '13'
+  district: 4
+  quantity: 1
+  species: Picea abies (Abete rosso)
+  reason: Schianto per avverse condizioni meteo

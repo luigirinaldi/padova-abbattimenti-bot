@@ -1,0 +1,4 @@
+source: https://www.comune.padova.it/sites/default/files/2026-05/Tabella%20abbattimenti%2008_05_26.pdf
+parser: none
+error: 'ParseError: no text, only images'
+trees: []

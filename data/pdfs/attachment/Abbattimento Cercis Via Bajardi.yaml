@@ -1,0 +1,11 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/Abbattimento%20Cercis%20Via%20Bajardi.pdf
+parser: green_areas
+trees:
+- place: Via Bajardi
+  area: '3.120'
+  number: '1'
+  district: 3
+  quantity: 1
+  species: Cercis siliquastrum (Albero di Giuda)
+  reason: Cretti longitudinali al fusto ascendenti al castello su lato in trazione, carie al castello e in chioma, seccume
+    diffuso.

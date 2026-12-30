@@ -1,0 +1,16 @@
+source: https://www.comune.padova.it/sites/default/files/2025-11/tabella_novembre.pdf
+parser: green_areas
+trees:
+- place: GIARDINO RUSTICO
+  area: '2.013'
+  district: 2
+  quantity: 4
+  species: Robinia pseudoacacia
+  reason: Cercinate al colletto da ignoti
+- place: GIARDINO PONTECORVO
+  area: '1.157'
+  number: '8'
+  district: 1
+  quantity: 1
+  species: Ligustrum lucidum (Ligustro lucido)
+  reason: Fessurazioni – crack e insetti lignivori sul fusto

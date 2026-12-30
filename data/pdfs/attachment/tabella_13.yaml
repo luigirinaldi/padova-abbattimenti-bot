@@ -1,0 +1,8 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/tabella_13.pdf
+parser: green_areas
+trees:
+- place: Golena Selvatico
+  district: 1
+  quantity: 3
+  species: Platanus hybrida
+  reason: LLPP "SISTEMAZIONE DELLE AREE ESTERNE DEL LICEO ARTISTICO PIETRO SELVATICO IN VIA MENEGHETTI "

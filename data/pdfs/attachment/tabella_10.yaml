@@ -1,0 +1,15 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/tabella_10.pdf
+parser: green_areas
+trees:
+- place: Piazzale Azzurri D'Italia
+  number: '4'
+  district: 2
+  quantity: 1
+  species: Cedrus atlantica (Cedro dell'Atlante)
+  reason: Interferenza con il progetto RIQUALIFICAZIONE PIAZZALE AZZURRI D’ITALIA - LLPP EDP 2021/135
+- place: Piazzale Azzurri D'Italia
+  number: '12'
+  district: 2
+  quantity: 1
+  species: Cedrus atlantica (Cedro dell'Atlante)
+  reason: Interferenza con il progetto RIQUALIFICAZIONE PIAZZALE AZZURRI D’ITALIA - LLPP EDP 2021/135

@@ -1,0 +1,147 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/tabella%20per%20pubblicazione%20in%20padovanet%20q%204-5-6.pdf
+parser: street_trees
+trees:
+- place: via Carducci
+  number: '21'
+  district: 4
+  quantity: 1
+  species: Prunus,Cercis,Robinia,Al nus glutinosa, Acero negundo.
+  reason: Esito Vta , tutela pubblica incolumità
+- place: via Carducci
+  number: '31'
+  district: 4
+  quantity: 1
+  species: Prunus,Cercis,Robinia,Al nus glutinosa, Acero negundo.
+  reason: Esito Vta , tutela pubblica incolumità
+- place: via Carducci
+  number: '57'
+  district: 4
+  quantity: 1
+  species: Prunus,Cercis,Robinia,Al nus glutinosa, Acero negundo.
+  reason: Esito Vta , tutela pubblica incolumità
+- place: via Carducci
+  number: '59'
+  district: 4
+  quantity: 1
+  species: Prunus,Cercis,Robinia,Al nus glutinosa, Acero negundo.
+  reason: Esito Vta , tutela pubblica incolumità
+- place: via Carducci
+  number: '66'
+  district: 4
+  quantity: 1
+  species: Prunus,Cercis,Robinia,Al nus glutinosa, Acero negundo.
+  reason: Esito Vta , tutela pubblica incolumità
+- place: via Carducci
+  number: '81'
+  district: 4
+  quantity: 1
+  species: Prunus,Cercis,Robinia,Al nus glutinosa, Acero negundo.
+  reason: Esito Vta , tutela pubblica incolumità
+- place: via Montini
+  number: '22'
+  district: 4
+  quantity: 1
+  species: Prunus,Cercis,Robinia,Al nus glutinosa, Acero negundo.
+  reason: Esito Vta , tutela pubblica incolumità
+- place: via Santa Maria in Vanzo
+  number: '52'
+  district: 4
+  quantity: 1
+  species: Prunus,Cercis,Robinia,Al nus glutinosa, Acero negundo.
+  reason: Esito Vta , tutela pubblica incolumità
+- place: via Bembo
+  number: '84'
+  district: 4
+  quantity: 1
+  species: Prunus,Cercis,Robinia,Al nus glutinosa, Acero negundo.
+  reason: Esito Vta , tutela pubblica incolumità
+- place: via Bembo
+  number: '85'
+  district: 4
+  quantity: 1
+  species: Prunus,Cercis,Robinia,Al nus glutinosa, Acero negundo.
+  reason: Esito Vta , tutela pubblica incolumità
+- place: via Bembo
+  number: '163'
+  district: 4
+  quantity: 1
+  species: Prunus,Cercis,Robinia,Al nus glutinosa, Acero negundo.
+  reason: Esito Vta , tutela pubblica incolumità
+- place: via Facciolati
+  number: '233'
+  district: 4
+  quantity: 1
+  species: Prunus,Cercis,Robinia,Al nus glutinosa, Acero negundo.
+  reason: Esito Vta , tutela pubblica incolumità
+- place: Via Palestro
+  number: '14'
+  district: 5
+  quantity: 1
+  species: Quercia, Platano, Crataegus, Cercis
+  reason: Esito Vta , tutela pubblica incolumità
+- place: Via Palestro
+  number: '78'
+  district: 5
+  quantity: 1
+  species: Quercia, Platano, Crataegus, Cercis
+  reason: Esito Vta , tutela pubblica incolumità
+- place: via Milazzo
+  number: '16'
+  district: 5
+  quantity: 1
+  species: Quercia, Platano, Crataegus, Cercis
+  reason: Esito Vta , tutela pubblica incolumità
+- place: via Mentana
+  number: '21'
+  district: 5
+  quantity: 1
+  species: Quercia, Platano, Crataegus, Cercis
+  reason: Esito Vta , tutela pubblica incolumità
+- place: Via Sacro Cuore
+  number: '26'
+  district: 6
+  quantity: 1
+  species: Frassino-Acero-Catalpa
+  reason: Esito Vta , tutela pubblica incolumità
+- place: Via Sacro Cuore
+  number: '29'
+  district: 6
+  quantity: 1
+  species: Frassino-Acero-Catalpa
+  reason: Esito Vta , tutela pubblica incolumità
+- place: Via Sacro Cuore
+  number: '55'
+  district: 6
+  quantity: 1
+  species: Frassino-Acero-Catalpa
+  reason: Esito Vta , tutela pubblica incolumità
+- place: Via Sacro Cuore
+  number: '65'
+  district: 6
+  quantity: 1
+  species: Frassino-Acero-Catalpa
+  reason: Esito Vta , tutela pubblica incolumità
+- place: Via Sacro Cuore
+  number: '66'
+  district: 6
+  quantity: 1
+  species: Frassino-Acero-Catalpa
+  reason: Esito Vta , tutela pubblica incolumità
+- place: Via Sacro Cuore
+  number: '82'
+  district: 6
+  quantity: 1
+  species: Frassino-Acero-Catalpa
+  reason: Esito Vta , tutela pubblica incolumità
+- place: via Chiesanuova
+  number: '80'
+  district: 6
+  quantity: 1
+  species: Frassino-Acero-Catalpa
+  reason: Esito Vta , tutela pubblica incolumità
+- place: via Eulero
+  number: '155'
+  district: 6
+  quantity: 1
+  species: Frassino-Acero-Catalpa
+  reason: Esito Vta , tutela pubblica incolumità

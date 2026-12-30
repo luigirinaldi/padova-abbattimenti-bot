@@ -1,0 +1,51 @@
+source: https://www.comune.padova.it/sites/default/files/2025-12/Tabella%20abbattimenti%20stradali%2002_12_25_0.pdf
+parser: street_trees
+trees:
+- place: via Raggio Di Sole
+  number: '1'
+  district: 1
+  quantity: 1
+  species: Ulmus pumila
+  reason: Esito Vta e strumentale classe D
+- place: via Raggio Di Sole
+  number: '3'
+  district: 1
+  quantity: 1
+  species: Ulmus pumila
+  reason: Esito Vta e strumentale classe D
+- place: via Andalusia
+  number: '20'
+  district: 3
+  quantity: 1
+  species: Acer platanoides
+  reason: Esito Vta e strumentale classe D
+- place: via Arimondi (Colonnello)
+  number: '7'
+  district: 4
+  quantity: 1
+  species: Populus nigra italica
+  reason: Esito Vta e strumentale classe D
+- place: via Carducci Giosuè
+  number: '58'
+  district: 4
+  quantity: 1
+  species: Robinia pseudoacacia monophylla
+  reason: Esito Vta e strumentale classe D
+- place: via Quattro Novembre
+  number: '4'
+  district: 4
+  quantity: 1
+  species: Robinia pseudoacacia monophylla
+  reason: Esito Vta classe D
+- place: via Salici (Dei)
+  number: '16'
+  district: 5
+  quantity: 1
+  species: Robinia pseudoacacia monophylla
+  reason: Esito Vta e strumentale classe D
+- place: Piazzale San Giuseppe
+  number: '4'
+  district: 5
+  quantity: 1
+  species: Robinia pseudoacacia monophylla
+  reason: Esito Vta classe D

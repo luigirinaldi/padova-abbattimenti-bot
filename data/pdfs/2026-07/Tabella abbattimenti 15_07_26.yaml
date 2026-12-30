@@ -1,0 +1,11 @@
+source: https://www.comune.padova.it/sites/default/files/2026-07/Tabella%20abbattimenti%2015_07_26.pdf
+parser: green_areas
+trees:
+- place: Scuola Primaria Prati - Via Decorati al Valor Civile, 154
+  area: '5.045'
+  number: '1'
+  district: 5
+  quantity: 1
+  species: Acer negundo
+  reason: Rigonfiamento al colletto – capitozzatura da vecchi interventi e danni meteo recenti. Pianta a rischio caduta, da
+    abbattere.

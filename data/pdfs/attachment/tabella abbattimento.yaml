@@ -1,0 +1,11 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/tabella%20abbattimento.pdf
+parser: green_areas
+trees:
+- place: Scuola dell'Infanzia comunale Cremonese - Via Giolitti, 53/interno 1
+  area: '3.076'
+  number: '9'
+  district: 3
+  quantity: 1
+  species: Acer negundo (Acero americano)
+  reason: 'Anomalie: colletto allargato, danneggiamenti radicali, costolature e fusto inclinato, chioma con disseccamenti
+    diffusi e spiombatura fuori asse.'

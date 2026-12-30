@@ -1,0 +1,10 @@
+source: https://www.comune.padova.it/sites/default/files/2025-11/Tabella%20abbattimento%2027_11_25.pdf
+parser: green_areas
+trees:
+- place: Scuola Secondaria Levi Civita – Via Basilicata, 6
+  area: '3.288'
+  number: '68'
+  district: 3
+  quantity: 1
+  species: Populus nigra
+  reason: Presenza di carpofori di armillaria. Legno in degradazione, deperente Si prescrive abbattimento.

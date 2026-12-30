@@ -1,0 +1,9 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/tabella%20abbattimenti%20stradali_1.pdf
+parser: street_trees
+trees:
+- place: via Guido Reni
+  number: '46'
+  district: 2
+  quantity: 1
+  species: Tiglio
+  reason: Esito Vta e strumentale classe D, tutela pubblica incolumità

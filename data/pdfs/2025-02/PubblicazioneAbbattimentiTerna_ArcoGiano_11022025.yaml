@@ -1,0 +1,9 @@
+source: https://www.comune.padova.it/sites/default/files/2025-02/PubblicazioneAbbattimentiTerna_ArcoGiano_11022025.pdf
+parser: none
+error: 'ParseError: no parser works: green_areas: wrong district or quantity: {''place'': ''Arco di Giano'', ''district'':
+  ''3'', ''quantity'': ''Alberature spontanee interferenti nella fascia di rispetto della linea A.T, in corrispondenza delle
+  campate: 5 - 6 in Comune di Padova (PD).'', ''species'': ''Varie'', ''number'': ''nc'', ''reason'': ''Come da allegata richiesta
+  di Terna SpA “Taglio raso di piante interferenti con la fascia di rispetto della linea A.T. in oggetto, necessario a garantire
+  le condizioni di esercizio e di sicurezza delle linee, in ottemperanza a quanto prescritto dal D.M. n° 449 del 21.03.1988
+  (paragrafo 2.1.06)”''}; street_trees: no QUARTIERE column; storm_list: no column for area, date'
+trees: []

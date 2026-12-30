@@ -1,0 +1,9 @@
+source: https://www.comune.padova.it/sites/default/files/2026-06/Tabella%20abbattimenti%20stradali%2030_06_26.pdf
+parser: street_trees
+trees:
+- place: Via Beffagna Alessandro
+  number: '16'
+  district: 3
+  quantity: 1
+  species: Acer platanoides
+  reason: Esito Vta classe D,tutela pubblica incolumità

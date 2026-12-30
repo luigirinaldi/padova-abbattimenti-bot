@@ -1,0 +1,18 @@
+source: https://www.comune.padova.it/sites/default/files/2026-01/tabella%20%2813%29.pdf
+parser: green_areas
+trees:
+- place: Via Comboni
+  area: '6.010'
+  number: '65'
+  district: 6
+  quantity: 1
+  species: Populus tremula (Pioppo tremulo)
+  reason: Pianta morta. Abbattimento. Ferite taglio marcescenti chioma asimettrica.
+- place: Via Durer
+  area: '6.098'
+  number: '13'
+  district: 6
+  quantity: 1
+  species: Populus x canadensis (Pioppo nero del Canada)
+  reason: '2023: R16 60ne h5cm. R17 280w h5cm. Armillaria al colletto. 2025: presenza di carpofori al colletto e edera risalente.
+    Eseguita analisi strumentale mediante Resistograph che evidenzia alcune anomalie. Si prescrive la rimozione'

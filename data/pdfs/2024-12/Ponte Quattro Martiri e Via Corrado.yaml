@@ -1,0 +1,7 @@
+source: https://www.comune.padova.it/sites/default/files/2024-12/Ponte%20Quattro%20Martiri%20e%20Via%20Corrado.pdf
+parser: none
+error: 'ParseError: no parser works: green_areas: wrong district or quantity: {''place'': ''4.243 - Grande Area Ponte Quattro
+  Martiri'', ''district'': ''4'', ''species'': ''varie'', ''reason'': ''Vedi la relazione di intervento per selezione e manutenzione
+  straordinaria degli alberi dell’area verde sull’argine di Ponte Quattro Martiri e in Via J. Corrado''}; street_trees: no
+  QUARTIERE column; storm_list: no column for area, date, number'
+trees: []

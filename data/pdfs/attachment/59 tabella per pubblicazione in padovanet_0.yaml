@@ -1,0 +1,33 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/59%20tabella%20per%20pubblicazione%20in%20padovanet_0.pdf
+parser: street_trees
+trees:
+- place: Forcellini
+  number: '46'
+  district: 3
+  quantity: 1
+  species: 1 Cipresso, 3 tigli
+  reason: esito VTA
+- place: Forcellini
+  number: '102'
+  district: 3
+  quantity: 1
+  species: 1 Cipresso, 3 tigli
+  reason: esito VTA
+- place: Forcellini
+  number: '120'
+  district: 3
+  quantity: 1
+  species: 1 Cipresso, 3 tigli
+  reason: esito VTA
+- place: Forcellini
+  number: '153'
+  district: 3
+  quantity: 1
+  species: 1 Cipresso, 3 tigli
+  reason: esito VTA
+- place: Ippodromo
+  number: '21'
+  district: 3
+  quantity: 1
+  species: robinia
+  reason: esito VTA

@@ -1,0 +1,19 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/2.%20118%20Scuola%20San%20Lorenzo%20da%20Brindisi%20tabella%20abbattimenti.pdf
+parser: green_areas
+trees:
+- place: Scuola dell'Infanzia comunale San Lorenzo da Brindisi - Via Beethoven, 7
+  area: '2.118'
+  number: '33'
+  district: 2
+  quantity: 1
+  species: Picea abies
+  reason: Albero gravemente deperiente, chioma secca, presenza di essudati- batteriosi con fessurazioni su fusto e branche
+    compromesse.
+- place: Scuola dell'Infanzia comunale San Lorenzo da Brindisi - Via Beethoven, 7
+  area: '2.118'
+  number: '58'
+  district: 2
+  quantity: 1
+  species: Liquidambar styraciflua
+  reason: Contrafforte di reazione lesionato, carie al colletto e al fusto, fessurazione discendente dal castello al fusto
+    con branche pericolanti cariate.

@@ -1,0 +1,19 @@
+source: https://www.comune.padova.it/sites/default/files/2025-02/tabella%20abbattimenti%20%285%29.pdf
+parser: green_areas
+trees:
+- place: Scuola dell'Infanzia Bertacchi - Via Bertacchi, 17
+  area: '4.149'
+  number: '8'
+  district: 4
+  quantity: 1
+  species: Prunus laurocerasus
+  reason: Pianta deperiente, grave infezione fungina a carico di Fomitiporia punctata. Branche e fusti compromessi, fessurati,
+    cariati. Corteccia danneggiata.
+- place: Scuola dell'Infanzia comunale Sant'Osvaldo - Via S. Osvaldo, 1/a
+  area: '4.166'
+  number: '3'
+  district: 4
+  quantity: 1
+  species: Prunus avium
+  reason: Pianta deperiente con infezione fungina a carico di Coryneum beijerinckii. Seccumi diffusi in chioma, su varie branche
+    si rileva presenza di cretti.

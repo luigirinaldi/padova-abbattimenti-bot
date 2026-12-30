@@ -1,0 +1,10 @@
+source: https://www.comune.padova.it/sites/default/files/2026-05/tabella%20%2816%29.pdf
+parser: green_areas
+trees:
+- place: Area Giochi Parco Morandi
+  area: '2.078'
+  number: '247'
+  district: 2
+  quantity: 1
+  species: Platanus hybrida
+  reason: Secca – cancro colorato del platano

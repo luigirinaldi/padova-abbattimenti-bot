@@ -1,0 +1,8 @@
+source: https://www.comune.padova.it/sites/default/files/2025-10/Tabella%20abbattimenti%2001_10_25.pdf
+parser: green_areas
+trees:
+- place: Via Isonzo 70
+  district: 6
+  quantity: 5
+  species: Robinia pseudoacacia
+  reason: Piante secche o quasi completamente compromesse, possibili bersagli strada e case adiacenti la scarpata

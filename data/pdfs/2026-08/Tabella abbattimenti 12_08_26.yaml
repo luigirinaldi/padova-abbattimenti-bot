@@ -1,0 +1,62 @@
+source: https://www.comune.padova.it/sites/default/files/2026-08/Tabella%20abbattimenti%2012_08_26.pdf
+parser: green_areas
+trees:
+- place: Giardino Siepe Campestre (Via Ermano)
+  area: '3.148'
+  number: '283'
+  district: 3
+  quantity: 1
+  species: Acer platanoides (Acero riccio)
+  reason: Pianta morta
+- place: Parco Degli Alpini
+  area: '6.017'
+  number: '2'
+  district: 6
+  quantity: 1
+  species: Populus nigra (Pioppo nero)
+  reason: I numerosi sbrancamenti hanno compromesso l'architettura della pianta, determinando un'alterazione della distribuzione
+    dei carichi e una maggiore esposizione delle branche residue all'azione del vento, con conseguente incremento del rischio
+    di ulteriori cedimenti.
+- place: Giardino Esperanto
+  area: '3.087'
+  number: '50'
+  district: 3
+  quantity: 1
+  species: Quercus robur (Farnia)
+  reason: Importanti decadimemti basali - chioma con vitalitá stentata - seccume diffuso -
+- place: Giardino Tonzig
+  area: '3.111'
+  number: '26'
+  district: 3
+  quantity: 1
+  species: Robinia pseudoacacia (Robinia)
+  reason: Albero secco
+- place: Giardino Tonzig
+  area: '3.111'
+  number: '27'
+  district: 3
+  quantity: 1
+  species: Robinia pseudoacacia (Robinia)
+  reason: Pianta fortemente deperiente con parti della chioma secche.
+- place: Giardino Tonzig
+  area: '3.111'
+  number: '31'
+  district: 3
+  quantity: 1
+  species: Robinia pseudoacacia (Robinia)
+  reason: Pianta fortemente deperiente, con presenza di carpoforo al colletto.
+- place: Parco Roncajette
+  area: '3.261'
+  number: '922'
+  district: 3
+  quantity: 1
+  species: Acer platanoides (Acero riccio)
+  reason: Pianta con scarsa vitalità- ampi disseccamenti in chioma - Codominanza con corteccia inclusa a rischio di rottura
+- place: Dente Di Leone
+  area: '3.129'
+  number: '29'
+  district: 3
+  quantity: 1
+  species: Cercis siliquastrum (Albero di Giuda)
+  reason: Carpofori gi Ganoderma spp. Al colletto, fusto con presenza di torsione, fessurazioni subranche primarie e secondarie,
+    seccume diffuso.

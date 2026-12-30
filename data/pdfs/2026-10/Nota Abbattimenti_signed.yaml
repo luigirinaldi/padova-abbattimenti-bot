@@ -1,0 +1,5 @@
+source: https://www.comune.padova.it/sites/default/files/2026-10/Nota%20Abbattimenti_signed.pdf
+parser: none
+error: 'ParseError: no parser works: green_areas: no QUART. heading (street tables have QUARTIERE); street_trees: no QUARTIERE
+  column; storm_list: no table with a SPECIE column'
+trees: []

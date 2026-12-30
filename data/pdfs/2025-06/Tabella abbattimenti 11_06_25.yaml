@@ -1,0 +1,17 @@
+source: https://www.comune.padova.it/sites/default/files/2025-06/Tabella%20abbattimenti%2011_06_25.pdf
+parser: green_areas
+trees:
+- place: Giardino Dei Gelsi
+  area: '5.115'
+  number: '10'
+  district: 5
+  quantity: 1
+  species: Robinia pseudacacia
+  reason: Alberi in progressivo disseccamento, con carpofori diffusi e branche secche, giunti a fine ciclo
+- place: Giardino Dei Gelsi
+  area: '5.115'
+  number: '47'
+  district: 5
+  quantity: 1
+  species: Robinia pseudacacia
+  reason: Alberi in progressivo disseccamento, con carpofori diffusi e branche secche, giunti a fine ciclo

@@ -1,0 +1,6 @@
+source: https://www.comune.padova.it/sites/default/files/2025-07/Tabella%20abbattimenti%20Prandina%2023_07_2025.pdf
+parser: none
+error: 'ParseError: no parser works: green_areas: wrong district or quantity: {''place'': ''Ex Caserma Prandina'', ''district'':
+  ''1'', ''quantity'': ''vedi allegato'', ''species'': ''vedi allegato'', ''number'': ''/'', ''reason'': ''APS Holding S.p.A.-
+  Intervento coordinato da altri Settori''}; street_trees: no QUARTIERE column; storm_list: no column for area, date'
+trees: []

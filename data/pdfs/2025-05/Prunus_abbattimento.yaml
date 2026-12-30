@@ -1,0 +1,9 @@
+source: https://www.comune.padova.it/sites/default/files/2025-05/Prunus_abbattimento.pdf
+parser: green_areas
+trees:
+- place: Via Bajardi
+  number: '3'
+  district: 3
+  quantity: 1
+  species: Prunus cerasifera
+  reason: Soggetto deperente con numerose porzioni della chioma secche e presenza di Phellinus punctatus sulle branche

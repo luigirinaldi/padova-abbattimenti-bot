@@ -1,0 +1,9 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/tabella%20per%20pubblicazione%20in%20padovanet.pdf
+parser: street_trees
+trees:
+- place: Via Monte Solarolo
+  number: '29'
+  district: 5
+  quantity: 1
+  species: Fraxinus ornus (Orniello)
+  reason: Apertura passo carraio

@@ -1,0 +1,24 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/tabella%20abbattimenti_4.pdf
+parser: green_areas
+trees:
+- place: Asilo Nido comunale Il Bruco - Via Dell'Orna, 13
+  area: '4.088'
+  number: '12'
+  district: 4
+  quantity: 1
+  species: Pinus strobus (Pino strobo)
+  reason: 'Anomalie: colletto interrato, fusto inclinato, disseccamenti, clorosi e autoriduzione della chioma.'
+- place: Asilo Nido comunale Il Bruco - ViaDell'Orna, 14
+  area: '4.088'
+  number: '13'
+  district: 4
+  quantity: 1
+  species: Pinus strobus (Pino strobo)
+  reason: 'Anomalie: colletto allargato, fusto inclinato, autoriduzione della chioma, clorosi e disseccamenti diffusi.'
+- place: Giardino Del Poeta
+  area: '4.048'
+  number: '105'
+  district: 4
+  quantity: 1
+  species: Populus x euroamericana
+  reason: Presenza di cavità e anomalie al colletto compatibili con i disseccamenti patologici osservabili in quota.

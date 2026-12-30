@@ -1,0 +1,31 @@
+source: https://www.comune.padova.it/sites/default/files/2026-10/Tabella%20abbattimenti%2015_10_26_0.pdf
+parser: green_areas
+trees:
+- place: Giardini dell'Arena
+  area: '1.066'
+  number: '145'
+  district: 1
+  quantity: 1
+  species: Prunus avium (Ciliegio selvatico)
+  reason: Pianta morta.
+- place: Giardini dell'Arena
+  area: '1.066'
+  number: '171'
+  district: 1
+  quantity: 1
+  species: Lagerstroemia indica (Lagerstroemia)
+  reason: Pianta morta.
+- place: Giardini dell'Arena
+  area: '1.066'
+  number: '83'
+  district: 1
+  quantity: 1
+  species: Cedrus deodara (Cedro dell'Himalaya)
+  reason: Pianta morta.
+- place: Giardini dell'Arena
+  area: '1.066'
+  number: '602'
+  district: 1
+  quantity: 1
+  species: Celtis australis (Bagolaro)
+  reason: Pollone sviluppatosi da ceppaia da fresare

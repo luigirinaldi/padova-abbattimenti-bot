@@ -1,0 +1,9 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/tabella_11.pdf
+parser: green_areas
+trees:
+- place: VIA LIPPI
+  number: '15'
+  district: 2
+  quantity: 1
+  species: Acer saccharinum
+  reason: Soggetto con due cormi codominanti con importante corteccia inclusa alla base.

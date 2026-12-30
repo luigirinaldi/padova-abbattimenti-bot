@@ -1,0 +1,94 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/tabella%20abbattimenti_5.pdf
+parser: green_areas
+trees:
+- place: Scuola Primaria E. Cornaro - Via dell'Orna, 15/a
+  area: '4.087'
+  number: '1'
+  district: 4
+  quantity: 1
+  species: Acer saccharinum (Acero argenteo)
+  reason: 'Anomalie: radici affioranti, contrafforte di reazione, fusto inclinato codominanza al castello con chioma asimmetrica
+    con seccumi diffusi. Programmata la sostituzione con un nuovo impianto.'
+- place: Scuola Secondaria Pacinotti - Via De Cristoforis, 2
+  area: '3.089'
+  number: '45'
+  district: 3
+  quantity: 1
+  species: Robinia pseudoacacia (Robinia)
+  reason: 'Anomalie: colletto allargato, contrafforte di reazione, fusto inclinato, chioma asimmetrica con disseccamenti diffusi
+    e autoriduzione.'
+- place: Scuola Primaria E. Cornaro - Via dell'Orna, 15/a
+  area: '4.087'
+  number: '30'
+  district: 4
+  quantity: 1
+  species: Quercus robur (Farnia)
+  reason: 'Anomalie: porzioni necrotiche a livello del colletto, al fusto individuata carie e batteriosi. Al castello presenza
+    di carie, cavità esposta, decorticazioni.'
+- place: Via Antonio Cantele 21
+  area: '3.129'
+  number: '2'
+  district: 3
+  quantity: 1
+  species: Morus alba
+  reason: Sbrancamento di circa metà della chioma al castello con presenza di carpofori, branche con corteccia inclusa e ferite
+    troppo grandi al fusto e castello.
+- place: Via Antonio Cantele 21
+  area: '3.129'
+  number: '11'
+  district: 3
+  quantity: 1
+  species: Fraxinus ornus
+  reason: Pianta che ha perso l'asse centrale, la branca inserita con angolo di 90° presenta lesioni sulla parte vegetata
+    con forte propensione al cedimento verso il parcheggio, mentre le altre due branche inserite con corteccia inclusa presentano
+    seccumi su buona parte della chioma .
+- place: Via Bressanone, 23
+  area: '5.027'
+  number: '10'
+  district: 5
+  quantity: 1
+  species: Celtis australis
+  reason: Cretto longitudinale al castello fino al colletto. Codominanza con corteccia inclusa non stabilizzata.
+- place: Via Sonnino
+  area: '3.073'
+  number: '6'
+  district: 3
+  quantity: 1
+  species: Cedrus deodara
+  reason: Terreno molto compattato. Branca pericolante a est. Seccume diffuso per oltre il 70% della chioma, il restante presenta
+    grave microfilia, getti annuali quasi inesistenti.
+- place: Via Sonnino
+  area: '3.073'
+  number: '18'
+  district: 3
+  quantity: 1
+  species: Cedrus deodara
+  reason: Radici affioranti gravemente decorticate e necrotiche a est. Chioma con il 70% di seccume, comprese branche primarie.
+    Il resta della chioma presenta notevole microfilia e clorosi.
+- place: Via Sonnino
+  area: '3.073'
+  number: '19'
+  district: 3
+  quantity: 1
+  species: Cedrus deodara
+  reason: A 40cm dal colletto é presente fessurazione del terreno. Inoltre sono presenti depressioni a sud ed a ovest. Su
+    tutto il fusto sono presenti differenti rigonfiamenti. La chioma presenta seccume e branche primarie secche per circa
+    il 70%. Le restanti porzioni di chioma presentano microfilia.
+- place: Via Sonnino
+  area: '3.073'
+  number: '22'
+  district: 3
+  quantity: 1
+  species: Picea abies
+  reason: Tutte le radici affioranti, che sono disposte a 360 gradi, intorno all'albero, sono gravemente lesionate. Il soggetto
+    si presenta deperente. Oltre ai difetti riscontrati é stato considerato che i tre cedri che lo attorniano sono stati classificati
+    M/D e pertanto saranno abbattuti, comportando l'assoggettamento di questo abete a carichi esterni (vento) ai quali non
+    si è mai potuto adattare godendo di protezione.
+- place: Via Riccardo Bjardi, 1B
+  area: '3.123'
+  number: '463'
+  district: 3
+  quantity: 1
+  species: Fraxinus excelsior
+  reason: Sbrancamento causa mal tempo con perdita di un quarto di chioma, la restante parte presenta branche con corteccia
+    inclusa, lesioni e ferite tali da non consentire il recupero della pianta.

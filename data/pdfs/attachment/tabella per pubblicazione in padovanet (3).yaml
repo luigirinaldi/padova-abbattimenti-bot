@@ -1,0 +1,15 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/tabella%20per%20pubblicazione%20in%20padovanet%20%283%29.pdf
+parser: street_trees
+trees:
+- place: Via Dei Tigli
+  number: '24'
+  district: 4
+  quantity: 1
+  species: Tiglio
+  reason: Esito VTA e strumentale, tutela pubblica incolumità
+- place: Via Boiardo Matteo Maria
+  number: '75'
+  district: 4
+  quantity: 1
+  species: Robinia
+  reason: Esito VTA M/D, tutela pubblica incolumità

@@ -1,0 +1,10 @@
+source: https://www.comune.padova.it/sites/default/files/2025-03/tabella-1.pdf
+parser: green_areas
+trees:
+- place: Giardini Arena
+  area: '1.066'
+  number: '10'
+  district: 1
+  quantity: 1
+  species: Fagus sylvatica (Faggio comune)
+  reason: Carie. Ampia cavità interna al colletto e compromissione di contrafforti.

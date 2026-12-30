@@ -1,0 +1,8 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/Pubblicazione%20urgente_tabella%20IRIS.pdf
+parser: street_trees
+trees:
+- place: Parco Iris (cantiere ampliamento)
+  district: 3
+  quantity: 7
+  species: Acer campestre, Populus alba, Platanus hispanica
+  reason: Alta propensione al cedimento / ribaltamento della zolla radicale

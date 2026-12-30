@@ -1,0 +1,83 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/tabella_9.pdf
+parser: green_areas
+trees:
+- place: CIMITERO MONUMENTALE
+  area: '6.113'
+  number: '113'
+  district: 6
+  quantity: 1
+  species: Pinus pinea
+  reason: Interferenza radicale con lavori di esumazione, alberi con forcelle a V, soggetti a sbrancamenti, moderatamente
+    vitali
+- place: CIMITERO MONUMENTALE
+  area: '6.113'
+  number: '80'
+  district: 6
+  quantity: 1
+  species: Pinus pinea
+  reason: Interferenza radicale con lavori di esumazione, alberi con forcelle a V, soggetti a sbrancamenti, moderatamente
+    vitali
+- place: CIMITERO MONUMENTALE
+  area: '6.113'
+  number: '121'
+  district: 6
+  quantity: 1
+  species: Pinus pinea
+  reason: Interferenza radicale con lavori di esumazione, alberi con forcelle a V, soggetti a sbrancamenti, moderatamente
+    vitali
+- place: CIMITERO MONUMENTALE
+  area: '6.113'
+  number: '127'
+  district: 6
+  quantity: 1
+  species: Pinus pinea
+  reason: Interferenza radicale con lavori di esumazione, alberi con forcelle a V, soggetti a sbrancamenti, moderatamente
+    vitali
+- place: CIMITERO MONUMENTALE
+  area: '6.113'
+  number: '128'
+  district: 6
+  quantity: 1
+  species: Pinus pinea
+  reason: Interferenza radicale con lavori di esumazione, alberi con forcelle a V, soggetti a sbrancamenti, moderatamente
+    vitali
+- place: CIMITERO MONUMENTALE
+  area: '6.113'
+  number: '123'
+  district: 6
+  quantity: 1
+  species: Pinus pinea
+  reason: Interferenza radicale con lavori di esumazione, alberi con forcelle a V, soggetti a sbrancamenti, moderatamente
+    vitali
+- place: CIMITERO MONUMENTALE
+  area: '6.113'
+  number: '82'
+  district: 6
+  quantity: 1
+  species: Pinus pinea
+  reason: Interferenza radicale con lavori di esumazione, alberi con forcelle a V, soggetti a sbrancamenti, moderatamente
+    vitali
+- place: CIMITERO MONUMENTALE
+  area: '6.113'
+  number: '107'
+  district: 6
+  quantity: 1
+  species: Pinus pinea
+  reason: Interferenza radicale con lavori di esumazione, alberi con forcelle a V, soggetti a sbrancamenti, moderatamente
+    vitali
+- place: CIMITERO MONUMENTALE
+  area: '6.113'
+  number: '72'
+  district: 6
+  quantity: 1
+  species: Pinus pinea
+  reason: Interferenza radicale con lavori di esumazione, alberi con forcelle a V, soggetti a sbrancamenti, moderatamente
+    vitali
+- place: CIMITERO MONUMENTALE
+  area: '6.113'
+  number: '74'
+  district: 6
+  quantity: 1
+  species: Pinus pinea
+  reason: Interferenza radicale con lavori di esumazione, alberi con forcelle a V, soggetti a sbrancamenti, moderatamente
+    vitali

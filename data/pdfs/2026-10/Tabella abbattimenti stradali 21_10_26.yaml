@@ -1,0 +1,27 @@
+source: https://www.comune.padova.it/sites/default/files/2026-10/Tabella%20abbattimenti%20stradali%2021_10_26.pdf
+parser: street_trees
+trees:
+- place: Piazzale della Stazione
+  number: '9'
+  district: 1
+  quantity: 1
+  species: Robinia pseudoacacia 'Monophylla'
+  reason: 'Esito VTA: classe M/D (Morta/Deperiente)'
+- place: via Sorio
+  number: '113'
+  district: 5
+  quantity: 1
+  species: Prunus serrulata ‘Accolade’
+  reason: 'Esito VTA: classe M/D (Morta/Deperiente)'
+- place: via Michele Sanmicheli
+  number: '78'
+  district: 1
+  quantity: 1
+  species: Tilia cordata 'Greenspire'
+  reason: 'Esito VTA: classe M/D (Morta/Deperiente)'
+- place: via Vicenza
+  number: '9'
+  district: 5
+  quantity: 1
+  species: Tilia cordata 'Greenspire'
+  reason: Pianta morta a seguito di sinistro stradale

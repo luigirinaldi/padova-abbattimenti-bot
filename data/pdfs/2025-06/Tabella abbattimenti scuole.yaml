@@ -1,0 +1,25 @@
+source: https://www.comune.padova.it/sites/default/files/2025-06/Tabella%20abbattimenti%20scuole.pdf
+parser: green_areas
+trees:
+- place: Scuola Primaria Don Bosco - Via Bressanone, 23
+  area: '5.027'
+  number: '1'
+  district: 5
+  quantity: 1
+  species: Cedrus deodara (Cedro dell'Himalaya)
+  reason: Soggetto con architattura fortemente alterata da ripetute sbrancature. Sono presenti grosse branche assurgenti.
+    Al fusto e sulle branche si osservano numerose ferite da taglio aperte per asportazione dei monconi dei rami spezzati
+    ed in alcuni casi si osservano ancora le ferite aperte da rottura. Tutte le branche sono state in passato capitozzate
+    anche su grandi diametri e attualmente tutta la chioma è Costituita da reiterati originati dai capitozzi. Si osservano
+    monconi necrotizzati da cui dipartono ulteriori ramificazioni inserite, quindi su potenziali punti di ulteriore rottura.
+    Non si ravvisa la possibilità di effettuare interventi accettabili sotto il profilo arboricolturale ne economicamente
+    sostenibili. Un'accettabile riduzione della pericolosità attraverso tagli e potature richiederebbe interventi che snaturerebbero
+    drasticamente ed ulteriormente il soggetto dovendo agire su grosse sezioni ed in numerosissimi punti, divenendo nuovamente
+    precursori di ulteriori problematiche di stabilità delle Branche.
+- place: Scuola Secondaria Ruzante - Via Adria, 6
+  area: '5.029'
+  number: '38'
+  district: 5
+  quantity: 1
+  species: Acer campestre (Acero campestre)
+  reason: Pianta morta e caduta a causa della presenza e del peso di edera.

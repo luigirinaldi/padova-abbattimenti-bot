@@ -1,0 +1,22 @@
+source: https://www.comune.padova.it/sites/default/files/2026-09/Tabella%20abbattimenti%20alberature%20in%20aree%20verdi%2010_09_2026.pdf
+parser: green_areas
+trees:
+- place: via Curzola
+  number: '3'
+  district: 2
+  quantity: 1
+  species: Pinus Pinea (pino domestico)
+  reason: Morta
+- place: Via Bramante - Buonarroti
+  number: '1004'
+  district: 2
+  quantity: 1
+  species: Malus × floribunda (Melo giapponese da fiore)
+  reason: Morta
+- place: Parco Treves de Bonfili
+  number: '11'
+  district: 1
+  quantity: 1
+  species: Styphnolobium japonicum (Sofora del Giappone)
+  reason: Soggetto già interessato da diverse sbrancature, presenta in corrispondenza di grosse sezioni fori di picchio e
+    carpofori di Inonotus. Cretto in estensione alla forcella

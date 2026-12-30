@@ -1,0 +1,10 @@
+source: https://www.comune.padova.it/sites/default/files/2025-11/Tabella_abbattimenti_2023.pdf
+parser: green_areas
+trees:
+- place: Piazzale Azzurri d’Italia
+  area: '2.089'
+  number: '11'
+  district: 2
+  quantity: 1
+  species: Cedrus atlantica
+  reason: Colletto molto interrato - bassa vitalitá – clorosi.

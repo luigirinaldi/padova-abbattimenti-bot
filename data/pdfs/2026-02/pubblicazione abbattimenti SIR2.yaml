@@ -1,0 +1,10 @@
+source: https://www.comune.padova.it/sites/default/files/2026-02/pubblicazione%20abbattimenti%20SIR2.pdf
+parser: green_areas
+trees:
+- place: Via Luisari - San Marco
+  area: '3.038'
+  district: 3
+  quantity: 23
+  species: Robinia pseudoacacia – Morus nigra
+  reason: Realizzazione della nuova linea tranviaria di Padova SIR2 piante da abbattere poiché incompatibili con le lavorazioni
+    previste

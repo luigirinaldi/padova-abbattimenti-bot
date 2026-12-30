@@ -1,0 +1,10 @@
+source: https://www.comune.padova.it/sites/default/files/2026-09/tabella%20%2817%29.pdf
+parser: green_areas
+trees:
+- place: Monumento Ai Caduti - Via Curzola
+  area: '1.080'
+  number: '35'
+  district: 1
+  quantity: 1
+  species: Celtis australis (Bagolaro)
+  reason: Danni da infiltrazione nel garage

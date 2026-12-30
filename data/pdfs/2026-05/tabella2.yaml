@@ -1,0 +1,10 @@
+source: https://www.comune.padova.it/sites/default/files/2026-05/tabella2.pdf
+parser: green_areas
+trees:
+- place: Piazzale E Giardino Mazzini- rotatoria “Mamma Romana” Giacomelli
+  area: '1.044'
+  number: '7'
+  district: 1
+  quantity: 1
+  species: Quercus ilex
+  reason: Morta / secca

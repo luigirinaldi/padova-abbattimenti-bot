@@ -1,0 +1,11 @@
+source: https://www.comune.padova.it/sites/default/files/2025-03/tabella%20abbattimenti%20-%205.057%20-%2042.pdf
+parser: green_areas
+trees:
+- place: Scuola Secondaria A. Vivaldi - Sede Centrale (Via Chieti, 3)
+  area: '5.057'
+  number: '42'
+  district: 5
+  quantity: 1
+  species: Ligustrum japonicum
+  reason: Necessario abbattimento. Pianta gravemente compromessa e infestata da Fomitiporia punctata. Posizione di interferenza
+    con edificio scolastico, chioma limitata dalla competizione di un abete prospiciente.

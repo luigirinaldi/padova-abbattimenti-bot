@@ -1,0 +1,27 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/48%20tabella%20per%20pubblicazione%20in%20padovanet_2.pdf
+parser: street_trees
+trees:
+- place: via Bonazza
+  number: '25'
+  district: 2
+  quantity: 1
+  species: Ostrya Carpinifolia
+  reason: Esito Vta strumentale classe D, tutela pubblica incolumità
+- place: via Ferro
+  number: '9'
+  district: 2
+  quantity: 1
+  species: Ostrya Carpinifolia
+  reason: Esito Vta strumentale classe D, tutela pubblica incolumità
+- place: via Vecellio
+  number: '4'
+  district: 2
+  quantity: 1
+  species: Cercis Siliquastrum
+  reason: Esito Vta strumentale classe D, tutela pubblica incolumità
+- place: via Romana Aponenese
+  number: '71'
+  district: 5
+  quantity: 1
+  species: Platano
+  reason: Esito Vta strumentale classe D, tutela pubblica incolumità

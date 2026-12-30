@@ -1,0 +1,17 @@
+source: https://www.comune.padova.it/sites/default/files/2025-12/tabella%20%2810%29.pdf
+parser: green_areas
+trees:
+- place: Parco Giochi Domenico Piacentino
+  area: '2.187'
+  number: '6'
+  district: 2
+  quantity: 1
+  species: Acer campestre (Acero campestre) - Acer pseudoplatanus (Acero montano)
+  reason: Pianta morta
+- place: Parco Giochi Domenico Piacentino
+  area: '2.187'
+  number: '50'
+  district: 2
+  quantity: 1
+  species: Acer campestre (Acero campestre) - Acer pseudoplatanus (Acero montano)
+  reason: Pianta morta

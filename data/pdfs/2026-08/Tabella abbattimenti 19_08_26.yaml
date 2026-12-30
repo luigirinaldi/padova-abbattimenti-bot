@@ -1,0 +1,10 @@
+source: https://www.comune.padova.it/sites/default/files/2026-08/Tabella%20abbattimenti%2019_08_26.pdf
+parser: green_areas
+trees:
+- place: Roseto di Santa Giustina
+  area: '1.151'
+  number: '15'
+  district: 1
+  quantity: 1
+  species: Robinia pseudoacacia
+  reason: Secca

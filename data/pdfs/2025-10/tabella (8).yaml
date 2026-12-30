@@ -1,0 +1,26 @@
+source: https://www.comune.padova.it/sites/default/files/2025-10/tabella%20%288%29.pdf
+parser: green_areas
+trees:
+- place: Giardini Arena
+  area: '1.066'
+  number: '145'
+  district: 1
+  quantity: 1
+  species: Prunus avium (Ciliegio selvatico)
+  reason: Esemplare in marcato stato di deperimento, con ampia disseccazione della chioma e presenza di tessuti necrotici.
+    La pianta è collocata in prossimità di tavoli e aree di passaggio
+- place: Giardini Arena
+  area: '1.066'
+  number: '149'
+  district: 1
+  quantity: 1
+  species: Prunus avium (Ciliegio selvatico)
+  reason: Esemplare in marcato stato di deperimento, con ampia disseccazione della chioma e presenza di tessuti necrotici.
+    La pianta è collocata in prossimità di tavoli e aree di passaggio.
+- place: Giardini Arena
+  area: '1.066'
+  number: '215'
+  district: 1
+  quantity: 1
+  species: Lagerstroemia indica (Lagerstroemia)
+  reason: M/D – Secca

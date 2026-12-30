@@ -1,0 +1,72 @@
+source: https://www.comune.padova.it/sites/default/files/2025-03/tabella%20abbattimenti%20%287%29.pdf
+parser: green_areas
+trees:
+- place: Salici Nord
+  area: '4.090'
+  number: '4'
+  district: 4
+  quantity: 1
+  species: Robinia pseudoacacia (Robinia), Populus nigra (Pioppo nero), Salix alba (Salice bianco)
+  reason: 'Per interventi di sistemazione dello scolo in Via Guasti Vedi Prot.0090221_13022025 Difetti da VTA: Colletto Allargato,
+    Carie, Contrafforte di reazione, Decorticazione - danni alla corteccia, Depressioni e concavità, Orifizi - fessure - lesioni
+    aperte, Rampicanti Fusto Costolature, Carie, Orifizi - fessure - lesioni aperte, Depressione, Decorticazione - danni alla
+    corteccia Castello Necrosi, Carie, Ferite da taglio aperte, Danni alla corteccia Branche Seccumi, Branche secche, Branche
+    compromesse, Monconi necrotizzati, Carie, Branche capitozzate, Rottura, Branche pericolanti, Chioma Dissecamento, Capitozzo,
+    Autoriduzione della chioma.'
+- place: Salici Nord
+  area: '4.090'
+  number: '5'
+  district: 4
+  quantity: 1
+  species: Robinia pseudoacacia (Robinia), Populus nigra (Pioppo nero), Salix alba (Salice bianco)
+  reason: 'Per interventi di sistemazione dello scolo in Via Guasti Vedi Prot.0090221_13022025 Difetti da VTA: Colletto Allargato,
+    Carie, Contrafforte di reazione, Decorticazione - danni alla corteccia, Depressioni e concavità, Orifizi - fessure - lesioni
+    aperte, Rampicanti Fusto Costolature, Carie, Orifizi - fessure - lesioni aperte, Depressione, Decorticazione - danni alla
+    corteccia Castello Necrosi, Carie, Ferite da taglio aperte, Danni alla corteccia Branche Seccumi, Branche secche, Branche
+    compromesse, Monconi necrotizzati, Carie, Branche capitozzate, Rottura, Branche pericolanti, Chioma Dissecamento, Capitozzo,
+    Autoriduzione della chioma.'
+- place: Salici Nord
+  area: '4.090'
+  number: '6'
+  district: 4
+  quantity: 1
+  species: Robinia pseudoacacia (Robinia), Populus nigra (Pioppo nero), Salix alba (Salice bianco)
+  reason: 'Per interventi di sistemazione dello scolo in Via Guasti Vedi Prot.0090221_13022025 Difetti da VTA: Colletto Allargato,
+    Carie, Contrafforte di reazione, Decorticazione - danni alla corteccia, Depressioni e concavità, Orifizi - fessure - lesioni
+    aperte, Rampicanti Fusto Costolature, Carie, Orifizi - fessure - lesioni aperte, Depressione, Decorticazione - danni alla
+    corteccia Castello Necrosi, Carie, Ferite da taglio aperte, Danni alla corteccia Branche Seccumi, Branche secche, Branche
+    compromesse, Monconi necrotizzati, Carie, Branche capitozzate, Rottura, Branche pericolanti, Chioma Dissecamento, Capitozzo,
+    Autoriduzione della chioma.'
+- place: Salici Nord
+  area: '4.090'
+  number: '80'
+  district: 4
+  quantity: 1
+  species: Robinia pseudoacacia (Robinia), Populus nigra (Pioppo nero), Salix alba (Salice bianco)
+  reason: 'Per interventi di sistemazione dello scolo in Via Guasti Vedi Prot.0090221_13022025 Difetti da VTA: Colletto Allargato,
+    Carie, Contrafforte di reazione, Decorticazione - danni alla corteccia, Depressioni e concavità, Orifizi - fessure - lesioni
+    aperte, Rampicanti Fusto Costolature, Carie, Orifizi - fessure - lesioni aperte, Depressione, Decorticazione - danni alla
+    corteccia Castello Necrosi, Carie, Ferite da taglio aperte, Danni alla corteccia Branche Seccumi, Branche secche, Branche
+    compromesse, Monconi necrotizzati, Carie, Branche capitozzate, Rottura, Branche pericolanti, Chioma Dissecamento, Capitozzo,
+    Autoriduzione della chioma.'
+- place: Via Ernesto Rossi
+  area: '4.065'
+  number: '19'
+  district: 4
+  quantity: 1
+  species: Prunus cerasifera (Mirabolano)
+  reason: Colletto Allargato, Carpofori, Contrafforte di reazione, Contrafforte lesionato, Depressioni e concavità, Azzampatura,
+    Orifizi - fessure - lesioni aperte Fusto Torsione, Orifizi - fessure - lesioni aperte, Carpofori, Depressione Castello
+    Carpofori, Codominanza, Necrosi, Ferite da taglio aperte, Carie Branche Cretti - fessurazioni, Carie, Carpofori, Rottura,
+    Seccumi, Branche capitozzate, Branche secche.
+- place: Commissario - Venier - Sagredo - Pinelli
+  area: '4.108'
+  number: '8'
+  district: 4
+  quantity: 1
+  species: Prunus serrulata (Ciliegio giapponese da fiore)
+  reason: Colletto Orifizi - fessure - lesioni aperte, Contrafforte lesionato, Depressioni e concavità, Decorticazione - danni
+    alla corteccia, Contrafforte di reazione, Colletto interrato Fusto Costolature, Decorticazione - danni alla corteccia,
+    Orifizi - fessure - lesioni aperte, Depressione, Torsione, Fessurazioni - crack Castello Necrosi , Ferite da taglio aperte,
+    Danni alla corteccia Branche Cretti - fessurazioni, Branche compromesse , Carie, Branche secche, Rottura , Seccumi Chioma
+    Dissecamento

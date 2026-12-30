@@ -1,0 +1,21 @@
+source: https://www.comune.padova.it/sites/default/files/2025-04/tabella%20per%20pubblicazione%20in%20padovanet%20%286%29.pdf
+parser: street_trees
+trees:
+- place: Via Sant’Alberto Magno
+  number: '8'
+  district: 1
+  quantity: 1
+  species: Crataegus x lavellei carrierei
+  reason: Esito Vta, tutela pubblica incolumità
+- place: Via Crescini Jacopo
+  number: '31'
+  district: 4
+  quantity: 1
+  species: Platanus hybrida
+  reason: Esito Vta classe D, tutela pubblica incolumità
+- place: Via Avanzo Jacopo
+  number: '18'
+  district: 2
+  quantity: 1
+  species: Tilia cordata
+  reason: Esito Vta, tutela pubblica incolumità

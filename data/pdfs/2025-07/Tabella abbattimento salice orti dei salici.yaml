@@ -1,0 +1,11 @@
+source: https://www.comune.padova.it/sites/default/files/2025-07/Tabella%20abbattimento%20salice%20orti%20dei%20salici.pdf
+parser: green_areas
+trees:
+- place: Orti dei Salici
+  area: '4.092'
+  district: 4
+  quantity: 1
+  species: Salix matsudana (Salice piangente)
+  reason: 'Colletto : presenza di contrafforti di reazione, depressioni e concavità, rampicanti Fusto: presenza di costolature,
+    ferite aperte, inclinato a N-E, insetti lignivori Castello: presenza di ferite aperte ed insetti lignivori Chioma e branche:
+    chioma in autoriduzione , seccume diffuso e generalizzato, fessurazioni su branche primarie e secondarie, ferite aperte'

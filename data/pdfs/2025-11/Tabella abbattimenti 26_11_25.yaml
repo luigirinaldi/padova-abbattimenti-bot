@@ -1,0 +1,98 @@
+source: https://www.comune.padova.it/sites/default/files/2025-11/Tabella%20abbattimenti%2026_11_25.pdf
+parser: green_areas
+trees:
+- place: Scuola Primaria Dina Luzzatto
+  area: '1.086'
+  number: '5'
+  district: 1
+  quantity: 1
+  species: Acer negundo
+  reason: Albero fortemente deperiente, che presenta carpofori sul fusto e branche secche in chioma
+- place: Parco Milcovich
+  area: '2.132'
+  number: '222'
+  district: 2
+  quantity: 1
+  species: Cedrus deodara
+  reason: Decadimento al colletto, pianta con marcata inclinazione e mal strutturata in quota
+- place: Giardino San Lazzaro
+  area: '3.075'
+  number: '51'
+  district: 3
+  quantity: 1
+  species: Populus x canadensis
+  reason: Pianta sbilanciata con chioma filata. Fomes in corrispondenza del vecchio castello. Forte rischio rottura per leva
+    su punto critico
+- place: Scuola Primaria G. Rodari
+  area: '3.134'
+  number: '1'
+  district: 3
+  quantity: 1
+  species: Quercus ilex
+  reason: La pianta presenta un diffuso decadimento dei tessuti legnosi periferici
+- place: Via Baruzzi
+  area: '3.139'
+  number: '1'
+  district: 3
+  quantity: 1
+  species: Acer negundo
+  reason: Presenza di carpofori al colletto, su fusto e branche. Branche secche di grandi dimensioni e danni all'apparato
+    radicale. Cretto da colletto al castello con presenza di carpofori interni alla fessura
+- place: Giardino Siepe Campestre
+  area: '3.148'
+  number: '239'
+  district: 3
+  quantity: 1
+  species: Acer platanoides
+  reason: Parte centrale della chioma secca. La rimozione del solo secco lascerebbe albero mal strutturato. Strozzamento delle
+    radici al colletto.
+- place: Giardino Delle Tamerici
+  area: '3.243'
+  number: '2'
+  district: 3
+  quantity: 1
+  species: Prunus avium
+  reason: Pianta protesa con decadimento importante dei cordoni radicali e delle radici esposte
+- place: Giardino Gladiolo
+  area: '3.312'
+  number: '102'
+  district: 3
+  quantity: 1
+  species: Acer negundo
+  reason: Metà chioma pericolante, non attuabili interventi di recupero con potature
+- place: Giardino Del Poeta
+  area: '4.048'
+  number: '1002'
+  district: 4
+  quantity: 1
+  species: Salix alba
+  reason: Fortemente deperiente, chioma per lo più secca, non recuperabile, ganoderma alla base
+- place: Via Gemona – Venzone
+  area: '5.005'
+  number: '64'
+  district: 5
+  quantity: 1
+  species: Acer platanoides
+  reason: Albero in forte deperimento, tronco cariato a rischio rottura, chioma molto trasparente
+- place: Scuola Primaria Don Bosco
+  area: '5.027'
+  number: '31'
+  district: 5
+  quantity: 1
+  species: Diospyros kaki
+  reason: Pianta fortemente deperiente con diversi sbrancamenti
+- place: Via Comboni
+  area: '6.010'
+  number: '65'
+  district: 6
+  quantity: 1
+  species: Populus tremula
+  reason: Pianta morta.
+- place: Giardino Del Borgo
+  area: '6.098'
+  number: '13'
+  district: 6
+  quantity: 1
+  species: Populus x canadensis
+  reason: 'Armillaria al colletto. 2025: presenza di carpofori al colletto e edera risalente. Eseguita analisi strumentale
+    mediante Resistograph che evidenzia alcune anomalie'

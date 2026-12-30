@@ -1,0 +1,9 @@
+source: https://www.comune.padova.it/sites/default/files/2025-01/tabella%20abbattimenti%20stradali%20%282%29.pdf
+parser: street_trees
+trees:
+- place: Via Bembo
+  number: '393'
+  district: 4
+  quantity: 1
+  species: Platano
+  reason: Esito VTA e strumentale classe D, tutela pubblica incolumità

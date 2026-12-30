@@ -1,0 +1,17 @@
+source: https://www.comune.padova.it/sites/default/files/2025-02/tabella%20abbattimenti%20aree%20verdi%20Q4.pdf
+parser: green_areas
+trees:
+- place: Giardino Melissa
+  area: '4.198'
+  number: '29'
+  district: 4
+  quantity: 1
+  species: Robinia pseudoacacia (Robinia)
+  reason: Colletto interrato, fusto inclinato, carpofori, ferite da taglio marcescenti, seccumi diffusi.
+- place: Giardino Baden Powell
+  area: '4.119'
+  number: '56'
+  district: 4
+  quantity: 1
+  species: Catalpa bignonioides (Albero dei sigari)
+  reason: Colletto interrato, necrosi e carie su fusto e chioma, autoriduzione della chioma, seccumi diffusi.

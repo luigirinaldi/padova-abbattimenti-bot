@@ -1,0 +1,21 @@
+source: https://www.comune.padova.it/sites/default/files/2025-06/tabella%20abbattimenti%20stradali%20%288%29.pdf
+parser: street_trees
+trees:
+- place: Via Gattamelata
+  number: '70'
+  district: 1
+  quantity: 1
+  species: Tillia x europaea
+  reason: Esito Vta e strumentale classe D, tutela pubblica incolumità
+- place: Via Giovanni Giolitti
+  number: '19'
+  district: 3
+  quantity: 1
+  species: Tillia x europaea
+  reason: Esito VTA classe D, tutela pubblica incolumità
+- place: Via Lucca
+  number: '13'
+  district: 5
+  quantity: 1
+  species: Acero campestre
+  reason: Esito VTA ,tutela pubblica incolumità

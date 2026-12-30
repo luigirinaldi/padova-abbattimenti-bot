@@ -1,0 +1,43 @@
+source: https://www.comune.padova.it/sites/default/files/2025-07/Tabella%20abbattimenti%2022_07_25.pdf
+parser: green_areas
+trees:
+- place: Giardino San Lazzaro - Lauro (Conv) 3 - Quartiere 3
+  area: '3.326'
+  number: '119'
+  district: 3
+  quantity: 1
+  species: Acer negundo (Acero americano)
+  reason: Colletto Allargato, Carpofori, Azzampatura Fusto Ricacci diffusi - riscoppi, Carie, Fusto inclinato , Rigonfiamento
+    unilaterale, Decorticazione - danni alla corteccia Castello Ferite da taglio aperte , Necrosi, Danni alla corteccia Branche
+    Branche capitozzate, Rottura, Branche secche, Seccumi , Monconi, Monconi necrotizzati Chioma Asimmetrica
+- place: Peep 9 – Salboro
+  area: '4.018'
+  number: '94'
+  district: 4
+  quantity: 1
+  species: Prunus avium (Ciliegio selvatico)
+  reason: Fusto Rigonfiamento unilaterale, Branche Branche capitozzate, Chioma Asimmetrica , Spiombatura fuori asse.
+- place: Giardino Matteo Toffanin (Giardino delle Acacie)
+  area: '4.071'
+  number: '23'
+  district: 4
+  quantity: 1
+  species: Quercus robur (Farnia)
+  reason: Colletto Allargato, Fusto Fusto inclinato, Lesioni cicatrizzate, Castello Codominanza, Corteccia inclusa Chioma
+    Asimmetrica.
+- place: Parco Dei Faggi
+  area: '4.125'
+  number: '371'
+  district: 4
+  quantity: 1
+  species: Acer campestre (Acero campestre)
+  reason: Colletto Orifizi - fessure - lesioni aperte, Decadimento superficiale, Allargato, Decorticazione - danni alla corteccia,
+    Fusto Fusto inclinato, Branche Monconi, Seccumi
+- place: Via Tre Garofani - Filippesi
+  area: '4.204'
+  number: '6'
+  district: 4
+  quantity: 1
+  species: Cedrus deodara (Cedro dell'Himalaya)
+  reason: Colletto Colletto interrato, Fusto Ferite da taglio marcescenti, Lesioni cicatrizzate, Essudati – batteriosi, Fusto
+    inclinato, Chioma Microfillia, Clorosi, Asimmetrica

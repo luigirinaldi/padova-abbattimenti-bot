@@ -1,0 +1,18 @@
+source: https://www.comune.padova.it/sites/default/files/2025-05/Tabella%20abbattimenti%20PEEP%2006052025.pdf
+parser: green_areas
+trees:
+- place: Peep 10
+  area: '4.094'
+  number: '50'
+  district: 4
+  quantity: 1
+  species: Robinia pseudoacacia (Robinia)
+  reason: Pianta per 3/4 secca. Colletto Rampicanti, Fusto Codominanza - fusto policormico, Branche Branche secche, Seccumi.
+    Chioma Dissecamento
+- place: Peep 10
+  area: '4.094'
+  number: '118'
+  district: 4
+  quantity: 1
+  species: Populus nigra (Pioppo nero)
+  reason: M/D – Morta/Deperiente

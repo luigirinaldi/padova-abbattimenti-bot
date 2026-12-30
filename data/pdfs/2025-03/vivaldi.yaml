@@ -1,0 +1,11 @@
+source: https://www.comune.padova.it/sites/default/files/2025-03/vivaldi.pdf
+parser: green_areas
+trees:
+- place: Scuola Secondaria A. Vivaldi - Sede Centrale - Via Chieti, 3
+  area: '5.057'
+  number: '33'
+  district: 5
+  quantity: 1
+  species: Picea abies (Abete rosso)
+  reason: Branche Seccumi, Chioma Clorosi, Microfillia, Autoriduzione della chioma, Interferenze Ostacoli per competizione
+    con altre piante

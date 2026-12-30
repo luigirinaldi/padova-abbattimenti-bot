@@ -1,0 +1,25 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/tabella%20abbattimenti_3.pdf
+parser: green_areas
+trees:
+- place: Scuola Primaria Santa Rita - Via Marchesini, 4
+  area: '4.184'
+  number: '25'
+  district: 4
+  quantity: 1
+  species: Picea pungens (Abete del Colorado)
+  reason: 'Anomalie: disseccamento apicale, colletto interrato, batteriosi, fusto inclinato, disseccamento diffuso in chioma.'
+- place: Scuola Primaria Arcobaleno Succursale Tartini - Via SS. Fabiano e Sebastiano, 38
+  area: '6.179'
+  number: '17'
+  district: 6
+  quantity: 1
+  species: Celtis australis (Bagolaro)
+  reason: 'Anomalie: radici strozzanti, colletto interrato, codominanza al fusto con decorticazioni, chioma asimmetrica con
+    spiombatura fuori asse. Programmata la sostituzione con un nuovo impianto.'
+- place: Parco Delle Betulle
+  area: '4.067'
+  number: '18'
+  district: 4
+  quantity: 1
+  species: Picea abies (Abete rosso)
+  reason: 'Anomalie: sollevamento zolla, radici affioranti, depressione al colletto, fusto inclinato.'

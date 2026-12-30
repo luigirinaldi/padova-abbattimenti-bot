@@ -1,0 +1,17 @@
+source: https://www.comune.padova.it/sites/default/files/2026-07/Tabella%20abbattimenti%20%2812%29.pdf
+parser: green_areas
+trees:
+- place: Parco Dei Salici
+  area: '4.089'
+  number: '23'
+  district: 4
+  quantity: 1
+  species: Juglans regia (Noce comune)
+  reason: Pianta secca
+- place: Parco Dei Salici
+  area: '4.089'
+  number: '24'
+  district: 4
+  quantity: 1
+  species: Juglans regia (Noce comune)
+  reason: Pianta secca

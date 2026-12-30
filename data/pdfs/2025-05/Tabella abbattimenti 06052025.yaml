@@ -1,0 +1,24 @@
+source: https://www.comune.padova.it/sites/default/files/2025-05/Tabella%20abbattimenti%2006052025.pdf
+parser: green_areas
+trees:
+- place: Cimitero maggiore interno
+  area: '6.113'
+  number: '96'
+  district: 6
+  quantity: 1
+  species: Pinus pinea
+  reason: Albero con rilevante codominanza e limitazioni allo sviluppo apparato radicale a rischio sbrancamento in area frequentata
+- place: Cimitero maggiore interno
+  area: '6.113'
+  number: '114'
+  district: 6
+  quantity: 1
+  species: Pinus pinea
+  reason: Albero con codominanza e limitazioni allo sviluppo apparato radicale, ferite al colletto in area frequentata
+- place: Via Vipacco
+  area: '6.067'
+  number: '15'
+  district: 6
+  quantity: 1
+  species: Pinus pinea
+  reason: Albero compromesso da sollevamento zolla radicale in area parcheggio frequentata

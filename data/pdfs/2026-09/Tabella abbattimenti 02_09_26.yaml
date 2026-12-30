@@ -1,0 +1,10 @@
+source: https://www.comune.padova.it/sites/default/files/2026-09/Tabella%20abbattimenti%2002_09_26.pdf
+parser: green_areas
+trees:
+- place: Parco Morandi
+  area: '2.078'
+  number: '527'
+  district: 2
+  quantity: 1
+  species: Crataegus oxyacantha Paul's Scarlet (Biancospino var. Paul's Scarlet)
+  reason: Morta

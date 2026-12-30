@@ -1,0 +1,35 @@
+source: https://www.comune.padova.it/sites/default/files/2026-08/Tabella%20abbattimenti%2018_08_26.pdf
+parser: green_areas
+trees:
+- place: Parco Morandi
+  area: '2.078'
+  number: '137'
+  district: 2
+  quantity: 1
+  species: Fraxinus ornus (Orniello)
+  reason: Abbattimento per il progetto ARCELLA OUTDOOR NUOVI SPAZI PER LO SPORT E IL BENESSERE NEL VERDE A SERVIZIO DELLA
+    COMUNITA’ PARCO MORANDI" codice opera LLPPVER 2026/002 ONC approvato con delibera GC 2026/0473 del 21/07/2026. Verrà sostituito
+    con 2 nuovi alberi di Parrotia persica
+- place: Isola Memmia
+  area: '1.146'
+  number: '19'
+  district: 1
+  quantity: 1
+  species: Acer platanoides (Acero riccio)
+  reason: Carie da Fomes fomentarius
+- place: Parco Giochi San Carlo
+  area: '2.030'
+  number: '120'
+  district: 2
+  quantity: 1
+  species: Prunus laurocerasus (Lauroceraso)
+  reason: Ribaltamento e contrafforte lesionato
+- place: Via Aspetti - Agostini (Conv)
+  area: '2.093'
+  number: '30'
+  district: 2
+  quantity: 1
+  species: Populus alba (Pioppo bianco)
+  reason: 'carpoforo Perenniporia fraxinea al colletto compromissione di due contrafforti e disseccamento apicale nella porzione
+    corrispondente alla degradazione basale 2026: Eseguita analisi strumentale mediante tomografo sonico, che evidenzia importanti
+    criticità Legno sano: 21% Legno cavo o cariato: 73%'

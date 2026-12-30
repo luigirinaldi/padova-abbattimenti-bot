@@ -1,0 +1,9 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/tabella_12.pdf
+parser: green_areas
+trees:
+- place: Giardino Debussy
+  number: '25'
+  district: 2
+  quantity: 1
+  species: Quercus ilex (Leccio)
+  reason: Carie

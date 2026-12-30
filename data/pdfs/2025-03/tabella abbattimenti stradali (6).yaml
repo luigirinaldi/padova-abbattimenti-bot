@@ -1,0 +1,9 @@
+source: https://www.comune.padova.it/sites/default/files/2025-03/tabella%20abbattimenti%20stradali%20%286%29.pdf
+parser: street_trees
+trees:
+- place: via Bembo Pietro
+  number: '107'
+  district: 4
+  quantity: 1
+  species: Robinia pseudoacacia
+  reason: Esito Vta e strumentale classe D

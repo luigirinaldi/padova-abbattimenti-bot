@@ -1,0 +1,9 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/tabella_15.pdf
+parser: green_areas
+trees:
+- place: via Merlin
+  number: '6'
+  district: 6
+  quantity: 1
+  species: Picea abies
+  reason: Albero molto inclinato presentante due cimali a rischio cedimento improvviso

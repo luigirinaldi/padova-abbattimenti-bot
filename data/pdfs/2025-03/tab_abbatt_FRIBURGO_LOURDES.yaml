@@ -1,0 +1,30 @@
+source: https://www.comune.padova.it/sites/default/files/2025-03/tab_abbatt_FRIBURGO_LOURDES.pdf
+parser: green_areas
+trees:
+- place: Via Friburgo
+  district: 3
+  quantity: 1
+  species: Robinia pseudoacacia
+  reason: Soggetto deperente con numerose porzioni secche e presenza di Phellinus punctatus al fusto
+- place: Via Friburgo
+  district: 3
+  quantity: 1
+  species: Robinia pseudoacacia
+  reason: Presente cavità esposta al colletto, fusto inclinato e ricoperto da rampicanti
+- place: Golena Madonna di Lourdes
+  district: 4
+  quantity: 1
+  species: Populus nigra
+  reason: Cavità esposte, branche pericolanti, ferite da taglio marcescenti, monconi necrotizzati. Estesa cavità interna,
+    degradazione del colletto.
+- place: Golena Madonna di Lourdes
+  district: 4
+  quantity: 1
+  species: Robinia pseudoacacia
+  reason: Soggetto fortemente compromesso, presentante contrafforte necrotico, ferite lungo il fusto e innumerevoli branche
+    secche.
+- place: Golena Madonna di Lourdes
+  district: 4
+  quantity: 1
+  species: Platanus x acerifolia
+  reason: Fusto inclinato, apparato radicale superficiale cresciuto su un muro, e caratterizzato da forte asimmetria.

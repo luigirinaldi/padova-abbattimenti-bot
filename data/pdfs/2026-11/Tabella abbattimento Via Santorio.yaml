@@ -1,0 +1,9 @@
+source: https://www.comune.padova.it/sites/default/files/2026-11/Tabella%20abbattimento%20Via%20Santorio.pdf
+parser: green_areas
+trees:
+- place: Via Santorio
+  district: 4
+  quantity: 1
+  species: Salix alba (Salice bianco)
+  reason: Colletto interrato, Fusto con torsione, ferita aperta per soppressione primaria, chioma asimmetrica dovuto alla
+    soppressione di una branca primaria, presenza di riscoppi, seccumi, scarsa vitalità,

@@ -1,0 +1,10 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/tabella%20abbattimenti%20%284%29.pdf
+parser: green_areas
+trees:
+- place: Salici Nord
+  area: '4.090'
+  number: '2'
+  district: 4
+  quantity: 1
+  species: Salix alba (Salice bianco)
+  reason: Albero deperiente con seccumi diffusi in chioma, stato vegetativo compromesso.

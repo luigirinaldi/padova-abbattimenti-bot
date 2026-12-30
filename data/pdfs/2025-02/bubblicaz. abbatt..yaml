@@ -1,0 +1,4 @@
+source: https://www.comune.padova.it/sites/default/files/2025-02/bubblicaz.%20abbatt..pdf
+parser: none
+error: 'ParseError: no text, only images'
+trees: []

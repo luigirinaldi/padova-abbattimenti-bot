@@ -1,0 +1,45 @@
+source: https://www.comune.padova.it/sites/default/files/2025-02/tabella%20abbattimenti%20stradali%20%283%29.pdf
+parser: street_trees
+trees:
+- place: via Gattamelata
+  number: '114'
+  district: 3
+  quantity: 1
+  species: Tillia x europaea
+  reason: Esito Vta e strumentale classe D, tutela pubblica incolumità
+- place: via Leopardi Giacomo
+  number: '13'
+  district: 4
+  quantity: 1
+  species: Acer pseudoplatanus
+  reason: Esito Vta classe D, tutela pubblica incolumità
+- place: via Piave
+  number: '30'
+  district: 5
+  quantity: 1
+  species: Prus ceerasifera pissardii
+  reason: Esito Vta classe D, tutela pubblica incolumità
+- place: via Sorio
+  number: '140'
+  district: 5
+  quantity: 1
+  species: Acer pseudoplatanus
+  reason: Esito Vta e strumentale classe D, tutela pubblica incolumità
+- place: via Siracusa
+  number: '21'
+  district: 5
+  quantity: 1
+  species: Pinus Pinea
+  reason: Esito Vta , tutela pubblica incolumità
+- place: Venzone
+  number: '19'
+  district: 5
+  quantity: 1
+  species: Tillia Cordata
+  reason: Esito Vta-interferenza con edificio
+- place: Venzone
+  number: '20'
+  district: 5
+  quantity: 1
+  species: Tillia Cordata
+  reason: Esito Vta-interferenza con edificio

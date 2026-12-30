@@ -1,0 +1,24 @@
+source: https://www.comune.padova.it/sites/default/files/2025-09/tabella%20schianti%20Via%20Goito-via%20Vigonovese-via%20rubaltelli.pdf
+parser: storm_list
+trees:
+- place: Via Goito
+  area: '5.37602'
+  number: '25'
+  district: 5
+  quantity: 1
+  species: Tillia x Europaea
+  reason: Schianto per avverse condizioni meteo
+- place: Via Vigonovese
+  area: '3.87054'
+  number: '29'
+  district: 3
+  quantity: 1
+  species: Acer pseudoplatanus (Acero montano)
+  reason: Schianto per avverse condizioni meteo
+- place: Via Rubaltelli Enrico
+  area: '2.69872'
+  number: '31'
+  district: 2
+  quantity: 1
+  species: Morus alba fruitless (Gelso bianco var. 'Fruitless')
+  reason: Schianto per avverse condizioni meteo

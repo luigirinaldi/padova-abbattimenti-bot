@@ -1,0 +1,24 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/tabella%20abbattimenti%20urgenti%2003-06-2024.pdf
+parser: green_areas
+trees:
+- place: Scuola dell'Infanzia comunale San Lorenzo da Brindisi - Via Beethoven, 7
+  area: '2.118'
+  number: '54'
+  district: 2
+  quantity: 1
+  species: Picea abies (Abete rosso)
+  reason: Fusto decorticato con cretti longitudinali da terra fino ad alcuni metri di altezza, fessurazioni longitudinali
+- place: Scuola dell'Infanzia paritaria Sacro Cuore Exnovaro - Via D. Piva, 3
+  area: '3.314'
+  number: '3'
+  district: 3
+  quantity: 1
+  species: Broussonetia papyrifera (Gelso da carta)
+  reason: Biforcazione fusto, radici strozzanti, inclusione recinzioni
+- place: Scuola dell'Infanzia paritaria Sacro Cuore Exnovaro - Via D. Piva, 3
+  area: '3.314'
+  number: '11'
+  district: 3
+  quantity: 1
+  species: Prunus armeniaca (Albicocco)
+  reason: fisiologicamente compromesso con fusto molto inclinato, cavità esposte, carpofori diffusi di Phellinus e Ganoderma

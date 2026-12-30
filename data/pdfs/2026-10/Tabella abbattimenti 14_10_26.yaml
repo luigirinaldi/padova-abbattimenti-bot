@@ -1,0 +1,24 @@
+source: https://www.comune.padova.it/sites/default/files/2026-10/Tabella%20abbattimenti%2014_10_26.pdf
+parser: green_areas
+trees:
+- place: Asilo Nido comunale Il Trenino - Via J. da Montagnana, 95
+  area: 2.132d
+  number: '69'
+  district: 2
+  quantity: 1
+  species: Picea abies
+  reason: Pianta completamente disseccata. Necessaria la rimozione.
+- place: Giardino San Lazzaro
+  area: '3.075'
+  number: '4'
+  district: 3
+  quantity: 1
+  species: Picea abies
+  reason: Pianta completamente disseccata. Necessaria la rimozione.
+- place: Scuola Primaria Lombardo Radice - Via Ciamician, 39
+  area: '6.160'
+  number: '31'
+  district: 6
+  quantity: 1
+  species: Prunus cerasifera
+  reason: Pianta secca e con carpofori su branche e tronco. Se ne prescrive l’abbattimento.

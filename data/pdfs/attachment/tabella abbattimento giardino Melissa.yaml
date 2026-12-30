@@ -1,0 +1,11 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/tabella%20abbattimento%20giardino%20Melissa.pdf
+parser: green_areas
+trees:
+- place: Giardino Melissa
+  area: '4.198'
+  number: '12'
+  district: 4
+  quantity: 1
+  species: Cercis siliquastrum
+  reason: Radici affioranti decorticate, parziale sollevamento zolla, depressioni e concavità al fusto, contrafforte di reazione
+    lesionato, fessurazioni longitudinali su fusto e branche, carie, seccumi diffusi.

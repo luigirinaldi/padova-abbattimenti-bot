@@ -1,0 +1,18 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/tabella%20abbattimenti%20%283%29.pdf
+parser: green_areas
+trees:
+- place: Scuola Primaria A. Volta - Via S. Osvaldo, 1
+  area: '4.167'
+  number: '1'
+  district: 4
+  quantity: 1
+  species: Tilia x europaea
+  reason: 'Anomalie: radici affioranti, carpofori di Ganoderma al colletto, corteccia inclusa e codominanza al castello, carie
+    e cavità su branche, disseccamenti in chioma.'
+- place: Centro Infanzia Arcobaleno - Via S. Sonnino, 8
+  area: '3.074'
+  number: '16'
+  district: 3
+  quantity: 1
+  species: Salix babylonica (Salice piangente)
+  reason: 'Anomalie: radici affioranti decorticate, codominanza, corteccia inclusa, chioma asimmetrica con disseccamenti diffusi.'

@@ -1,0 +1,4 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/pubblicazione%20abbattimento%20pioppo.pdf
+parser: none
+error: 'ParseError: no text, only images'
+trees: []

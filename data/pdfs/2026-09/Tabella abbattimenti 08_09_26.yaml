@@ -1,0 +1,10 @@
+source: https://www.comune.padova.it/sites/default/files/2026-09/Tabella%20abbattimenti%2008_09_26.pdf
+parser: green_areas
+trees:
+- place: Roseto Santa Giustina
+  area: '1.151'
+  number: '10'
+  district: 1
+  quantity: 1
+  species: Acer negundo (Acero americano)
+  reason: Pleurotus agenti di carie bianca del legno rilevato al castello (vedi foto), Armillaria al coleltto.

@@ -1,0 +1,56 @@
+source: https://www.comune.padova.it/sites/default/files/2025-02/tabella%20abbattimenti%20scuole%20febbraio%202025.pdf
+parser: green_areas
+trees:
+- place: Scuola Primaria F. Randi – Via Piave, 23
+  area: '5.119'
+  number: '35'
+  district: 5
+  quantity: 1
+  species: Prunus avium
+  reason: Rischio di caduta, sollevamento zolla. Impossibile ridurre la chioma in maniera efficace per via della competizione
+    con altre piante. Radici affioranti.
+- place: Scuola dell'Infanzia Statale Boranga
+  area: 2.049a
+  number: '46'
+  district: 2
+  quantity: 1
+  species: Fraxinus ornus (Orniello)
+  reason: Rimozione di una grande percentyuale di chioma da precedenti interventi per seccumi diffusi. Riscoppi disordinati.
+    Chioma sbilanciata. Marcato rischio rottura fusto. Deperimento apicale e lungo il fusto.
+- place: Scuola Primaria De Amicis - Via Citolo da Perugia, 2
+  area: '1.035'
+  number: '1'
+  district: 1
+  quantity: 1
+  species: Acer negundo (Acero americano)
+  reason: Vedi prot. n. 0090781 del 14.02.2025
+- place: Scuola Primaria D. Valeri - Via Monte Santo, 24
+  area: '5.106'
+  number: '29'
+  district: 5
+  quantity: 1
+  species: Pinus nigra (Pino nero)
+  reason: Vedi prot. n. 0090781 del 14.02.2025
+- place: Scuola Secondaria Marsilio Da Padova - Via dell’Orna, 21
+  area: '4.086'
+  number: '16'
+  district: 4
+  quantity: 1
+  species: Carpinus betulus (Carpino bianco)
+  reason: Vedi prot. n. 0090781 del 14.02.2025
+- place: Scuola dell'Infanzia Bertacchi -Via Bertacchi, 17
+  area: '4.149'
+  number: '8'
+  district: 4
+  quantity: 1
+  species: Prunus laurocerasus (Lauroceraso)
+  reason: Pianta deperiente, grave infezione fungina a carico di Fomitiporia punctata. Branche e fusti compromessi, fessurati,
+    cariati. Corteccia danneggiata.
+- place: Scuola dell'Infanzia comunale Sant'Osvaldo - Via S. Osvaldo, 1/a
+  area: '4.166'
+  number: '3'
+  district: 4
+  quantity: 1
+  species: Prunus avium (Ciliegio selvatico)
+  reason: Pianta deperiente con infezione fungina a carico di Coryneum beijerinckii. Seccumi diffusi in di Coryneum beijerinckii
+    chioma, su varie branche si rileva presenza di cretti.

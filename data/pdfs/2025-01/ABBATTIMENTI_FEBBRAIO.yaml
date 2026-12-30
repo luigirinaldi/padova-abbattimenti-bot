@@ -1,0 +1,18 @@
+source: https://www.comune.padova.it/sites/default/files/2025-01/ABBATTIMENTI_FEBBRAIO.pdf
+parser: green_areas
+trees:
+- place: VIA FAMBRI
+  area: '3.109'
+  number: '41'
+  district: 3
+  quantity: 1
+  species: Ulmus minor
+  reason: Capitozzatura di tutte le branche, la chioma rigenerata deriva da ricacci instabili non bene inseriti.
+- place: VIA FAMBRI
+  area: '3.109'
+  number: '60'
+  district: 3
+  quantity: 1
+  species: Ulmus minor
+  reason: branche capitozzate appena sopra l'inserzione, i riscoppi non sono ben inseriti, il fusto è filato, con presenza
+    di essudati batterici e molti fori su quasi tutta la superficie

@@ -1,0 +1,10 @@
+source: https://www.comune.padova.it/sites/default/files/2025-11/Tabella%20per%20pubblicazione_Via%20Bretagna.pdf
+parser: street_trees
+trees:
+- place: Via Bretagna
+  number: '1'
+  district: 3
+  quantity: 1
+  species: Tilia cordata
+  reason: Danneggiamento del patrimonio arboreo comunale. Abbattimento + pagamento del valore ornamentale + reimpianto nuovo
+    esemplare a carico del privato

@@ -1,0 +1,17 @@
+source: https://www.comune.padova.it/sites/default/files/2025-03/abbattimenti.pdf
+parser: green_areas
+trees:
+- place: Via Asturie (Peep camin)
+  area: '3.282'
+  number: '148'
+  district: 3
+  quantity: 1
+  species: Prunus avium
+  reason: Pianta particolarmente inclinata con radici strozzanti affioranti e sollevamento della zolla. presenza di carpofori
+    al castello e branche con fessurazioni longitudinali
+- place: Via delle granze
+  district: 3
+  quantity: 6
+  species: Populus alba
+  reason: Piante spontanee policormiche cresciute lungo la rete di confine ed inclinate fortemente verso il campo sportivo
+    ed invase da edera

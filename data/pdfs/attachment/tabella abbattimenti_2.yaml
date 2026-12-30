@@ -1,0 +1,17 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/tabella%20abbattimenti_2.pdf
+parser: green_areas
+trees:
+- place: Asilo Nido comunale Sacra Famiglia - Via Urbino, 1
+  area: '5.071'
+  number: '10'
+  district: 5
+  quantity: 1
+  species: Cedrus atlantica glauca
+  reason: Carie, ferite marcescenti, capitozzatura e disseccamenti diffusi.
+- place: Sc. Second. B. Cellini - Via Bajardi, 24
+  area: 3.142b
+  number: '77'
+  district: 3
+  quantity: 1
+  species: Populus alba
+  reason: Carpofori di Ganoderma sp al colletto, gravi danni radicali.

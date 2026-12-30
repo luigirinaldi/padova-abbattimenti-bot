@@ -1,0 +1,21 @@
+source: https://www.comune.padova.it/sites/default/files/2026-07/tabella%20abbattimenti%20stradali%20%2810%29.pdf
+parser: street_trees
+trees:
+- place: via Don Minzoni
+  number: '8'
+  district: 3
+  quantity: 1
+  species: Pinus Pinea
+  reason: Riqualificazione urbana
+- place: via Don Minzoni
+  number: '12'
+  district: 3
+  quantity: 1
+  species: Pinus Pinea
+  reason: Riqualificazione urbana
+- place: via Don Minzoni
+  number: '14'
+  district: 3
+  quantity: 1
+  species: Pinus Pinea
+  reason: Riqualificazione urbana

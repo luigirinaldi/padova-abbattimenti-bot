@@ -1,0 +1,15 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/tabella%20per%20pubblicazione%20in%20padovanet_20.pdf
+parser: street_trees
+trees:
+- place: via Siracusa
+  number: '31'
+  district: 5
+  quantity: 1
+  species: Acero
+  reason: Esito Vta classe D, tutela pubblica incolumità
+- place: via Carso
+  number: '27'
+  district: 5
+  quantity: 1
+  species: Robinia
+  reason: Esito Vta classe D, tutela pubblica incolumità

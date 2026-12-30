@@ -1,0 +1,51 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/60%20tabella%20per%20pubblicazione%20in%20padovanet%20%282%29.pdf
+parser: street_trees
+trees:
+- place: via Marghera
+  number: '10'
+  district: 4
+  quantity: 1
+  species: Lagerstroemia, robinie,Liquidambar
+  reason: esito VTA
+- place: Albania
+  number: '12'
+  district: 4
+  quantity: 1
+  species: Lagerstroemia, robinie,Liquidambar
+  reason: esito VTA
+- place: Albania
+  number: '21'
+  district: 4
+  quantity: 1
+  species: Lagerstroemia, robinie,Liquidambar
+  reason: esito VTA
+- place: Albania
+  number: '26'
+  district: 4
+  quantity: 1
+  species: Lagerstroemia, robinie,Liquidambar
+  reason: esito VTA
+- place: via Carducci
+  number: '25'
+  district: 4
+  quantity: 1
+  species: Lagerstroemia, robinie,Liquidambar
+  reason: esito VTA
+- place: via Carducci
+  number: '35'
+  district: 4
+  quantity: 1
+  species: Lagerstroemia, robinie,Liquidambar
+  reason: esito VTA
+- place: Bronzetti
+  number: '54'
+  district: 5
+  quantity: 1
+  species: Acero
+  reason: esito VTA
+- place: Sarpi
+  number: '17'
+  district: 1
+  quantity: 1
+  species: acero
+  reason: esito VTA

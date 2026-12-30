@@ -1,0 +1,5 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/Manutenzione%20straordinaria%20siepi%20campestri%20in%20area%20Basso%20Isonzo%20attraverso%20interventi%20di%20potatura%20e%20ceduazione%20selettiva.pdf
+parser: none
+error: 'ParseError: no parser works: green_areas: no QUART. heading (street tables have QUARTIERE); street_trees: no QUARTIERE
+  column; storm_list: no column for area, date'
+trees: []

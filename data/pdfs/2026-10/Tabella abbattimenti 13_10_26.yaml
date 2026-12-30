@@ -1,0 +1,31 @@
+source: https://www.comune.padova.it/sites/default/files/2026-10/Tabella%20abbattimenti%2013_10_26.pdf
+parser: green_areas
+trees:
+- place: VIA DE ZIGNO
+  area: '6.146'
+  number: '46'
+  district: 6
+  quantity: 1
+  species: Pinus pinea
+  reason: Danneggiamento pavimentazione condominio
+- place: VIA DE ZIGNO
+  area: '6.146'
+  number: '40'
+  district: 6
+  quantity: 1
+  species: Pinus pinea
+  reason: Danneggiamento pavimentazione condominio
+- place: VIA DE ZIGNO
+  area: '6.146'
+  number: '49'
+  district: 6
+  quantity: 1
+  species: Pinus pinea
+  reason: Danneggiamento pavimentazione condominio
+- place: VIA DE ZIGNO
+  area: '6.146'
+  number: '38'
+  district: 6
+  quantity: 1
+  species: Pinus pinea
+  reason: Danneggiamento pavimentazione condominio

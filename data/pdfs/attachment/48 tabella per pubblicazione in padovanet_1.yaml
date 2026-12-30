@@ -1,0 +1,15 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/48%20tabella%20per%20pubblicazione%20in%20padovanet_1.pdf
+parser: street_trees
+trees:
+- place: P.le Santa Croce
+  number: '14'
+  district: 4
+  quantity: 1
+  species: Tiglio
+  reason: Esito Vta strumentale classe D, tutela pubblica incolumità
+- place: via Cadorna
+  number: '29'
+  district: 4
+  quantity: 1
+  species: Ligustro
+  reason: Esito Vta strumentale classe D, tutela pubblica incolumità

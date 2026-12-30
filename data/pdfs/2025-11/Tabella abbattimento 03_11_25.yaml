@@ -1,0 +1,10 @@
+source: https://www.comune.padova.it/sites/default/files/2025-11/Tabella%20abbattimento%2003_11_25.pdf
+parser: green_areas
+trees:
+- place: Scuola Secondaria Pacinotti - Via De Cristoforis, 2
+  area: '3.089'
+  number: '103'
+  district: 3
+  quantity: 1
+  species: Acer campestre (Acero campestre)
+  reason: Albero morto

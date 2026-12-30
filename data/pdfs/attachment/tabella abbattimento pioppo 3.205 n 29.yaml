@@ -1,0 +1,10 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/tabella%20abbattimento%20pioppo%203.205%20n%2029.pdf
+parser: green_areas
+trees:
+- place: Via Zacconi - Ruggeri
+  area: '3.205'
+  number: '29'
+  district: 3
+  quantity: 1
+  species: Populus alba (Pioppo bianco)
+  reason: 'Anomalie: carpofori al colletto, contrafforte lesionato, branche secche, generale deperimento in chioma'

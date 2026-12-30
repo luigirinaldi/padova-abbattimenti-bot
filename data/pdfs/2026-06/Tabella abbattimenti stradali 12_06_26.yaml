@@ -1,0 +1,81 @@
+source: https://www.comune.padova.it/sites/default/files/2026-06/Tabella%20abbattimenti%20stradali%2012_06_26.pdf
+parser: street_trees
+trees:
+- place: Via Urbino
+  number: 11b
+  district: 5
+  quantity: 1
+  species: Acer campestre
+  reason: pianta morta
+- place: Via Savona
+  number: '6'
+  district: 5
+  quantity: 1
+  species: Prunus serrulata amanogawa
+  reason: pianta morta
+- place: Via Piave
+  number: 7b
+  district: 5
+  quantity: 1
+  species: Cornus mas (Corniolo
+  reason: pianta morta
+- place: Via Piave
+  number: '51'
+  district: 5
+  quantity: 1
+  species: Cornus mas (Corniolo
+  reason: pianta morta
+- place: Via Palermo
+  number: '111'
+  district: 5
+  quantity: 1
+  species: Carpinus betulus -Prunus subhirtella autumnalis
+  reason: pianta morta
+- place: Via Palermo
+  number: '116'
+  district: 5
+  quantity: 1
+  species: Carpinus betulus -Prunus subhirtella autumnalis
+  reason: pianta morta
+- place: Via Palermo
+  number: '118'
+  district: 5
+  quantity: 1
+  species: Carpinus betulus -Prunus subhirtella autumnalis
+  reason: pianta morta
+- place: Via Palermo
+  number: '119'
+  district: 5
+  quantity: 1
+  species: Carpinus betulus -Prunus subhirtella autumnalis
+  reason: pianta morta
+- place: Via Palermo
+  number: '120'
+  district: 5
+  quantity: 1
+  species: Carpinus betulus -Prunus subhirtella autumnalis
+  reason: pianta morta
+- place: Via Sorio
+  number: '801'
+  district: 5
+  quantity: 1
+  species: Magnolia kobus
+  reason: pianta morta
+- place: Via Chiesanuova
+  number: '66'
+  district: 6
+  quantity: 1
+  species: Acer pseudoplatanus (Acero montano)
+  reason: pianta morta
+- place: Via Chiesanuova
+  number: '78'
+  district: 6
+  quantity: 1
+  species: Acer pseudoplatanus (Acero montano)
+  reason: pianta morta
+- place: Via Montà
+  number: '123'
+  district: 6
+  quantity: 1
+  species: Fraxinus excelsior (Frassino maggiore)
+  reason: pianta morta

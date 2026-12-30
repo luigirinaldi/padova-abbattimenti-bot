@@ -1,0 +1,10 @@
+source: https://www.comune.padova.it/sites/default/files/2025-11/Tabella%20abbattimento%2018_11_25.pdf
+parser: green_areas
+trees:
+- place: Tennis Patavium
+  area: '5.036'
+  number: '19'
+  district: 6
+  quantity: 1
+  species: Picea abies
+  reason: Richiesto da Settore LLPP per interferenza insanabile

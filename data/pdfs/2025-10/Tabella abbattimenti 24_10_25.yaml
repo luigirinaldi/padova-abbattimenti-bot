@@ -1,0 +1,20 @@
+source: https://www.comune.padova.it/sites/default/files/2025-10/Tabella%20abbattimenti%2024_10_25.pdf
+parser: green_areas
+trees:
+- place: Via Romagnoli 4 -
+  area: '4.187'
+  number: '22000'
+  district: 4
+  quantity: 1
+  species: Ulmus minor (Olmo campestre)
+  reason: Albero morto, presenza di branche primarie e secondarie pericolanti e compromesse.
+- place: Peep 8 Guizza
+  area: '4.029'
+  number: '155'
+  district: 4
+  quantity: 1
+  species: Ficus carica (Fico comune)
+  reason: Visionata l'entità del danno provocato all'albero dalla rottura della branca primaria (che ha dimezzato la chioma
+    del soggetto) in seguito ai recenti eventi temporaleschi, e le altre alterazioni strutturali presenti, si ritiene necessario
+    procedere con l'abbattimento e la sua sostituzione in quanto la potatura non risulta funzionale nè per la futura stabilità
+    nè per l'incolumità dei fruitori del parco.

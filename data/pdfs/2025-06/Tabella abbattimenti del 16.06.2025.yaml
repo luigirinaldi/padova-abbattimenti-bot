@@ -1,0 +1,60 @@
+source: https://www.comune.padova.it/sites/default/files/2025-06/Tabella%20abbattimenti%20del%2016.06.2025.pdf
+parser: green_areas
+trees:
+- place: Via Crescini Jacopo Nord
+  area: '4.168'
+  number: '2'
+  district: 4
+  quantity: 1
+  species: Pinus nigra (Pino nero)
+  reason: Soggetto deperente con grave infezione patologica. Colletto Rampicanti. Fusto Ferite da taglio marcescenti. Branche
+    Seccumi, Branche capitozzate, Branche secche. Chioma Dissecamento, Limitata da concorrenza.
+- place: Giardino Delle Robinie
+  area: '4.205'
+  number: '24'
+  district: 4
+  quantity: 1
+  species: Robinia pseudoacacia (Robinia)
+  reason: Ampie porzioni di colletto e relativi cordoni radicali morti e marcescenti. Branche secche da plausibili marciumi
+    radicali.
+- place: Giardino Delle Robinie
+  area: '4.205'
+  number: '34'
+  district: 4
+  quantity: 1
+  species: Robinia pseudoacacia (Robinia)
+  reason: 'Grave cavità al ceppo radicale e marciume diffuso. Grosse branche secche. Radici: presenza gravi danni, carie.
+    Colletto: decadimento superficiale, Carie, Micelio, Carpofori, Cavitá esposta, Insetti lignivori. Fusto: Carie, Carpofori,
+    Fusto inclinato, Fessurazioni - crack, Decorticazione - danni alla corteccia. Branche: Branche secche, Chioma Posizione
+    asimmetria Sud, Asimmetria per competizione laterale. Agenti'
+- place: Giardino Delle Robinie
+  area: '4.205'
+  number: '29'
+  district: 4
+  quantity: 1
+  species: Robinia pseudoacacia (Robinia)
+  reason: Cordoni radicali morti nel 70% delle direzioni. Grave seccume al cimale da patologia radicale. Anomalia alla percussione
+    a colletto e fusto.
+- place: Giardino Delle Robinie
+  area: '4.205'
+  number: '25'
+  district: 4
+  quantity: 1
+  species: Robinia pseudoacacia (Robinia)
+  reason: Soggetto gravemente deperiente con seccume diffuso e presenza di carpofori al colletto. Ampie porzioni di fusto
+    necrotizzate. Anomalia alla percussione a colletto e fusto.
+- place: Giardino Delle Robinie
+  area: '4.205'
+  number: '28'
+  district: 4
+  quantity: 1
+  species: Robinia pseudoacacia (Robinia)
+  reason: Pianta fortemente deperente con cavità esposte a livello radicale e presenza di lesione lungo tutto il fusto. Branca
+    apicale in forte disseccamento.
+- place: Zona di ampliamento del Parco Iris
+  number: '1'
+  district: 4
+  quantity: 1
+  species: Pioppo nero - Populus nigra
+  reason: Soggetto con fusto inclinato di 24° chioma asimmetrica e lacunosa, individuati strumentalmente decadimenti al colletto
+    sia a livello di cilindro corticale che centrale. Plausibile marciume radicale.

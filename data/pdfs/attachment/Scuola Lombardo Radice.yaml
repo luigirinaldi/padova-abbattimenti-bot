@@ -1,0 +1,43 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/Scuola%20Lombardo%20Radice.pdf
+parser: green_areas
+trees:
+- place: Scuola Primaria Lombardo Radice - Via Ciamician, 39
+  area: '6.160'
+  number: '19'
+  district: 6
+  quantity: 1
+  species: Populus x canadensis (Pioppo nero del Canada)
+  reason: 'Protocollo 0225146 del 19/04/24 NextGenerationEU PNRR M5C2.I2.1 Programma Rigenerazione Urbana – LLPP EDP 2021/090
+    “Scuola primaria Lombardo Radice Via Ciamician. Costruzione nuova aula polivalente” CIG: 98074736BF CUP: H91B21001630001
+    Richiesta Pubblicazione per abbattimento urgente di n. 4 alberi: Cipresso argentato rif. n. 1, Cedro dell’Himalaya rif.
+    n. 2, Abete rosso rif. n. 3, Pioppo nero del Canada rif. n. 19'
+- place: Ex-Custode Radice
+  area: '6.161'
+  number: '1'
+  district: 6
+  quantity: 1
+  species: Cupressus arizonica var. glabra (Cipresso argentato)
+  reason: 'Protocollo 0225146 del 19/04/24 NextGenerationEU PNRR M5C2.I2.1 Programma Rigenerazione Urbana – LLPP EDP 2021/090
+    “Scuola primaria Lombardo Radice Via Ciamician. Costruzione nuova aula polivalente” CIG: 98074736BF CUP: H91B21001630001
+    Richiesta Pubblicazione per abbattimento urgente di n. 4 alberi: Cipresso argentato rif. n. 1, Cedro dell’Himalaya rif.
+    n. 2, Abete rosso rif. n. 3, Pioppo nero del Canada rif. n. 19'
+- place: Ex-Custode Radice
+  area: '6.161'
+  number: '3'
+  district: 6
+  quantity: 1
+  species: Picea abies (Abete rosso)
+  reason: 'Protocollo 0225146 del 19/04/24 NextGenerationEU PNRR M5C2.I2.1 Programma Rigenerazione Urbana – LLPP EDP 2021/090
+    “Scuola primaria Lombardo Radice Via Ciamician. Costruzione nuova aula polivalente” CIG: 98074736BF CUP: H91B21001630001
+    Richiesta Pubblicazione per abbattimento urgente di n. 4 alberi: Cipresso argentato rif. n. 1, Cedro dell’Himalaya rif.
+    n. 2, Abete rosso rif. n. 3, Pioppo nero del Canada rif. n. 19'
+- place: Ex-Custode Radice
+  area: '6.161'
+  number: '2'
+  district: 6
+  quantity: 1
+  species: Cedrus deodara (Cedro dell'Himalaya)
+  reason: 'Protocollo 0225146 del 19/04/24 NextGenerationEU PNRR M5C2.I2.1 Programma Rigenerazione Urbana – LLPP EDP 2021/090
+    “Scuola primaria Lombardo Radice Via Ciamician. Costruzione nuova aula polivalente” CIG: 98074736BF CUP: H91B21001630001
+    Richiesta Pubblicazione per abbattimento urgente di n. 4 alberi: Cipresso argentato rif. n. 1, Cedro dell’Himalaya rif.
+    n. 2, Abete rosso rif. n. 3, Pioppo nero del Canada rif. n. 19'

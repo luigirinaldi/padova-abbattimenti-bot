@@ -1,0 +1,44 @@
+source: https://www.comune.padova.it/sites/default/files/2025-04/Tabella%20abbattimenti%20%288%29.pdf
+parser: green_areas
+trees:
+- place: Scuola Primaria Don Bosco – Via Bressanone, 23
+  area: '5.027'
+  number: '7'
+  district: 5
+  quantity: 1
+  species: Picea abies (Abete rosso)
+  reason: Colletto Allargato Branche Branche secche, Monconi, Seccumi.
+- place: Giardino Delle Tamerici
+  area: '3.243'
+  number: '3'
+  district: 3
+  quantity: 1
+  species: Cedrus deodara (Cedro dell'Himalaya)
+  reason: Radici Carie, Radici affioranti decorticate , Taglio radicale Colletto Decorticazione - danni alla corteccia, Carie,
+    Contrafforte lesionato, Decadimento superficiale Fusto Torsione, Rigonfiamenti, Rigonfiamento unilaterale, Decorticazione
+    - danni alla corteccia, Lesioni Cicatrizzate Branche Seccumi
+- place: Giardino Vecchio Brolo
+  area: '3.150'
+  number: '17'
+  district: 3
+  quantity: 1
+  species: Populus alba (Pioppo bianco)
+  reason: Radici Presenza gravi danni Colletto Cavità individuata strumentalmente, Allargato, Carpofori, Cavitá esposta Fusto
+    Lesioni cicatrizzate , Fusto inclinato, Ferite da taglio marcescenti Castello Corteccia inclusa , Codominanza Branche
+    Monconi necrotizzati, Branche capitozzate , Monconi Chioma Microfillia , Dissecamento, Asimmetrica , Spiombatura fuori
+    asse
+- place: Via Tassoni
+  area: '4.070'
+  number: '9'
+  district: 4
+  quantity: 1
+  species: Robinia pseudoacacia (Robinia)
+  reason: Colletto Allargato Fusto Fusto inclinato Branche Branche secche, Seccumi Chioma Asimmetrica
+- place: Via Tassoni
+  area: '4.070'
+  number: '10'
+  district: 4
+  quantity: 1
+  species: Robinia pseudoacacia (Robinia)
+  reason: Colletto Allargato Fusto Ricacci diffusi - riscoppi, Fusto inclinato Castello Corteccia inclusa, Codominanza Branche
+    Branche secche, Seccumi Chioma Asimmetrica, Spiombatura fuori asse

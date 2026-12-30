@@ -1,0 +1,27 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/tabella%20abbattimenti%205%20novembre%202024.pdf
+parser: green_areas
+trees:
+- place: Palazzo Gozzi
+  number: '12'
+  district: 1
+  quantity: 1
+  species: Robinia pseudoacacia (Robinia)
+  reason: Patogeno agente di carie al fusto. Inonotus hispidus
+- place: Giardino Del Ginko
+  number: '75'
+  district: 2
+  quantity: 1
+  species: Populus alba (Pioppo bianco)
+  reason: Presenza di carpofori al colletto
+- place: Via Jacopo Avanzo
+  number: '19'
+  district: 2
+  quantity: 1
+  species: Populus alba (Pioppo bianco)
+  reason: Presenza di carpofori al colletto
+- place: Via Jacopo Avanzo
+  number: '20'
+  district: 2
+  quantity: 1
+  species: Populus alba (Pioppo bianco)
+  reason: Presenza di carpofori al colletto

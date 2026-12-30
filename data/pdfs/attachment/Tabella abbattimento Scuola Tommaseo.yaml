@@ -1,0 +1,11 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/Tabella%20abbattimento%20Scuola%20Tommaseo.pdf
+parser: green_areas
+trees:
+- place: Scuola Primaria N. Tommaseo - Via Fiorazzo, 1/A
+  area: '3.032'
+  number: '2'
+  district: 3
+  quantity: 1
+  species: Thuja plicata (Tuia gigante)
+  reason: Incompatibilità con il sito di radicazione, interferenza della chioma e dell'apparato radicale con il muro della
+    scuola con conseguenze sulla stabilità dell'albero.

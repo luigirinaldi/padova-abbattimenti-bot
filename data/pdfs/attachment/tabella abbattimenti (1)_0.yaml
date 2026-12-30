@@ -1,0 +1,17 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/tabella%20abbattimenti%20%281%29_0.pdf
+parser: green_areas
+trees:
+- place: Via Longhin (Grandi Aree)
+  area: '3.165'
+  number: '54'
+  district: 3
+  quantity: 1
+  species: Populus alba (Pioppo bianco)
+  reason: 'Anomalie: carpofori incipienti al colletto, fusti policormici e codominanti, inclusione ed incavo lato tensione'
+- place: Parco Dei Faggi
+  area: '4.125'
+  number: '40'
+  district: 4
+  quantity: 1
+  species: Acer pseudoplatanus (Acero montano)
+  reason: 'Anomalie: aree del tronco decorticate e con legno disfunzionale. Scarsa vitalità, branca secca apicale'

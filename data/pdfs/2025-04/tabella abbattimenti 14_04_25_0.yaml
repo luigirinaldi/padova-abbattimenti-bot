@@ -1,0 +1,17 @@
+source: https://www.comune.padova.it/sites/default/files/2025-04/tabella%20abbattimenti%2014_04_25_0.pdf
+parser: green_areas
+trees:
+- place: Giardino Cavalleggeri
+  area: '1.019'
+  number: '37'
+  district: 1
+  quantity: 1
+  species: Acer campestre (Acero campestre)
+  reason: Pianta in decadimento con molto secco
+- place: Parco Ongaro Basaglia
+  area: '2.206'
+  number: '41'
+  district: 2
+  quantity: 1
+  species: Acer platanoides (Acero riccio)
+  reason: Carie

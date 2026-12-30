@@ -1,0 +1,9 @@
+source: https://www.comune.padova.it/sites/default/files/2025-10/Tabella%20abbattimenti%20scuole%2031_10_25.pdf
+parser: green_areas
+trees:
+- place: Scuola Secondaria Levi Civita – via Basilicata, 6
+  number: '113'
+  district: 3
+  quantity: 1
+  species: Populus nigra italica
+  reason: La pianta in oggetto si è definitivamente seccata ed è morta.

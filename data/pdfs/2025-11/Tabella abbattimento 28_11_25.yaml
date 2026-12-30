@@ -1,0 +1,12 @@
+source: https://www.comune.padova.it/sites/default/files/2025-11/Tabella%20abbattimento%2028_11_25.pdf
+parser: green_areas
+trees:
+- place: Scuola Primaria Don Bosco – Via Bressanone, 23
+  area: '5.027'
+  number: '6'
+  district: 5
+  quantity: 1
+  species: Prunus dulcis (Mandorlo)
+  reason: Albero deperente, sollevamento della zolla con fusto fortemente inclinato, assenza di accrescimento secondario nella
+    parte in trazione, chioma con seccume diffuso. Sviluppo radicale compromesso dalla presenza del cordolo, probabile taglio
+    radicale dal lato dell'area del cortile dedicata alla ricreazione.

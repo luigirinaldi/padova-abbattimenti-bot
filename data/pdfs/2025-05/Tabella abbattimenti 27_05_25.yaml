@@ -1,0 +1,19 @@
+source: https://www.comune.padova.it/sites/default/files/2025-05/Tabella%20abbattimenti%2027_05_25.pdf
+parser: green_areas
+trees:
+- place: Asilo Nido Comunale Sacra Famiglia (via Urbino, 1)
+  area: '5.071'
+  number: '3'
+  district: 5
+  quantity: 1
+  species: Picea abies
+  reason: Il soggetto è stato in passato troncato a circa 6 metri. In corrispondenza del taglio si sono originati 3 reiterati
+    sciabolati inseriti nella porzione marcescente. Tali reiterati hanno formato a loro volta ulteriori codominanti. Abbattimento
+    per possibile sbrancatura dei grossi reiterati inseriti al capitozzo.
+- place: Piazzale via Cuoco
+  area: '4.073'
+  number: '3'
+  district: 4
+  quantity: 1
+  species: Pinus pinea
+  reason: Colletto interrato. Presenza di ferite da taglio marcescenti e seccumi estesi. Spiombatura della chioma fuori asse.

@@ -1,0 +1,13 @@
+source: https://www.comune.padova.it/sites/default/files/2025-03/tabella%20abbattimenti%20%286%29.pdf
+parser: green_areas
+trees:
+- place: Giardino Baden Powell Sede Centrale - Via Chieti, 3
+  area: '4.119'
+  number: '25'
+  district: 4
+  quantity: 1
+  species: Picea abies (Abete rosso)
+  reason: Radici affioranti, Radice strozzante. Colletto Orifizi - fessure - lesioni aperte, Codominanze, Contrafforte di
+    reazione, Decorticazione - danni alla corteccia, Allargato Fusto Decorticazione - danni alla corteccia, Orifizi - fessure
+    - lesioni aperte, Codominanza - fusto policormico Castello Ferite da taglio aperte, Carie, Necrosi Branche Rottura, Monconi,
+    Monconi necrotizzati, Seccumi, Branche secche Chioma Dissecamento

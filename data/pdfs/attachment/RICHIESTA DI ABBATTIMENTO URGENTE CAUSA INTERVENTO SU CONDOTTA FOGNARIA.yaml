@@ -1,0 +1,5 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/RICHIESTA%20DI%20ABBATTIMENTO%20URGENTE%20CAUSA%20INTERVENTO%20SU%20CONDOTTA%20FOGNARIA.pdf
+parser: none
+error: 'ParseError: no parser works: green_areas: no QUART. heading (street tables have QUARTIERE); street_trees: no QUARTIERE
+  column; storm_list: no table with a SPECIE column'
+trees: []

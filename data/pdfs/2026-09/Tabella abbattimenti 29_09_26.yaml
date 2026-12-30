@@ -1,0 +1,12 @@
+source: https://www.comune.padova.it/sites/default/files/2026-09/Tabella%20abbattimenti%2029_09_26.pdf
+parser: green_areas
+trees:
+- place: Scuola Secondaria Copernico – via Cortivo, 25 (Nuova Girotondo)
+  area: '2.072'
+  number: '12'
+  district: 2
+  quantity: 1
+  species: Acer saccharinum
+  reason: Abbattimento per necessità progettuali (progetto esecutivo denominato “REALIZZAZIONE E RISTRUTTURAZIONE DEI GIARDINI
+    DELLE STRUTTURE SCOLASTICHE IL GIROTONDO, BERTACCHI E D. MANIN” approvato con deliberazione di G.C. n. 754 del 09/12/2025
+    - vedi allegato progettuale). L’albero abbattuto verrà sostituito.

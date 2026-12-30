@@ -1,0 +1,10 @@
+source: https://www.comune.padova.it/sites/default/files/2025-10/Tabella%20abbattimenti%2006_10_25_0.pdf
+parser: green_areas
+trees:
+- place: Scuola dell'Infanzia paritaria Sacro Cuore - Via Madonna della Salute, 5
+  area: '3.133'
+  number: '19'
+  district: 3
+  quantity: 1
+  species: Picea glauca
+  reason: Perdita della cima - fortemente inclinato - fessurazioni nel terreno

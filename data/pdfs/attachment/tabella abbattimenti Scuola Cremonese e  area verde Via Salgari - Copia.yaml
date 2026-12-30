@@ -1,0 +1,37 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/tabella%20abbattimenti%20Scuola%20Cremonese%20e%20%20area%20verde%20Via%20Salgari%20-%20Copia.pdf
+parser: green_areas
+trees:
+- place: Via Salgari - Via Gozzano
+  area: '4.042'
+  number: '1'
+  district: 4
+  quantity: 1
+  species: Populus x euroamericana
+  reason: Marciume al colletto lato est e carpofori di armillaria diffusi. Prevista la sostituzione con nuovo impianto.
+- place: Via Salgari - Via Gozzano
+  area: '4.042'
+  number: '4'
+  district: 4
+  quantity: 1
+  species: Populus x euroamericana
+  reason: Gli esami strumentali hanno rilevato cavità interna e degradazione diffusa a livello del colletto. Vista la sua
+    appartenenza ad un gruppo, la necessaria sostituzione del vicino pioppo n.01 ed i difetti riscontrati, si ritiene necessario
+    provvedere all'abbattimento. Prevista la sostituzione con nuovo impianto.
+- place: Via Salgari - Via Gozzano
+  area: '4.042'
+  number: '8'
+  district: 4
+  quantity: 1
+  species: Populus x euroamericana
+  reason: Diversi profili al colletto evidenziano alterazioni importanti. Carpofori di Cyclocybe cylindracea al colletto.Considerati
+    i difetti riscontrati strumentalmente, considerato che appartiene ad un gruppo di tre soggetti di cui gli altri due sono
+    in abbattimento, anche questo dovrà essere sostituito. Prevista la sostituzione con nuovo impianto.
+- place: Scuola dell'Infanzia comunale Cremonese - Via Giolitti, 53/interno 1
+  area: '3.076'
+  number: '25'
+  district: 3
+  quantity: 1
+  species: Sophora japonica (Sofora del Giappone)
+  reason: Soggetto in forte conflitto con il vicino edificio scolastico, presenta grossa radice strozzante e sollevamento
+    della pavimentazione. Sono presenti diffuse branche secche. Si osserva una grossa sbrancatura a livello di branca secondaria
+    i cui tessuti appaiono interamente cariati.

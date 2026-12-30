@@ -1,0 +1,9 @@
+source: https://www.comune.padova.it/sites/default/files/2026-02/tabella%20abbattimenti%20stradali%20%289%29.pdf
+parser: street_trees
+trees:
+- place: via Aosta
+  number: '93'
+  district: 5
+  quantity: 1
+  species: Robinia pseudoacacia monophylla
+  reason: Esito VTA e strumentale classe D,tutela pubblica incolumità

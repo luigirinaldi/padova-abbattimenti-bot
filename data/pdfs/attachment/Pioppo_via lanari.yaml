@@ -1,0 +1,12 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/Pioppo_via%20lanari.pdf
+parser: green_areas
+trees:
+- place: VIA LANARI
+  area: '3.148'
+  number: '238'
+  district: 3
+  quantity: 1
+  species: Populus x canadensis
+  reason: Sollevamento della zolla radicale (pianta cresciuta sulla sponda di un fossato), presenza di residui di carpofori
+    alla colletto non identificabili. chioma con disseccamenti diffusi e perdita di alcune branche negli ultimi mesi. presenza
+    di essudati su castello, fusto e contrafforti radicali
