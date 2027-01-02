@@ -2,7 +2,7 @@ name: Track fellings
 
 on:
   schedule:
-    - cron: "17 7 * * *"   # daily, UTC
+    - cron: "0 8 * * *"   # daily, UTC
   workflow_dispatch:
 
 permissions:
