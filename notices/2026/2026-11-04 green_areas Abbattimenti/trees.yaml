@@ -1,0 +1,17 @@
+source: https://www.comune.padova.it/sites/default/files/2026-11/PUBBL.%20ABBATTIMENTI.pdf
+parser: manual
+trees:
+- place: via Benedetti - via Callegari
+  area: '2.046'
+  number: '6'
+  district: 2
+  quantity: 1
+  species: Trachycarpus fortunei (Palma cinese)
+  reason: Pianta morta
+- place: giardino Corniolo
+  area: '2.026'
+  number: '9'
+  district: 2
+  quantity: 1
+  species: Picea abies (Abete rosso)
+  reason: Pianta morta

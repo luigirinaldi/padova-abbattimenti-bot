@@ -1,0 +1,33 @@
+source: https://www.comune.padova.it/sites/default/files/2026-07/Tabella%20abbattimenti%2024_07_26.pdf
+parser: manual
+trees:
+- place: Scuola Primaria F. Randi - Via Piave, 23
+  area: '5.119'
+  number: '1001'
+  district: 5
+  quantity: 1
+  species: Prunus domestica (Susino)
+  reason: Come da allegata richiesta dei LLPP – Edilizia Pubblica – prot. 382664 del 23/07/2026 “Al fine di provvedere alla
+    realizzazione dell’aula all’aperto nella scuola “Randi” si rende necessario provvedere all’abbattimento di n. 3 alberature
+    e alcuni cespugli presenti nell’area oggetto di Intervento.” Prevista messa a dimora di tre nove alberature nella stessa
+    area.
+- place: Scuola Primaria F. Randi - Via Piave, 23
+  area: '5.119'
+  number: '53'
+  district: 5
+  quantity: 1
+  species: Trachycarpus fortunei (Palma cinese)
+  reason: Come da allegata richiesta dei LLPP – Edilizia Pubblica – prot. 382664 del 23/07/2026 “Al fine di provvedere alla
+    realizzazione dell’aula all’aperto nella scuola “Randi” si rende necessario provvedere all’abbattimento di n. 3 alberature
+    e alcuni cespugli presenti nell’area oggetto di Intervento.” Prevista messa a dimora di tre nove alberature nella stessa
+    area.
+- place: Scuola Primaria F. Randi - Via Piave, 23
+  area: '5.119'
+  number: '34'
+  district: 5
+  quantity: 1
+  species: Pyrus calleryana
+  reason: Come da allegata richiesta dei LLPP – Edilizia Pubblica – prot. 382664 del 23/07/2026 “Al fine di provvedere alla
+    realizzazione dell’aula all’aperto nella scuola “Randi” si rende necessario provvedere all’abbattimento di n. 3 alberature
+    e alcuni cespugli presenti nell’area oggetto di Intervento.” Prevista messa a dimora di tre nove alberature nella stessa
+    area.

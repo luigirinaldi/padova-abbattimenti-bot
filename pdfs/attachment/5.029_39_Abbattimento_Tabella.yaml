@@ -1,5 +1,0 @@
-source: https://www.comune.padova.it/sites/default/files/attachment/5.029_39_Abbattimento_Tabella.pdf
-parser: none
-error: 'ParseError: no parser works: green_areas: no QUART. heading (street tables have QUARTIERE); street_trees: no QUARTIERE
-  column; storm_list: no table with a SPECIE column'
-trees: []

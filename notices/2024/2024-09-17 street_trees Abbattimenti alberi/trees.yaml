@@ -1,0 +1,4 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/tabella%20per%20pubblicazione%20in%20padovanet_1.pdf
+parser: none
+error: 'PDF not downloaded: HTTP Error 404: Not Found'
+trees: []

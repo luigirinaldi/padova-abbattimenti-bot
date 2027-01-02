@@ -1,0 +1,11 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/5.029_39_Abbattimento_Tabella.pdf
+parser: manual
+trees:
+- place: via Adria 6 – Scuola Secondaria Ruzante
+  area: '5.029'
+  number: '39'
+  district: 5
+  quantity: 1
+  species: Juglans regia
+  reason: Grave fessurazione che parte da inserzione delle branche e procede fino al colletto, e che interessa il fusto da
+    parte a parte. Presenza di carpofori di Fomes su fusto e branca, con relativi disseccamenti degli stessi.

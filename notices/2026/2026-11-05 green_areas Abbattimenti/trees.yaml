@@ -1,0 +1,24 @@
+source: https://www.comune.padova.it/sites/default/files/2026-11/abbattimenti%20%282%29.pdf
+parser: manual
+trees:
+- place: Isola Memmia
+  area: '1.146'
+  number: '19'
+  district: 2
+  quantity: 1
+  species: Acer platanoides (acero ricci)
+  reason: '2026: Eseguita analisi strumentale mediante Resistograph che evidenzia criticità sul fusto all''altezza del carpoforo'
+- place: via Libero Benedetti
+  area: '2.049'
+  number: '41'
+  district: 2
+  quantity: 1
+  species: Acer pseudoplatanus (Acero montano)
+  reason: Piante morte
+- place: via Libero Benedetti
+  area: '2.049'
+  number: '38'
+  district: 2
+  quantity: 1
+  species: Acer pseudoplatanus (Acero montano)
+  reason: Piante morte

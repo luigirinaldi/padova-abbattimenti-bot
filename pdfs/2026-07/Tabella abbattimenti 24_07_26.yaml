@@ -1,6 +1,0 @@
-source: https://www.comune.padova.it/sites/default/files/2026-07/Tabella%20abbattimenti%2024_07_26.pdf
-parser: none
-error: 'ParseError: no parser works: green_areas: 3 trees but 15 inventory numbers: ''n. 1001 Prunus domestica (Susino) n.
-  53 Trachycarpus fortunei (Palma cinese) n. 34 Pyrus calleryana''; street_trees: no QUARTIERE column; storm_list: no column
-  for area, date'
-trees: []

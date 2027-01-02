@@ -1,0 +1,4 @@
+source: https://www.comune.padova.it/sites/default/files/2025-07/5-2025_censimento_aree_via_luigi_einaudi.pdf
+parser: none
+error: no "Elenco alberi" PDFs
+trees: []

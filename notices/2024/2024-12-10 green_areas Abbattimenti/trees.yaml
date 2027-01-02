@@ -1,0 +1,66 @@
+source: https://a105-prod.comune.padova.it/sites/default/files/2024-12/tabella%20%282%29.pdf
+parser: green_areas
+trees:
+- place: Condominio Via Lorenzo Da Bologna(area in adozione)
+  number: '4'
+  district: 2
+  quantity: 1
+  species: Robinia pseudoacacia (Robinia)
+  reason: Soggetto gravemente deperente che presenta molte branche secche e porzioni necrotiche diffuse.
+- place: Condominio Via Lorenzo Da Bologna(area in adozione)
+  number: '15'
+  district: 2
+  quantity: 1
+  species: Cedrus deodara (Cedro dell'Himalaya)
+  reason: Presenza di numerose sbrancature con diversi monconi sfbrati, ad indicare una discreta debolezza delle branche.
+- place: Condominio Via Lorenzo Da Bologna(area in adozione)
+  number: '33'
+  district: 2
+  quantity: 1
+  species: Ulmus minor (Olmo campestre)
+  reason: Cavita esposta alla base. Ampie porzioni di branche secche compatibili con problematiche radicali coerenti con i
+    risultati strumentali.
+- place: Condominio Via Lorenzo Da Bologna(area in adozione)
+  number: '43'
+  district: 2
+  quantity: 1
+  species: Ulmus minor (Olmo campestre)
+  reason: Soggetto che presenta severe feriteaperte e marcescenti a radici aforanti. Presenza di numerose branche secche.
+    Alterazioni al colletto rilevate strumentalmente
+- place: Condominio Via Lorenzo Da Bologna(area in adozione)
+  number: '71'
+  district: 2
+  quantity: 1
+  species: Ulmus minor (Olmo campestre)
+  reason: Cavità del cilindro centrale al colletto e radici con marciume.
+- place: Condominio Via Lorenzo Da Bologna(area in adozione)
+  number: '80'
+  district: 2
+  quantity: 1
+  species: Salix matsudana (Salice di Pechino)
+  reason: Cavità interna al colletto e numerose branche secche.
+- place: Condominio Via Lorenzo Da Bologna(area in adozione)
+  number: '81'
+  district: 2
+  quantity: 1
+  species: Ulmus minor (Olmo campestre)
+  reason: Cordoni radicali marcescenti e presenza di micelio sottocorticale nelle radici.
+- place: Condominio Via Lorenzo Da Bologna(area in adozione)
+  number: '93'
+  district: 2
+  quantity: 1
+  species: Ulmus minor (Olmo campestre)
+  reason: Presenza di numerose branche secche.
+- place: Condominio Via Lorenzo Da Bologna(area in adozione)
+  number: '98'
+  district: 2
+  quantity: 1
+  species: Ulmus minor (Olmo campestre)
+  reason: Anomalie al colletto individuate strumentalmente in soggetto con numerose branche secche
+- place: Condominio Via Lorenzo Da Bologna(area in adozione)
+  number: '101'
+  district: 2
+  quantity: 1
+  species: Cedrus deodara (Cedro dell'Himalaya)
+  reason: Cavità al colletto individuata strumentalmente con principio d'interessamento dei cordoni radicali. Cimale con formazione
+    di codominanti aventi portamento a candelabro. Chioma fortemente asimmetrica in soggetto inclinato.

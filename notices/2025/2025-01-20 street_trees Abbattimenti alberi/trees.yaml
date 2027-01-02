@@ -1,0 +1,4 @@
+source: https://www.comune.padova.it/sites/default/files/2025-01/tabella%20abbattimenti%20stradali%20%281%29.pdf
+parser: none
+error: 'PDF not downloaded: HTTP Error 404: Not Found'
+trees: []

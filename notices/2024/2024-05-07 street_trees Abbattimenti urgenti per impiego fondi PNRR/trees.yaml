@@ -1,0 +1,13 @@
+source: https://www.comune.padova.it/sites/default/files/attachment/tabella%20%281%29.pdf
+parser: manual
+trees:
+- place: Via lago Dolfin
+  number: '368'
+  quantity: 1
+  species: Platanus
+  reason: PNRR M2 C2 I 4.1 LLPPOPI2022_027 Rafforzamento mobilità ciclistica 01 Bike Energi Via lago Dolfin
+- place: Via lago Dolfin
+  number: '118'
+  quantity: 1
+  species: Platanus
+  reason: PNRR M2 C2 I 4.1 LLPPOPI2022_027 Rafforzamento mobilità ciclistica 01 Bike Energi Via lago Dolfin

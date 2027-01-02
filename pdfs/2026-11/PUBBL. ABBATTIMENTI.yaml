@@ -1,6 +1,0 @@
-source: https://www.comune.padova.it/sites/default/files/2026-11/PUBBL.%20ABBATTIMENTI.pdf
-parser: none
-error: 'ParseError: no parser works: green_areas: wrong district or quantity: {''place'': ''VIA / PIAZZA'', ''district'':
-  ''QUART.'', ''species'': ''SPECIE'', ''reason'': ''MOTIVO''}; street_trees: no QUARTIERE column; storm_list: no column for
-  area, date, number'
-trees: []

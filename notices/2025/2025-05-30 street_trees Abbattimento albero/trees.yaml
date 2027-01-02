@@ -1,0 +1,9 @@
+source: https://www.comune.padova.it/sites/default/files/2025-05/tabella%20abbattimenti%20stradali.pdf
+parser: manual
+trees:
+- place: Via Vicenza
+  number: '21'
+  district: 5
+  quantity: 1
+  species: Tillia x europaea
+  reason: Esito Vta e strumentale classe D

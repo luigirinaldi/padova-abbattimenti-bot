@@ -1,0 +1,4 @@
+source: https://www.comune.padova.it/sites/default/files/2025-09/2025-09-19%20Censimento%20aree%20SIR%202%20-%20REV2.pdf
+parser: none
+error: no "Elenco alberi" PDFs
+trees: []
